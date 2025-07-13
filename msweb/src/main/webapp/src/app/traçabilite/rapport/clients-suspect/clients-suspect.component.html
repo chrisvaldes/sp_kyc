@@ -1,0 +1,298 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Liste des clients suspects'" [section]="'Gestion des clients'"
+    [pageCourante]="' liste des clients suspects'" />
+<!-- END SUB HEADER  -->
+
+
+
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header d-flex items-center justify-content-between">
+            <div class="card-title">
+                liste des clients suspects : 4 trouvées
+            </div>
+            <div class="d-flex align-items-end justify-content-end col-sm-12 col-md-6 col-lg-4">
+                <form class="input-group input-group-sm border rounded pl-2"
+                    style="overflow: hidden; border-width: 5px;">
+                    <input type="search" class="form-control border-0 shadow-none" placeholder="Recherchez un client"
+                        aria-label="Search" aria-describedby="search-icon">
+                    <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                        style="cursor: pointer;;" id="search-icon">
+                        <i class='bx bx-search-alt-2'></i>
+                    </span>
+                </form>
+            </div>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="formData" class="d-flex align-items-center justify-content-end gap-2 flex-wrap">
+                <div class="mb-3 w-auto">
+                    <select class="form-select py-2" aria-label="Default select example" formControlName="valeur">
+                        <option value="0">Clients ayant effectués des transactions d’un montant unitaire supérieur à
+                        </option>
+                        <option value="1">Clients ayant un montant cumulé d’opérations supérieur à</option>
+                        <option value="2">Expéditeurs ayant un nombre de destinataires supérieur à </option>
+                        <option value="3">Receveurs ayant un nombre d'expéditeurs supérieur à</option>
+                    </select>
+                </div>
+                <div class="mb-3 w-auto d-flex align-items-center justify-content-center">
+                    <input class="form-control" type="number" placeholder="10000" min="1"
+                        style="width: 120px; border-radius: 5px 0 0 5px;" formControlName="montant">
+                    <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                        style="cursor: pointer; height: 36px; border-radius: 0 5px 5px 0;" id="search-icon"
+                        (click)="recherche()">
+                        <i class='bx bx-search-alt-2'></i>
+                    </span>
+                </div>
+
+            </form>
+
+            <div id="responsiveDataTable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
+
+                <div class="row" style="overflow-x: auto;">
+                    <div class="col-sm-12">
+                        <table id="responsiveDataTable"
+                            class="table table-bordered table-striped text-nowrap w-100 dataTable no-footer dtr-inline"
+                            aria-describedby="responsiveDataTable_info" style="width: auto;">
+                            <thead>
+                                <tr>
+                                    <th>No°</th>
+                                    <th>Nom</th>
+                                    <th>Prénom</th>
+                                    <th>Montant cumulé</th>
+                                    <th>Téléphone</th>
+                                    <th>Email</th>
+                                    <th>Ville</th>
+                                    <th class="d-flex align-items-center justify-content-between "
+                                        style="padding: 0.5rem 1rem;">
+                                        <div>Action</div>
+
+                                        <div>
+                                            <button class="btn btn-icon btn-sm btn-warning" id="dropdownToggle"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="fe fe-more-vertical"></i>
+                                            </button>
+
+                                            <ul id="customDropdown" class="dropdown-menu"
+                                                style="position: absolute; inset: auto auto auto 0px; margin: 0px; transform: translate3d(0px, 30.4px, 0px);"
+                                                data-popper-placement="bottom-end">
+                                                <li><a class="dropdown-item" href="javascript:void(0);">Exporter le
+                                                        rapport en CSV</a>
+                                                </li>
+                                                <li><a class="dropdown-item" href="javascript:void(0);">Exporter le
+                                                        rapport en pdf</a></li>
+                                                <li><a class="dropdown-item" href="javascript:void(0);">Exporter le
+                                                        rapport en excel</a></li>
+                                            </ul>
+                                        </div>
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <tbody>
+                                @if(isLoading){
+                                <tr>
+                                    <td colspan="7" class="text-center"> <span
+                                            class="spinner-grow spinner-grow-sm align-middle me-4" role="status"
+                                            aria-hidden="true"></span> Chargement...</td>
+                                </tr>
+                                }
+                                @else if (transactionCumuls.length > 0) {
+                                @for (transactionCumul of transactionCumuls; track transactionCumul.id; let i = $index)
+                                {
+                                <tr class="odd">
+                                    <td>{{ i + 1 }}</td>
+                                    @if(isDestinataire){
+                                    <td>{{ transactionCumul.transactionDto.nomDestinateur }}</td>
+                                    <td>{{ transactionCumul.transactionDto.prenomDestinateur}}</td>
+
+                                    }@else{
+                                    <td>{{ transactionCumul.transactionDto.client?.nom }}</td>
+                                    <td>{{ transactionCumul.transactionDto.client?.prenom}}</td>
+
+                                    }
+                                    <td>{{ transactionCumul.montantCumul }}</td>
+                                    @if(isDestinataire){
+                                    <td>{{ transactionCumul.transactionDto.destinateur }}</td>
+                                    }@else{
+                                    <td>{{ transactionCumul.transactionDto.client?.telephone }}</td>
+                                    }
+                                    <td>{{ transactionCumul.transactionDto.client?.email }}</td>
+                                    <td>{{ transactionCumul.transactionDto.client?.ville }}</td>
+                                    <td>
+                                        <div class="dropdown d-flex flex-row align-items-center justify-content-center">
+                                            <div class="me-2">
+                                                <a href="#" class="btn btn-sm btn-secondary-light"
+                                                    data-bs-toggle="modal" data-bs-target="#viewFieldModal"
+                                                    (click)="consulter(transactionCumul.transactionDto.expediteur!)">
+                                                    Consulter les opérations
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                } 
+                                } @else {
+                                <tr>
+                                    <td colspan="8" class="text-center py-4">
+                                        Effectuez le filtre selon votre convenance.
+                                    </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-5">
+                        <div class="dataTables_info" id="responsiveDataTable_info" role="status" aria-live="polite">
+                            Showing 1 to 10 of 50 entries</div>
+                    </div>
+                    <div class="col-sm-12 col-md-7">
+                        <div class="dataTables_paginate paging_simple_numbers" id="responsiveDataTable_paginate">
+                            <ul class="pagination">
+                                <li class="paginate_button page-item previous disabled"
+                                    id="responsiveDataTable_previous"><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="0" tabindex="0" class="page-link">Previous</a></li>
+                                <li class="paginate_button page-item active"><a href="#"
+                                        aria-controls="responsiveDataTable" data-dt-idx="1" tabindex="0"
+                                        class="page-link">1</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="2" tabindex="0" class="page-link">2</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="3" tabindex="0" class="page-link">3</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="4" tabindex="0" class="page-link">4</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="5" tabindex="0" class="page-link">5</a></li>
+                                <li class="paginate_button page-item next" id="responsiveDataTable_next"><a href="#"
+                                        aria-controls="responsiveDataTable" data-dt-idx="6" tabindex="0"
+                                        class="page-link">Next</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- MODAL VOIR DETAIL -->
+<div class="modal fade col-12 col-md-12" id="viewFieldModal" tabindex="-1" aria-labelledby="viewFieldModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered  custom-modal-size">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewFieldModal">
+                    Liste des opérations du client : {{nomClient}}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div id="responsiveDataTable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
+
+                    <div class="row" style="overflow-x: auto;">
+                        <div class="col-sm-12 col-md-12">
+                            <table id="responsiveDataTable"
+                                class="table  table-hover table-striped text-nowrap w-100 dataTable no-footer dtr-inline"
+                                aria-describedby="responsiveDataTable_info" style="width: auto;">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Ref</th>
+                                        <th>Montant</th>
+                                        <th>Expéditeur</th>
+                                        <th>Destinataire</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if(isLoading){
+                                    <tr>
+                                        <td colspan="7" class="text-center"> <span
+                                                class="spinner-grow spinner-grow-sm align-middle me-4" role="status"
+                                                aria-hidden="true"></span> Chargement des utilisateurs...</td>
+                                    </tr>
+                                    }@else {
+                                    @if(transactionsClient.length > 0){
+                                    @for(transactionClient of transactionsClient; track transactionClient.id; let i =
+                                    $index){
+                                    <tr class="odd">
+                                        <td>{{i+1}}</td>
+                                        <td>{{transactionClient.reference}}</td>
+                                        <td>{{transactionClient.montantTransaction}}</td>
+                                        <td>{{transactionClient.expediteur}}</td>
+                                        <td>{{transactionClient.destinateur}}</td>
+
+                                    </tr>
+                                    }
+                                    } @else {
+                                    <tr>
+                                        <td colspan="8" class="text-center py-4">
+                                            Aucune transaction(s) pour ce client !!!
+                                        </td>
+                                    </tr>
+                                    }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-5">
+                            <div class="dataTables_info" id="responsiveDataTable_info" role="status" aria-live="polite">
+                                Showing 1 to 10 of 50 entries</div>
+                        </div>
+                        <div class="col-sm-12 col-md-7">
+                            <div class="dataTables_paginate paging_simple_numbers" id="responsiveDataTable_paginate">
+                                <ul class="pagination">
+                                    <li class="paginate_button page-item previous disabled"
+                                        id="responsiveDataTable_previous"><a href="#"
+                                            aria-controls="responsiveDataTable" data-dt-idx="0" tabindex="0"
+                                            class="page-link">Previous</a></li>
+                                    <li class="paginate_button page-item active"><a href="#"
+                                            aria-controls="responsiveDataTable" data-dt-idx="1" tabindex="0"
+                                            class="page-link">1</a></li>
+                                    <li class="paginate_button page-item "><a href="#"
+                                            aria-controls="responsiveDataTable" data-dt-idx="2" tabindex="0"
+                                            class="page-link">2</a></li>
+                                    <li class="paginate_button page-item "><a href="#"
+                                            aria-controls="responsiveDataTable" data-dt-idx="3" tabindex="0"
+                                            class="page-link">3</a></li>
+                                    <li class="paginate_button page-item "><a href="#"
+                                            aria-controls="responsiveDataTable" data-dt-idx="4" tabindex="0"
+                                            class="page-link">4</a></li>
+                                    <li class="paginate_button page-item "><a href="#"
+                                            aria-controls="responsiveDataTable" data-dt-idx="5" tabindex="0"
+                                            class="page-link">5</a></li>
+                                    <li class="paginate_button page-item next" id="responsiveDataTable_next"><a href="#"
+                                            aria-controls="responsiveDataTable" data-dt-idx="6" tabindex="0"
+                                            class="page-link">Next</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="modal-footer">
+                <!-- <button type="button" class="btn btn-primary"><i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>  Clients bloqués</button> -->
+                <!-- <a [routerLink]="['/kyc/admin/valider-deblocage']"   class="btn btn-danger" data-bs-dismiss="modal">Débloquer</a> -->
+                <div class="modal-footer">
+                    <a t class="btn btn-danger" [routerLink]="['/kyc/admin/clients-suspect']"
+                        data-bs-dismiss="modal">Fermer</a>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>

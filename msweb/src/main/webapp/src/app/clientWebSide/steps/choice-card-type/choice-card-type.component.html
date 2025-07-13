@@ -1,0 +1,211 @@
+<form [formGroup]="form">
+    <div class="card custom-card">
+        <div class="card-header justify-content-between">
+            <div class="card-title text-danger fs-5">
+                Chosir un type de pièce d'identitié
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="accordion accordion-solid-secondary" id="accordionSecondarySolidExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingSecondarySolidOne">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseSecondarySolidOne" aria-expanded="false"
+                            aria-controls="collapseSecondarySolidOne" (click)="setTypePiece('CNI')">
+                            Carte National d'Identité (CNI)
+                        </button>
+                    </h2>
+                    <div id="collapseSecondarySolidOne" class="accordion-collapse collapse"
+                        aria-labelledby="headingSecondarySolidOne" data-bs-parent="#accordionSecondarySolidExample"
+                        >
+
+                        <div class="mb-3 gap-2">
+
+                            <!-- Les images avec clic pour agrandir -->
+                            <div class="d-flex flex-column" style="row-gap: 2rem;">
+                                <div class="liste-piece card-title text-danger fs-6 mt-2">
+                                    Les pièces à fournir doivent respecter les formes ci-dessous...
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <div for="fieldName"
+                                            class="form-label d-flex align-items-center justify-content-center">
+                                            Photo</div>
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <img src="images/brand-logos/cardSelfie.jpg" alt="face" class="img-thumbnail preview-img"
+                                                data-img-src="picture/photo.png">
+                                        </div>
+                                    </div>
+                                    <div class=" ">
+                                        <div for="fieldName"
+                                            class="form-label d-flex align-items-center justify-content-center">
+                                            Recto</div>
+                                        <img src="images/brand-logos/recto.png" alt="recto" class="img-thumbnail preview-img"
+                                            data-img-src="picture/card-id.jpg">
+                                    </div>
+                                    <div class="">
+                                        <div for="fieldName"
+                                            class="form-label d-flex align-items-center justify-content-center">
+                                            Verso</div>
+                                        <img src="images/brand-logos/verso.png" alt="verso" class="img-thumbnail preview-img"
+                                            data-img-src="picture/card-id.jpeg">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <!-- <button type="button" class="btn btn-primary"><i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>  Clients bloqués</button> -->
+                            <div class="modal-footer">
+                                <a (click)="continuer()"
+                                    class="btn btn-secondary d-flex align-items-center justify-content-center"
+                                    data-bs-dismiss="modal">
+                                    <span class="me-2">Continuer</span> <i
+                                        class='bx bxs-right-arrow-circle side-menu__icon'></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingSecondarySolidTwo">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseSecondarySolidTwo" aria-expanded="false"
+                            aria-controls="collapseSecondarySolidTwo" (click)="setTypePiece('Passeport')">
+                            Passeport
+                        </button>
+                    </h2>
+                    <div id="collapseSecondarySolidTwo" class="accordion-collapse collapse"
+                        aria-labelledby="headingSecondarySolidTwo" data-bs-parent="#accordionSecondarySolidExample"
+                        >
+                        <div class="accordion-body">
+                            <div >
+
+                                <div class="mb-3 gap-2">
+
+                                    <!-- Les images avec clic pour agrandir -->
+                                    <div class="d-flex flex-column" style="row-gap: 2rem;">
+                                        <div class="liste-piece card-title text-danger fs-6 mt-2">
+                                            Les pièces à fournir doivent respecter les formes ci-dessous...
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                          <div>
+                                            <div for="fieldName"
+                                                 class="form-label d-flex align-items-center justify-content-center">
+                                              Photo</div>
+                                            <div class="d-flex align-items-center justify-content-center">
+                                              <img src="images/brand-logos/cardSelfie.jpg" alt="face" class="img-thumbnail preview-img"
+                                                   data-img-src="picture/photo.png">
+                                            </div>
+                                          </div>
+                                          <div class=" ">
+                                            <div for="fieldName"
+                                                 class="form-label d-flex align-items-center justify-content-center">
+                                              Recto</div>
+                                            <img src="images/brand-logos/recto.png" alt="recto" class="img-thumbnail preview-img"
+                                                 data-img-src="picture/card-id.jpg">
+                                          </div>
+                                          <div class="">
+                                            <div for="fieldName"
+                                                 class="form-label d-flex align-items-center justify-content-center">
+                                              Verso</div>
+                                            <img src="images/brand-logos/verso.png" alt="verso" class="img-thumbnail preview-img"
+                                                 data-img-src="picture/card-id.jpeg">
+                                          </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <!-- <button type="button" class="btn btn-primary"><i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>  Clients bloqués</button> -->
+                                    <div class="modal-footer">
+                                        <a (click)="continuer()"
+                                            class="btn btn-secondary d-flex align-items-center justify-content-center"
+                                            data-bs-dismiss="modal">
+                                            <span class="me-2">Continuer</span> <i
+                                                class='bx bxs-right-arrow-circle side-menu__icon'></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingSecondarySolidThree">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseSecondarySolidThree" aria-expanded="false"
+                            aria-controls="collapseSecondarySolidThree" (click)="setTypePiece('Permis de conduire')">
+                            Permit de conduire
+                        </button>
+                    </h2>
+                    <div id="collapseSecondarySolidThree" class="accordion-collapse collapse"
+                        aria-labelledby="headingSecondarySolidThree" data-bs-parent="#accordionSecondarySolidExample">
+                        <div class="accordion-body">
+                            <div >
+
+                                <div class="mb-3 gap-2">
+
+                                    <!-- Les images avec clic pour agrandir -->
+                                    <div class="d-flex flex-column" style="row-gap: 2rem;">
+                                        <div class="liste-piece card-title text-danger fs-6 mt-2">
+                                            Les pièces à fournir doivent respecter les formes ci-dessous...
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                          <div>
+                                            <div for="fieldName"
+                                                 class="form-label d-flex align-items-center justify-content-center">
+                                              Photo</div>
+                                            <div class="d-flex align-items-center justify-content-center">
+                                              <img src="images/brand-logos/cardSelfie.jpg" alt="face" class="img-thumbnail preview-img"
+                                                   data-img-src="picture/photo.png">
+                                            </div>
+                                          </div>
+                                          <div class=" ">
+                                            <div for="fieldName"
+                                                 class="form-label d-flex align-items-center justify-content-center">
+                                              Recto</div>
+                                            <img src="images/brand-logos/recto.png" alt="recto" class="img-thumbnail preview-img"
+                                                 data-img-src="picture/card-id.jpg">
+                                          </div>
+                                          <div class="">
+                                            <div for="fieldName"
+                                                 class="form-label d-flex align-items-center justify-content-center">
+                                              Verso</div>
+                                            <img src="images/brand-logos/verso.png" alt="verso" class="img-thumbnail preview-img"
+                                                 data-img-src="picture/card-id.jpeg">
+                                          </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <!-- <button type="button" class="btn btn-primary"><i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>  Clients bloqués</button> -->
+                                    <div class="modal-footer">
+                                        <a (click)="continuer()"
+                                            class="btn btn-secondary d-flex align-items-center justify-content-center"
+                                            data-bs-dismiss="modal">
+                                            <span class="me-2">Continuer</span> <i
+                                                class='bx bxs-right-arrow-circle side-menu__icon'></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="btn-group" style="float: right;">
+                <a (click)="retour()" class="btn btn-secondary-light btn-next">Retour</a>
+            </div>
+        </div>
+    </div>
+</form>

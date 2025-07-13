@@ -1,0 +1,1102 @@
+<div class="container-fluid">
+    <!-- <button (click)="listeTransaction()">lister</button> -->
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Gestion des transaction</h1>
+        <div class="ms-md-1 ms-0">
+            <nav>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="javascript:void(0);">Transaction</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Liste des transactions</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header Close -->
+
+    <!-- Start::row-1 -->
+    <div class="row d-flex align-items-top justify-content-center ">
+        <div class="col-xl-9">
+            <div class="card custom-card">
+                <div class="card-header justify-content-between">
+                    <div class="card-title">
+                        Liste des transactions : {{listeTransactions.length}} trouvés
+                    </div>
+                    <div class="d-flex align-items-center justify-content-center" style="overflow-x: auto;">
+                        <div class="d-flex align-items-end" style="gap: 0.5rem;">
+                            <div class="input-group input-group-sm border rounded" style="width: 280px;">
+                                <input type="search" class="form-control border-0 shadow-none"
+                                    placeholder="Recherchez un pays..." aria-label="Search"
+                                    aria-describedby="search-icon">
+                                <span
+                                    class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                                    style="cursor: pointer;" id="search-icon">
+                                    <i class='bx bx-search-alt-2'></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="d-flex">
+                        <div class="dropdown ms-2">
+                            <button class="btn btn-icon btn-secondary-light btn-sm btn-wave waves-light waves-effect"
+                                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ti ti-dots-vertical"></i>
+                            </button>
+                            <ul class="dropdown-menu" style="">
+                                <li><a class="dropdown-item" href="javascript:void(0);">All Invoices</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);">Paid Invoices</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);">Pending Invoices</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);">Overdue Invoices</a></li>
+                            </ul>
+                        </div>
+                    </div> -->
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive" style="overflow-x: auto;">
+                        <table class="table text-nowrap table-bordered">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Client</th>
+                                    <th scope="col">ID Transaction</th>
+                                    <th scope="col">Date transaction</th>
+                                    <th scope="col">Montant</th>
+                                    <th scope="col">Type transaction</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if(isLoading){
+                                <tr>
+                                    <td colspan="7" class="text-center"> <span class="spinner-grow spinner-grow-sm align-middle me-4"
+                                            role="status" aria-hidden="true"></span> Chargement des utilisateurs...</td>
+                                </tr>
+                                }
+                                @else if(listeTransactions.length > 0){
+                                @for (listeTransaction of listeTransactions; track listeTransaction.id) {
+                                <tr class="invoice-list">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2 lh-1">
+                                                <span class="avatar avatar-sm avatar-rounded">
+                                                    <img src="../assets/images/faces/11.jpg" alt="">
+                                                </span>
+                                            </div>
+                                            <div>
+                                                <p class="mb-0 fw-semibold">{{listeTransaction.client?.nom}}</p>
+                                                <p class="mb-0 fs-11 text-muted">
+                                                    {{listeTransaction.client?.email}}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0);" class="fw-semibold text-primary">
+                                            {{listeTransaction?.reference}}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        {{ listeTransaction?.dateTransaction | date: 'dd/MM/yy à HH:mm' }}
+                                    </td>
+
+                                    <td>
+                                        {{listeTransaction?.montantTransaction}}
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span
+                                                class="badge bg-success-transparent">{{listeTransaction?.typeTransaction?.nom}}</span>
+                                        </div>
+                                    </td>
+                                    <td class="d-flex align-items-center justify-content-center ">
+                                        <!-- <button class="btn btn-primary-light btn-icon btn-sm me-2"><i
+                                                class="ri-printer-line"></i></button> -->
+                                        <button class="btn btn-secondary-light btn-icon ms-1 btn-sm invoice-btn"
+                                            (click)="voirDetail(listeTransaction)" data-bs-toggle="modal"
+                                            data-bs-target="#imprimerTransactionModal">
+                                            <i class="ri-eye-line"></i>
+                                        </button>
+
+                                    </td>
+                                </tr>
+                                }
+                                }@else{
+                                <tr>
+                                    <td colspan="6">Aucun utilisateur trouvé.</td>
+                                </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination mb-0 float-end">
+                            <li class="page-item disabled">
+                                <a class="page-link">Previous</a>
+                            </li>
+                            <li class="page-item"><a class="page-link" href="javascript:void(0);">1</a></li>
+                            <li class="page-item active" aria-current="page">
+                                <a class="page-link" href="javascript:void(0);">2</a>
+                            </li>
+                            <li class="page-item"><a class="page-link" href="javascript:void(0);">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="javascript:void(0);">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="card custom-card">
+                <div class="card-body p-0">
+                    <div class="p-4 border-bottom border-block-end-dashed d-flex align-items-top">
+                        <div class="svg-icon-background bg-primary-transparent me-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" viewBox="0 0 24 24"
+                                class="svg-primary">
+                                <path
+                                    d="M13,16H7a1,1,0,0,0,0,2h6a1,1,0,0,0,0-2ZM9,10h2a1,1,0,0,0,0-2H9a1,1,0,0,0,0,2Zm12,2H18V3a1,1,0,0,0-.5-.87,1,1,0,0,0-1,0l-3,1.72-3-1.72a1,1,0,0,0-1,0l-3,1.72-3-1.72a1,1,0,0,0-1,0A1,1,0,0,0,2,3V19a3,3,0,0,0,3,3H19a3,3,0,0,0,3-3V13A1,1,0,0,0,21,12ZM5,20a1,1,0,0,1-1-1V4.73L6,5.87a1.08,1.08,0,0,0,1,0l3-1.72,3,1.72a1.08,1.08,0,0,0,1,0l2-1.14V19a3,3,0,0,0,.18,1Zm15-1a1,1,0,0,1-2,0V14h2Zm-7-7H7a1,1,0,0,0,0,2h6a1,1,0,0,0,0-2Z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="flex-fill">
+                            <h6 class="mb-2 fs-12">Total Invoices Amount
+                                <span class="badge bg-primary fw-semibold float-end">
+                                    12,345
+                                </span>
+                            </h6>
+                            <div class="pb-0 mt-0">
+                                <div>
+                                    <h4 class="fs-18 fw-semibold mb-2">$<span class="count-up"
+                                            data-count="192">193</span>.87K</h4>
+                                    <p class="text-muted fs-11 mb-0 lh-1">
+                                        <span class="text-success me-1 fw-semibold">
+                                            <i class="ri-arrow-up-s-line me-1 align-middle"></i>3.25%
+                                        </span>
+                                        <span>this month</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 border-bottom border-block-end-dashed d-flex align-items-top">
+                        <div class="svg-icon-background bg-success-transparent me-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="svg-success">
+                                <path
+                                    d="M11.5,20h-6a1,1,0,0,1-1-1V5a1,1,0,0,1,1-1h5V7a3,3,0,0,0,3,3h3v5a1,1,0,0,0,2,0V9s0,0,0-.06a1.31,1.31,0,0,0-.06-.27l0-.09a1.07,1.07,0,0,0-.19-.28h0l-6-6h0a1.07,1.07,0,0,0-.28-.19.29.29,0,0,0-.1,0A1.1,1.1,0,0,0,11.56,2H5.5a3,3,0,0,0-3,3V19a3,3,0,0,0,3,3h6a1,1,0,0,0,0-2Zm1-14.59L15.09,8H13.5a1,1,0,0,1-1-1ZM7.5,14h6a1,1,0,0,0,0-2h-6a1,1,0,0,0,0,2Zm4,2h-4a1,1,0,0,0,0,2h4a1,1,0,0,0,0-2Zm-4-6h1a1,1,0,0,0,0-2h-1a1,1,0,0,0,0,2Zm13.71,6.29a1,1,0,0,0-1.42,0l-3.29,3.3-1.29-1.3a1,1,0,0,0-1.42,1.42l2,2a1,1,0,0,0,1.42,0l4-4A1,1,0,0,0,21.21,16.29Z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="flex-fill">
+                            <h6 class="mb-2 fs-12">Total Paid Invoices
+                                <span class="badge bg-success fw-semibold float-end">
+                                    4,176
+                                </span>
+                            </h6>
+                            <div>
+                                <h4 class="fs-18 fw-semibold mb-2">$<span class="count-up" data-count="68.83">68</span>K
+                                </h4>
+                                <p class="text-muted fs-11 mb-0 lh-1">
+                                    <span class="text-danger me-1 fw-semibold">
+                                        <i class="ri-arrow-down-s-line me-1 align-middle"></i>1.16%
+                                    </span>
+                                    <span>this month</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-top p-4 border-bottom border-block-end-dashed">
+                        <div class="svg-icon-background bg-warning-transparent me-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24"
+                                viewBox="0 0 24 24" class="svg-warning">
+                                <path
+                                    d="M19,12h-7V5c0-0.6-0.4-1-1-1c-5,0-9,4-9,9s4,9,9,9s9-4,9-9C20,12.4,19.6,12,19,12z M12,19.9c-3.8,0.6-7.4-2.1-7.9-5.9C3.5,10.2,6.2,6.6,10,6.1V13c0,0.6,0.4,1,1,1h6.9C17.5,17.1,15.1,19.5,12,19.9z M15,2c-0.6,0-1,0.4-1,1v6c0,0.6,0.4,1,1,1h6c0.6,0,1-0.4,1-1C22,5.1,18.9,2,15,2z M16,8V4.1C18,4.5,19.5,6,19.9,8H16z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="flex-fill">
+                            <h6 class="mb-2 fs-12">Pending Invoices
+                                <span class="badge bg-warning fw-semibold float-end">
+                                    7,064
+                                </span>
+                            </h6>
+                            <div>
+                                <h4 class="fs-18 fw-semibold mb-2">$<span class="count-up" data-count="81.57">81</span>K
+                                </h4>
+                                <p class="text-muted fs-11 mb-0 lh-1">
+                                    <span class="text-success me-1 fw-semibold">
+                                        <i class="ri-arrow-up-s-line me-1 align-middle"></i>0.25%
+                                    </span>
+                                    <span>this month</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-top p-4 border-bottom border-block-end-dashed">
+                        <div class="svg-icon-background bg-light me-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24"
+                                viewBox="0 0 24 24" class="svg-dark">
+                                <path
+                                    d="M19,12h-7V5c0-0.6-0.4-1-1-1c-5,0-9,4-9,9s4,9,9,9s9-4,9-9C20,12.4,19.6,12,19,12z M12,19.9c-3.8,0.6-7.4-2.1-7.9-5.9C3.5,10.2,6.2,6.6,10,6.1V13c0,0.6,0.4,1,1,1h6.9C17.5,17.1,15.1,19.5,12,19.9z M15,2c-0.6,0-1,0.4-1,1v6c0,0.6,0.4,1,1,1h6c0.6,0,1-0.4,1-1C22,5.1,18.9,2,15,2z M16,8V4.1C18,4.5,19.5,6,19.9,8H16z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="flex-fill">
+                            <h6 class="mb-2 fs-12">Overdue Invoices
+                                <span class="badge bg-light text-default fw-semibold float-end">
+                                    1,105
+                                </span>
+                            </h6>
+                            <div>
+                                <h4 class="fs-18 fw-semibold mb-2">$<span class="count-up" data-count="32.47">33</span>K
+                                </h4>
+                                <p class="text-muted fs-11 mb-0 lh-1">
+                                    <span class="text-success me-1 fw-semibFold">
+                                        <i class="ri-arrow-down-s-line me-1 align-middle"></i>0.46%
+                                    </span>
+                                    <span>this month</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="fs-15 fw-semibold">Invoice Status <span class="text-muted fw-normal">(Last 6
+                                months) :</span></p>
+                        <div id="invoice-list-stats" style="min-height: 225px;">
+                            <div id="apexcharts5p1ar098"
+                                class="apexcharts-canvas apexcharts5p1ar098 apexcharts-theme-light"
+                                style="width: 232px; height: 210px;"><svg id="SvgjsSvg1001" width="232" height="210"
+                                    xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.dev"
+                                    class="apexcharts-svg" xmlns:data="ApexChartsNS" transform="translate(0, 0)"
+                                    style="background: transparent;">
+                                    <foreignObject x="0" y="0" width="232" height="210">
+                                        <div class="apexcharts-legend apexcharts-align-center apx-legend-position-bottom"
+                                            xmlns="http://www.w3.org/1999/xhtml"
+                                            style="inset: auto 0px 1px; position: absolute; max-height: 105px;">
+                                            <div class="apexcharts-legend-series" style="margin: 2px 5px;" rel="1"
+                                                seriesname="Total" data:collapsed="false"><span
+                                                    class="apexcharts-legend-marker"
+                                                    style="background: rgb(75, 155, 250) !important; color: rgb(75, 155, 250); height: 12px; width: 12px; left: 0px; top: 0px; border-width: 0px; border-color: rgb(255, 255, 255); border-radius: 2px;"
+                                                    rel="1" data:collapsed="false"></span><span
+                                                    class="apexcharts-legend-text"
+                                                    style="color: rgb(55, 61, 63); font-size: 12px; font-weight: 400; font-family: Helvetica, Arial, sans-serif;"
+                                                    rel="1" i="0" data:default-text="Total"
+                                                    data:collapsed="false">Total</span></div>
+                                            <div class="apexcharts-legend-series" style="margin: 2px 5px;" rel="2"
+                                                seriesname="Paid" data:collapsed="false"><span
+                                                    class="apexcharts-legend-marker"
+                                                    style="background: rgb(40, 209, 147) !important; color: rgb(40, 209, 147); height: 12px; width: 12px; left: 0px; top: 0px; border-width: 0px; border-color: rgb(255, 255, 255); border-radius: 2px;"
+                                                    rel="2" data:collapsed="false"></span><span
+                                                    class="apexcharts-legend-text"
+                                                    style="color: rgb(55, 61, 63); font-size: 12px; font-weight: 400; font-family: Helvetica, Arial, sans-serif;"
+                                                    rel="2" i="1" data:default-text="Paid"
+                                                    data:collapsed="false">Paid</span></div>
+                                            <div class="apexcharts-legend-series" style="margin: 2px 5px;" rel="3"
+                                                seriesname="Pending" data:collapsed="false"><span
+                                                    class="apexcharts-legend-marker"
+                                                    style="background: rgb(255, 190, 20) !important; color: rgb(255, 190, 20); height: 12px; width: 12px; left: 0px; top: 0px; border-width: 0px; border-color: rgb(255, 255, 255); border-radius: 2px;"
+                                                    rel="3" data:collapsed="false"></span><span
+                                                    class="apexcharts-legend-text"
+                                                    style="color: rgb(55, 61, 63); font-size: 12px; font-weight: 400; font-family: Helvetica, Arial, sans-serif;"
+                                                    rel="3" i="2" data:default-text="Pending"
+                                                    data:collapsed="false">Pending</span></div>
+                                            <div class="apexcharts-legend-series" style="margin: 2px 5px;" rel="4"
+                                                seriesname="Overdue" data:collapsed="false"><span
+                                                    class="apexcharts-legend-marker"
+                                                    style="background: rgb(243, 246, 248) !important; color: rgb(243, 246, 248); height: 12px; width: 12px; left: 0px; top: 0px; border-width: 0px; border-color: rgb(255, 255, 255); border-radius: 2px;"
+                                                    rel="4" data:collapsed="false"></span><span
+                                                    class="apexcharts-legend-text"
+                                                    style="color: rgb(55, 61, 63); font-size: 12px; font-weight: 400; font-family: Helvetica, Arial, sans-serif;"
+                                                    rel="4" i="3" data:default-text="Overdue"
+                                                    data:collapsed="false">Overdue</span></div>
+                                        </div>
+                                        <style type="text/css">
+                                            .apexcharts-legend {
+                                                display: flex;
+                                                overflow: auto;
+                                                padding: 0 10px;
+                                            }
+
+                                            .apexcharts-legend.apx-legend-position-bottom,
+                                            .apexcharts-legend.apx-legend-position-top {
+                                                flex-wrap: wrap
+                                            }
+
+                                            .apexcharts-legend.apx-legend-position-right,
+                                            .apexcharts-legend.apx-legend-position-left {
+                                                flex-direction: column;
+                                                bottom: 0;
+                                            }
+
+                                            .apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left,
+                                            .apexcharts-legend.apx-legend-position-top.apexcharts-align-left,
+                                            .apexcharts-legend.apx-legend-position-right,
+                                            .apexcharts-legend.apx-legend-position-left {
+                                                justify-content: flex-start;
+                                            }
+
+                                            .apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center,
+                                            .apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
+                                                justify-content: center;
+                                            }
+
+                                            .apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right,
+                                            .apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
+                                                justify-content: flex-end;
+                                            }
+
+                                            .apexcharts-legend-series {
+                                                cursor: pointer;
+                                                line-height: normal;
+                                            }
+
+                                            .apexcharts-legend.apx-legend-position-bottom .apexcharts-legend-series,
+                                            .apexcharts-legend.apx-legend-position-top .apexcharts-legend-series {
+                                                display: flex;
+                                                align-items: center;
+                                            }
+
+                                            .apexcharts-legend-text {
+                                                position: relative;
+                                                font-size: 14px;
+                                            }
+
+                                            .apexcharts-legend-text *,
+                                            .apexcharts-legend-marker * {
+                                                pointer-events: none;
+                                            }
+
+                                            .apexcharts-legend-marker {
+                                                position: relative;
+                                                display: inline-block;
+                                                cursor: pointer;
+                                                margin-right: 3px;
+                                                border-style: solid;
+                                            }
+
+                                            .apexcharts-legend.apexcharts-align-right .apexcharts-legend-series,
+                                            .apexcharts-legend.apexcharts-align-left .apexcharts-legend-series {
+                                                display: inline-block;
+                                            }
+
+                                            .apexcharts-legend-series.apexcharts-no-click {
+                                                cursor: auto;
+                                            }
+
+                                            .apexcharts-legend .apexcharts-hidden-zero-series,
+                                            .apexcharts-legend .apexcharts-hidden-null-series {
+                                                display: none !important;
+                                            }
+
+                                            .apexcharts-inactive-legend {
+                                                opacity: 0.45;
+                                            }
+                                        </style>
+                                    </foreignObject>
+                                    <g id="SvgjsG1115" class="apexcharts-yaxis" rel="0"
+                                        transform="translate(16.966659545898438, 0)">
+                                        <g id="SvgjsG1116" class="apexcharts-yaxis-texts-g"><text id="SvgjsText1118"
+                                                font-family="Helvetica, Arial, sans-serif" x="20" y="31.4"
+                                                text-anchor="end" dominant-baseline="auto" font-size="11px"
+                                                font-weight="600" fill="#8c9097"
+                                                class="apexcharts-text apexcharts-yaxis-label apexcharts-xaxis-label"
+                                                style="font-family: Helvetica, Arial, sans-serif;">
+                                                <tspan id="SvgjsTspan1119">240</tspan>
+                                                <title>240</title>
+                                            </text><text id="SvgjsText1121" font-family="Helvetica, Arial, sans-serif"
+                                                x="20" y="58.546" text-anchor="end" dominant-baseline="auto"
+                                                font-size="11px" font-weight="600" fill="#8c9097"
+                                                class="apexcharts-text apexcharts-yaxis-label apexcharts-xaxis-label"
+                                                style="font-family: Helvetica, Arial, sans-serif;">
+                                                <tspan id="SvgjsTspan1122">180</tspan>
+                                                <title>180</title>
+                                            </text><text id="SvgjsText1124" font-family="Helvetica, Arial, sans-serif"
+                                                x="20" y="85.69200000000001" text-anchor="end" dominant-baseline="auto"
+                                                font-size="11px" font-weight="600" fill="#8c9097"
+                                                class="apexcharts-text apexcharts-yaxis-label apexcharts-xaxis-label"
+                                                style="font-family: Helvetica, Arial, sans-serif;">
+                                                <tspan id="SvgjsTspan1125">120</tspan>
+                                                <title>120</title>
+                                            </text><text id="SvgjsText1127" font-family="Helvetica, Arial, sans-serif"
+                                                x="20" y="112.83800000000001" text-anchor="end" dominant-baseline="auto"
+                                                font-size="11px" font-weight="600" fill="#8c9097"
+                                                class="apexcharts-text apexcharts-yaxis-label apexcharts-xaxis-label"
+                                                style="font-family: Helvetica, Arial, sans-serif;">
+                                                <tspan id="SvgjsTspan1128">60</tspan>
+                                                <title>60</title>
+                                            </text><text id="SvgjsText1130" font-family="Helvetica, Arial, sans-serif"
+                                                x="20" y="139.984" text-anchor="end" dominant-baseline="auto"
+                                                font-size="11px" font-weight="600" fill="#8c9097"
+                                                class="apexcharts-text apexcharts-yaxis-label apexcharts-xaxis-label"
+                                                style="font-family: Helvetica, Arial, sans-serif;">
+                                                <tspan id="SvgjsTspan1131">0</tspan>
+                                                <title>0</title>
+                                            </text></g>
+                                    </g>
+                                    <g id="SvgjsG1003" class="apexcharts-inner apexcharts-graphical"
+                                        transform="translate(46.96665954589844, 30)">
+                                        <defs id="SvgjsDefs1002">
+                                            <linearGradient id="SvgjsLinearGradient1006" x1="0" y1="0" x2="0" y2="1">
+                                                <stop id="SvgjsStop1007" stop-opacity="0.4"
+                                                    stop-color="rgba(216,227,240,0.4)" offset="0"></stop>
+                                                <stop id="SvgjsStop1008" stop-opacity="0.5"
+                                                    stop-color="rgba(190,209,230,0.5)" offset="1"></stop>
+                                                <stop id="SvgjsStop1009" stop-opacity="0.5"
+                                                    stop-color="rgba(190,209,230,0.5)" offset="1"></stop>
+                                            </linearGradient>
+                                            <clipPath id="gridRectMask5p1ar098">
+                                                <rect id="SvgjsRect1011" width="179.03334045410156" height="108.584"
+                                                    x="-2" y="0" rx="0" ry="0" opacity="1" stroke-width="0"
+                                                    stroke="none" stroke-dasharray="0" fill="#fff"></rect>
+                                            </clipPath>
+                                            <clipPath id="forecastMask5p1ar098"></clipPath>
+                                            <clipPath id="nonForecastMask5p1ar098"></clipPath>
+                                            <clipPath id="gridRectMarkerMask5p1ar098">
+                                                <rect id="SvgjsRect1012" width="179.03334045410156" height="112.584"
+                                                    x="-2" y="-2" rx="0" ry="0" opacity="1" stroke-width="0"
+                                                    stroke="none" stroke-dasharray="0" fill="#fff"></rect>
+                                            </clipPath>
+                                        </defs>
+                                        <rect id="SvgjsRect1010" width="7.293055852254231" height="108.584" x="0" y="0"
+                                            rx="0" ry="0" opacity="1" stroke-width="0" stroke-dasharray="3"
+                                            fill="url(#SvgjsLinearGradient1006)" class="apexcharts-xcrosshairs"
+                                            y2="108.584" filter="none" fill-opacity="0.9"></rect>
+                                        <line id="SvgjsLine1078" x1="0" y1="109.584" x2="0" y2="115.584"
+                                            stroke="#e0e0e0" stroke-dasharray="0" stroke-linecap="butt"
+                                            class="apexcharts-xaxis-tick"></line>
+                                        <line id="SvgjsLine1079" x1="29.172223409016926" y1="109.584"
+                                            x2="29.172223409016926" y2="115.584" stroke="#e0e0e0" stroke-dasharray="0"
+                                            stroke-linecap="butt" class="apexcharts-xaxis-tick"></line>
+                                        <line id="SvgjsLine1080" x1="58.34444681803385" y1="109.584"
+                                            x2="58.34444681803385" y2="115.584" stroke="#e0e0e0" stroke-dasharray="0"
+                                            stroke-linecap="butt" class="apexcharts-xaxis-tick"></line>
+                                        <line id="SvgjsLine1081" x1="87.51667022705078" y1="109.584"
+                                            x2="87.51667022705078" y2="115.584" stroke="#e0e0e0" stroke-dasharray="0"
+                                            stroke-linecap="butt" class="apexcharts-xaxis-tick"></line>
+                                        <line id="SvgjsLine1082" x1="116.6888936360677" y1="109.584"
+                                            x2="116.6888936360677" y2="115.584" stroke="#e0e0e0" stroke-dasharray="0"
+                                            stroke-linecap="butt" class="apexcharts-xaxis-tick"></line>
+                                        <line id="SvgjsLine1083" x1="145.86111704508463" y1="109.584"
+                                            x2="145.86111704508463" y2="115.584" stroke="#e0e0e0" stroke-dasharray="0"
+                                            stroke-linecap="butt" class="apexcharts-xaxis-tick"></line>
+                                        <line id="SvgjsLine1084" x1="175.03334045410156" y1="109.584"
+                                            x2="175.03334045410156" y2="115.584" stroke="#e0e0e0" stroke-dasharray="0"
+                                            stroke-linecap="butt" class="apexcharts-xaxis-tick"></line>
+                                        <g id="SvgjsG1074" class="apexcharts-grid">
+                                            <g id="SvgjsG1075" class="apexcharts-gridlines-horizontal">
+                                                <line id="SvgjsLine1086" x1="0" y1="27.146" x2="175.03334045410156"
+                                                    y2="27.146" stroke="#f2f5f7" stroke-dasharray="0"
+                                                    stroke-linecap="butt" class="apexcharts-gridline"></line>
+                                                <line id="SvgjsLine1087" x1="0" y1="54.292" x2="175.03334045410156"
+                                                    y2="54.292" stroke="#f2f5f7" stroke-dasharray="0"
+                                                    stroke-linecap="butt" class="apexcharts-gridline"></line>
+                                                <line id="SvgjsLine1088" x1="0" y1="81.438" x2="175.03334045410156"
+                                                    y2="81.438" stroke="#f2f5f7" stroke-dasharray="0"
+                                                    stroke-linecap="butt" class="apexcharts-gridline"></line>
+                                            </g>
+                                            <g id="SvgjsG1076" class="apexcharts-gridlines-vertical"></g>
+                                            <line id="SvgjsLine1091" x1="0" y1="108.584" x2="175.03334045410156"
+                                                y2="108.584" stroke="transparent" stroke-dasharray="0"
+                                                stroke-linecap="butt"></line>
+                                            <line id="SvgjsLine1090" x1="0" y1="1" x2="0" y2="108.584"
+                                                stroke="transparent" stroke-dasharray="0" stroke-linecap="butt">
+                                            </line>
+                                        </g>
+                                        <g id="SvgjsG1077" class="apexcharts-grid-borders">
+                                            <line id="SvgjsLine1085" x1="0" y1="0" x2="175.03334045410156" y2="0"
+                                                stroke="#f2f5f7" stroke-dasharray="0" stroke-linecap="butt"
+                                                class="apexcharts-gridline"></line>
+                                            <line id="SvgjsLine1089" x1="0" y1="108.584" x2="175.03334045410156"
+                                                y2="108.584" stroke="#f2f5f7" stroke-dasharray="0" stroke-linecap="butt"
+                                                class="apexcharts-gridline"></line>
+                                            <line id="SvgjsLine1114" x1="0" y1="109.584" x2="175.03334045410156"
+                                                y2="109.584" stroke="#e0e0e0" stroke-dasharray="0" stroke-width="1"
+                                                stroke-linecap="butt"></line>
+                                        </g>
+                                        <g id="SvgjsG1013" class="apexcharts-bar-series apexcharts-plot-series">
+                                            <g id="SvgjsG1014" class="apexcharts-series" seriesName="Total" rel="1"
+                                                data:realIndex="0">
+                                                <path id="SvgjsPath1018"
+                                                    d="M10.939583778381348 108.58500000000001L10.939583778381348 74.20006666666667L18.23263963063558 74.20006666666667L18.23263963063558 108.58500000000001L10.939583778381348 108.58500000000001C10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001C10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001C10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001C10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001 10.939583778381348 108.58500000000001 "
+                                                    fill="rgba(75,155,250,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="0"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 10.939583778381348 108.58500000000001 L 10.939583778381348 74.20006666666667 L 18.23263963063558 74.20006666666667 L 18.23263963063558 108.58500000000001 z"
+                                                    pathFrom="M 10.939583778381348 108.58500000000001 L 10.939583778381348 108.58500000000001 L 18.23263963063558 108.58500000000001 L 18.23263963063558 108.58500000000001 L 18.23263963063558 108.58500000000001 L 18.23263963063558 108.58500000000001 L 18.23263963063558 108.58500000000001 L 10.939583778381348 108.58500000000001 z"
+                                                    cy="74.19906666666667" cx="40.11180718739827" j="0" val="76"
+                                                    barHeight="34.384933333333336" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1020"
+                                                    d="M40.11180718739827 108.58500000000001L40.11180718739827 70.12816666666667L47.4048630396525 70.12816666666667L47.4048630396525 108.58500000000001L40.11180718739827 108.58500000000001C40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001C40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001C40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001C40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001 40.11180718739827 108.58500000000001 "
+                                                    fill="rgba(75,155,250,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="0"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 40.11180718739827 108.58500000000001 L 40.11180718739827 70.12816666666667 L 47.4048630396525 70.12816666666667 L 47.4048630396525 108.58500000000001 z"
+                                                    pathFrom="M 40.11180718739827 108.58500000000001 L 40.11180718739827 108.58500000000001 L 47.4048630396525 108.58500000000001 L 47.4048630396525 108.58500000000001 L 47.4048630396525 108.58500000000001 L 47.4048630396525 108.58500000000001 L 47.4048630396525 108.58500000000001 L 40.11180718739827 108.58500000000001 z"
+                                                    cy="70.12716666666667" cx="69.28403059641519" j="1" val="85"
+                                                    barHeight="38.456833333333336" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1022"
+                                                    d="M69.28403059641519 108.58500000000001L69.28403059641519 62.88923333333333L76.57708644866942 62.88923333333333L76.57708644866942 108.58500000000001L69.28403059641519 108.58500000000001C69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001C69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001C69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001C69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001 69.28403059641519 108.58500000000001 "
+                                                    fill="rgba(75,155,250,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="0"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 69.28403059641519 108.58500000000001 L 69.28403059641519 62.88923333333333 L 76.57708644866942 62.88923333333333 L 76.57708644866942 108.58500000000001 z"
+                                                    pathFrom="M 69.28403059641519 108.58500000000001 L 69.28403059641519 108.58500000000001 L 76.57708644866942 108.58500000000001 L 76.57708644866942 108.58500000000001 L 76.57708644866942 108.58500000000001 L 76.57708644866942 108.58500000000001 L 76.57708644866942 108.58500000000001 L 69.28403059641519 108.58500000000001 z"
+                                                    cy="62.88823333333333" cx="98.45625400543211" j="2" val="101"
+                                                    barHeight="45.69576666666667" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1024"
+                                                    d="M98.45625400543211 108.58500000000001L98.45625400543211 64.24653333333333L105.74930985768634 64.24653333333333L105.74930985768634 108.58500000000001L98.45625400543211 108.58500000000001C98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001C98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001C98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001C98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001 98.45625400543211 108.58500000000001 "
+                                                    fill="rgba(75,155,250,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="0"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 98.45625400543211 108.58500000000001 L 98.45625400543211 64.24653333333333 L 105.74930985768634 64.24653333333333 L 105.74930985768634 108.58500000000001 z"
+                                                    pathFrom="M 98.45625400543211 108.58500000000001 L 98.45625400543211 108.58500000000001 L 105.74930985768634 108.58500000000001 L 105.74930985768634 108.58500000000001 L 105.74930985768634 108.58500000000001 L 105.74930985768634 108.58500000000001 L 105.74930985768634 108.58500000000001 L 98.45625400543211 108.58500000000001 z"
+                                                    cy="64.24553333333333" cx="127.62847741444904" j="3" val="98"
+                                                    barHeight="44.33846666666667" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1026"
+                                                    d="M127.62847741444904 108.58500000000001L127.62847741444904 69.2233L134.92153326670328 69.2233L134.92153326670328 108.58500000000001L127.62847741444904 108.58500000000001C127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001C127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001C127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001C127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001 127.62847741444904 108.58500000000001 "
+                                                    fill="rgba(75,155,250,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="0"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 127.62847741444904 108.58500000000001 L 127.62847741444904 69.2233 L 134.92153326670328 69.2233 L 134.92153326670328 108.58500000000001 z"
+                                                    pathFrom="M 127.62847741444904 108.58500000000001 L 127.62847741444904 108.58500000000001 L 134.92153326670328 108.58500000000001 L 134.92153326670328 108.58500000000001 L 134.92153326670328 108.58500000000001 L 134.92153326670328 108.58500000000001 L 134.92153326670328 108.58500000000001 L 127.62847741444904 108.58500000000001 z"
+                                                    cy="69.22229999999999" cx="156.80070082346597" j="4" val="87"
+                                                    barHeight="39.361700000000006" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1028"
+                                                    d="M156.80070082346597 108.58500000000001L156.80070082346597 61.079499999999996L164.09375667572021 61.079499999999996L164.09375667572021 108.58500000000001L156.80070082346597 108.58500000000001C156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001C156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001C156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001C156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001 156.80070082346597 108.58500000000001 "
+                                                    fill="rgba(75,155,250,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="0"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 156.80070082346597 108.58500000000001 L 156.80070082346597 61.079499999999996 L 164.09375667572021 61.079499999999996 L 164.09375667572021 108.58500000000001 z"
+                                                    pathFrom="M 156.80070082346597 108.58500000000001 L 156.80070082346597 108.58500000000001 L 164.09375667572021 108.58500000000001 L 164.09375667572021 108.58500000000001 L 164.09375667572021 108.58500000000001 L 164.09375667572021 108.58500000000001 L 164.09375667572021 108.58500000000001 L 156.80070082346597 108.58500000000001 z"
+                                                    cy="61.0785" cx="185.9729242324829" j="5" val="105"
+                                                    barHeight="47.505500000000005" barWidth="7.293055852254231">
+                                                </path>
+                                                <g id="SvgjsG1016" class="apexcharts-bar-goals-markers">
+                                                    <g id="SvgjsG1017" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1019" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1021" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1023" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1025" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1027" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                </g>
+                                            </g>
+                                            <g id="SvgjsG1029" class="apexcharts-series" seriesName="Paid" rel="2"
+                                                data:realIndex="1">
+                                                <path id="SvgjsPath1033"
+                                                    d="M10.939583778381348 74.20106666666668L10.939583778381348 58.3659L18.23263963063558 58.3659L18.23263963063558 74.20106666666668L10.939583778381348 74.20106666666668C10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668C10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668C10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668C10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668 10.939583778381348 74.20106666666668 "
+                                                    fill="rgba(40,209,147,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="1"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 10.939583778381348 74.20106666666668 L 10.939583778381348 58.3659 L 18.23263963063558 58.3659 L 18.23263963063558 74.20106666666668 z"
+                                                    pathFrom="M 10.939583778381348 74.20106666666668 L 10.939583778381348 74.20106666666668 L 18.23263963063558 74.20106666666668 L 18.23263963063558 74.20106666666668 L 18.23263963063558 74.20106666666668 L 18.23263963063558 74.20106666666668 L 18.23263963063558 74.20106666666668 L 10.939583778381348 74.20106666666668 z"
+                                                    cy="58.364900000000006" cx="40.11180718739827" j="0" val="35"
+                                                    barHeight="15.835166666666668" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1035"
+                                                    d="M40.11180718739827 70.12916666666668L40.11180718739827 51.5794L47.4048630396525 51.5794L47.4048630396525 70.12916666666668L40.11180718739827 70.12916666666668C40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668C40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668C40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668C40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668 40.11180718739827 70.12916666666668 "
+                                                    fill="rgba(40,209,147,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="1"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 40.11180718739827 70.12916666666668 L 40.11180718739827 51.5794 L 47.4048630396525 51.5794 L 47.4048630396525 70.12916666666668 z"
+                                                    pathFrom="M 40.11180718739827 70.12916666666668 L 40.11180718739827 70.12916666666668 L 47.4048630396525 70.12916666666668 L 47.4048630396525 70.12916666666668 L 47.4048630396525 70.12916666666668 L 47.4048630396525 70.12916666666668 L 47.4048630396525 70.12916666666668 L 40.11180718739827 70.12916666666668 z"
+                                                    cy="51.5784" cx="69.28403059641519" j="1" val="41"
+                                                    barHeight="18.549766666666667" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1037"
+                                                    d="M69.28403059641519 62.89023333333333L69.28403059641519 46.60263333333332L76.57708644866942 46.60263333333332L76.57708644866942 62.89023333333333L69.28403059641519 62.89023333333333C69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333C69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333C69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333C69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333 69.28403059641519 62.89023333333333 "
+                                                    fill="rgba(40,209,147,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="1"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 69.28403059641519 62.89023333333333 L 69.28403059641519 46.60263333333332 L 76.57708644866942 46.60263333333332 L 76.57708644866942 62.89023333333333 z"
+                                                    pathFrom="M 69.28403059641519 62.89023333333333 L 69.28403059641519 62.89023333333333 L 76.57708644866942 62.89023333333333 L 76.57708644866942 62.89023333333333 L 76.57708644866942 62.89023333333333 L 76.57708644866942 62.89023333333333 L 76.57708644866942 62.89023333333333 L 69.28403059641519 62.89023333333333 z"
+                                                    cy="46.601633333333325" cx="98.45625400543211" j="2" val="36"
+                                                    barHeight="16.2876" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1039"
+                                                    d="M98.45625400543211 64.24753333333334L98.45625400543211 52.48426666666666L105.74930985768634 52.48426666666666L105.74930985768634 64.24753333333334L98.45625400543211 64.24753333333334C98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334C98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334C98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334C98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334 98.45625400543211 64.24753333333334 "
+                                                    fill="rgba(40,209,147,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="1"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 98.45625400543211 64.24753333333334 L 98.45625400543211 52.48426666666666 L 105.74930985768634 52.48426666666666 L 105.74930985768634 64.24753333333334 z"
+                                                    pathFrom="M 98.45625400543211 64.24753333333334 L 98.45625400543211 64.24753333333334 L 105.74930985768634 64.24753333333334 L 105.74930985768634 64.24753333333334 L 105.74930985768634 64.24753333333334 L 105.74930985768634 64.24753333333334 L 105.74930985768634 64.24753333333334 L 98.45625400543211 64.24753333333334 z"
+                                                    cy="52.483266666666665" cx="127.62847741444904" j="3" val="26"
+                                                    barHeight="11.763266666666668" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1041"
+                                                    d="M127.62847741444904 69.2243L127.62847741444904 48.864799999999995L134.92153326670328 48.864799999999995L134.92153326670328 69.2243L127.62847741444904 69.2243C127.62847741444904 69.2243 127.62847741444904 69.2243 127.62847741444904 69.2243C127.62847741444904 69.2243 127.62847741444904 69.2243 127.62847741444904 69.2243C127.62847741444904 69.2243 127.62847741444904 69.2243 127.62847741444904 69.2243C127.62847741444904 69.2243 127.62847741444904 69.2243 127.62847741444904 69.2243 "
+                                                    fill="rgba(40,209,147,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="1"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 127.62847741444904 69.2243 L 127.62847741444904 48.864799999999995 L 134.92153326670328 48.864799999999995 L 134.92153326670328 69.2243 z"
+                                                    pathFrom="M 127.62847741444904 69.2243 L 127.62847741444904 69.2243 L 134.92153326670328 69.2243 L 134.92153326670328 69.2243 L 134.92153326670328 69.2243 L 134.92153326670328 69.2243 L 134.92153326670328 69.2243 L 127.62847741444904 69.2243 z"
+                                                    cy="48.8638" cx="156.80070082346597" j="4" val="45"
+                                                    barHeight="20.3595" barWidth="7.293055852254231"></path>
+                                                <path id="SvgjsPath1043"
+                                                    d="M156.80070082346597 61.080499999999994L156.80070082346597 39.36369999999999L164.09375667572021 39.36369999999999L164.09375667572021 61.080499999999994L156.80070082346597 61.080499999999994C156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994C156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994C156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994C156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994 156.80070082346597 61.080499999999994 "
+                                                    fill="rgba(40,209,147,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="1"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 156.80070082346597 61.080499999999994 L 156.80070082346597 39.36369999999999 L 164.09375667572021 39.36369999999999 L 164.09375667572021 61.080499999999994 z"
+                                                    pathFrom="M 156.80070082346597 61.080499999999994 L 156.80070082346597 61.080499999999994 L 164.09375667572021 61.080499999999994 L 164.09375667572021 61.080499999999994 L 164.09375667572021 61.080499999999994 L 164.09375667572021 61.080499999999994 L 164.09375667572021 61.080499999999994 L 156.80070082346597 61.080499999999994 z"
+                                                    cy="39.36269999999999" cx="185.9729242324829" j="5" val="48"
+                                                    barHeight="21.716800000000003" barWidth="7.293055852254231">
+                                                </path>
+                                                <g id="SvgjsG1031" class="apexcharts-bar-goals-markers">
+                                                    <g id="SvgjsG1032" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1034" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1036" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1038" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1040" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1042" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                </g>
+                                            </g>
+                                            <g id="SvgjsG1044" class="apexcharts-series" seriesName="Pending" rel="3"
+                                                data:realIndex="2">
+                                                <path id="SvgjsPath1048"
+                                                    d="M10.939583778381348 58.3669L10.939583778381348 38.45983333333333L18.23263963063558 38.45983333333333L18.23263963063558 58.3669L10.939583778381348 58.3669C10.939583778381348 58.3669 10.939583778381348 58.3669 10.939583778381348 58.3669C10.939583778381348 58.3669 10.939583778381348 58.3669 10.939583778381348 58.3669C10.939583778381348 58.3669 10.939583778381348 58.3669 10.939583778381348 58.3669C10.939583778381348 58.3669 10.939583778381348 58.3669 10.939583778381348 58.3669 "
+                                                    fill="rgba(255,190,20,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="2"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 10.939583778381348 58.3669 L 10.939583778381348 38.45983333333333 L 18.23263963063558 38.45983333333333 L 18.23263963063558 58.3669 z"
+                                                    pathFrom="M 10.939583778381348 58.3669 L 10.939583778381348 58.3669 L 18.23263963063558 58.3669 L 18.23263963063558 58.3669 L 18.23263963063558 58.3669 L 18.23263963063558 58.3669 L 18.23263963063558 58.3669 L 10.939583778381348 58.3669 z"
+                                                    cy="38.45883333333333" cx="40.11180718739827" j="0" val="44"
+                                                    barHeight="19.90706666666667" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1050"
+                                                    d="M40.11180718739827 51.5804L40.11180718739827 26.696566666666666L47.4048630396525 26.696566666666666L47.4048630396525 51.5804L40.11180718739827 51.5804C40.11180718739827 51.5804 40.11180718739827 51.5804 40.11180718739827 51.5804C40.11180718739827 51.5804 40.11180718739827 51.5804 40.11180718739827 51.5804C40.11180718739827 51.5804 40.11180718739827 51.5804 40.11180718739827 51.5804C40.11180718739827 51.5804 40.11180718739827 51.5804 40.11180718739827 51.5804 "
+                                                    fill="rgba(255,190,20,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="2"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 40.11180718739827 51.5804 L 40.11180718739827 26.696566666666666 L 47.4048630396525 26.696566666666666 L 47.4048630396525 51.5804 z"
+                                                    pathFrom="M 40.11180718739827 51.5804 L 40.11180718739827 51.5804 L 47.4048630396525 51.5804 L 47.4048630396525 51.5804 L 47.4048630396525 51.5804 L 47.4048630396525 51.5804 L 47.4048630396525 51.5804 L 40.11180718739827 51.5804 z"
+                                                    cy="26.695566666666664" cx="69.28403059641519" j="1" val="55"
+                                                    barHeight="24.883833333333335" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1052"
+                                                    d="M69.28403059641519 46.60363333333332L69.28403059641519 20.81493333333332L76.57708644866942 20.81493333333332L76.57708644866942 46.60363333333332L69.28403059641519 46.60363333333332C69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332C69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332C69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332C69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332 69.28403059641519 46.60363333333332 "
+                                                    fill="rgba(255,190,20,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="2"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 69.28403059641519 46.60363333333332 L 69.28403059641519 20.81493333333332 L 76.57708644866942 20.81493333333332 L 76.57708644866942 46.60363333333332 z"
+                                                    pathFrom="M 69.28403059641519 46.60363333333332 L 69.28403059641519 46.60363333333332 L 76.57708644866942 46.60363333333332 L 76.57708644866942 46.60363333333332 L 76.57708644866942 46.60363333333332 L 76.57708644866942 46.60363333333332 L 76.57708644866942 46.60363333333332 L 69.28403059641519 46.60363333333332 z"
+                                                    cy="20.81393333333332" cx="98.45625400543211" j="2" val="57"
+                                                    barHeight="25.788700000000002" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1054"
+                                                    d="M98.45625400543211 52.48526666666666L98.45625400543211 27.148999999999994L105.74930985768634 27.148999999999994L105.74930985768634 52.48526666666666L98.45625400543211 52.48526666666666C98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666C98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666C98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666C98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666 98.45625400543211 52.48526666666666 "
+                                                    fill="rgba(255,190,20,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="2"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 98.45625400543211 52.48526666666666 L 98.45625400543211 27.148999999999994 L 105.74930985768634 27.148999999999994 L 105.74930985768634 52.48526666666666 z"
+                                                    pathFrom="M 98.45625400543211 52.48526666666666 L 98.45625400543211 52.48526666666666 L 105.74930985768634 52.48526666666666 L 105.74930985768634 52.48526666666666 L 105.74930985768634 52.48526666666666 L 105.74930985768634 52.48526666666666 L 105.74930985768634 52.48526666666666 L 98.45625400543211 52.48526666666666 z"
+                                                    cy="27.147999999999993" cx="127.62847741444904" j="3" val="56"
+                                                    barHeight="25.33626666666667" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1056"
+                                                    d="M127.62847741444904 48.86579999999999L127.62847741444904 21.26736666666666L134.92153326670328 21.26736666666666L134.92153326670328 48.86579999999999L127.62847741444904 48.86579999999999C127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999C127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999C127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999C127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999 127.62847741444904 48.86579999999999 "
+                                                    fill="rgba(255,190,20,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="2"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 127.62847741444904 48.86579999999999 L 127.62847741444904 21.26736666666666 L 134.92153326670328 21.26736666666666 L 134.92153326670328 48.86579999999999 z"
+                                                    pathFrom="M 127.62847741444904 48.86579999999999 L 127.62847741444904 48.86579999999999 L 134.92153326670328 48.86579999999999 L 134.92153326670328 48.86579999999999 L 134.92153326670328 48.86579999999999 L 134.92153326670328 48.86579999999999 L 134.92153326670328 48.86579999999999 L 127.62847741444904 48.86579999999999 z"
+                                                    cy="21.26636666666666" cx="156.80070082346597" j="4" val="61"
+                                                    barHeight="27.598433333333336" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1058"
+                                                    d="M156.80070082346597 39.364699999999985L156.80070082346597 13.123566666666655L164.09375667572021 13.123566666666655L164.09375667572021 39.364699999999985L156.80070082346597 39.364699999999985C156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985C156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985C156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985C156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985 156.80070082346597 39.364699999999985 "
+                                                    fill="rgba(255,190,20,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="2"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 156.80070082346597 39.364699999999985 L 156.80070082346597 13.123566666666653 L 164.09375667572021 13.123566666666653 L 164.09375667572021 39.364699999999985 z"
+                                                    pathFrom="M 156.80070082346597 39.364699999999985 L 156.80070082346597 39.364699999999985 L 164.09375667572021 39.364699999999985 L 164.09375667572021 39.364699999999985 L 164.09375667572021 39.364699999999985 L 164.09375667572021 39.364699999999985 L 164.09375667572021 39.364699999999985 L 156.80070082346597 39.364699999999985 z"
+                                                    cy="13.122566666666653" cx="185.9729242324829" j="5" val="58"
+                                                    barHeight="26.241133333333334" barWidth="7.293055852254231">
+                                                </path>
+                                                <g id="SvgjsG1046" class="apexcharts-bar-goals-markers">
+                                                    <g id="SvgjsG1047" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1049" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1051" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1053" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1055" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1057" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                </g>
+                                            </g>
+                                            <g id="SvgjsG1059" class="apexcharts-series" seriesName="Overdue" rel="4"
+                                                data:realIndex="3">
+                                                <path id="SvgjsPath1063"
+                                                    d="M10.939583778381348 38.460833333333326L10.939583778381348 32.57919999999999L18.23263963063558 32.57919999999999L18.23263963063558 38.460833333333326L10.939583778381348 38.460833333333326C10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326C10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326C10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326C10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326 10.939583778381348 38.460833333333326 "
+                                                    fill="rgba(243,246,248,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="3"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 10.939583778381348 38.460833333333326 L 10.939583778381348 32.57919999999999 L 18.23263963063558 32.57919999999999 L 18.23263963063558 38.460833333333326 z"
+                                                    pathFrom="M 10.939583778381348 38.460833333333326 L 10.939583778381348 38.460833333333326 L 18.23263963063558 38.460833333333326 L 18.23263963063558 38.460833333333326 L 18.23263963063558 38.460833333333326 L 18.23263963063558 38.460833333333326 L 18.23263963063558 38.460833333333326 L 10.939583778381348 38.460833333333326 z"
+                                                    cy="32.578199999999995" cx="40.11180718739827" j="0" val="13"
+                                                    barHeight="5.881633333333334" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1065"
+                                                    d="M40.11180718739827 26.697566666666667L40.11180718739827 14.481866666666663L47.4048630396525 14.481866666666663L47.4048630396525 26.697566666666667L40.11180718739827 26.697566666666667C40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667C40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667C40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667C40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667 40.11180718739827 26.697566666666667 "
+                                                    fill="rgba(243,246,248,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="3"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 40.11180718739827 26.697566666666667 L 40.11180718739827 14.481866666666663 L 47.4048630396525 14.481866666666663 L 47.4048630396525 26.697566666666667 z"
+                                                    pathFrom="M 40.11180718739827 26.697566666666667 L 40.11180718739827 26.697566666666667 L 47.4048630396525 26.697566666666667 L 47.4048630396525 26.697566666666667 L 47.4048630396525 26.697566666666667 L 47.4048630396525 26.697566666666667 L 47.4048630396525 26.697566666666667 L 40.11180718739827 26.697566666666667 z"
+                                                    cy="14.480866666666664" cx="69.28403059641519" j="1" val="27"
+                                                    barHeight="12.215700000000002" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1067"
+                                                    d="M69.28403059641519 20.815933333333323L69.28403059641519 6.790499999999987L76.57708644866942 6.790499999999987L76.57708644866942 20.815933333333323L69.28403059641519 20.815933333333323C69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323C69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323C69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323C69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323 69.28403059641519 20.815933333333323 "
+                                                    fill="rgba(243,246,248,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="3"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 69.28403059641519 20.815933333333323 L 69.28403059641519 6.790499999999988 L 76.57708644866942 6.790499999999988 L 76.57708644866942 20.815933333333323 z"
+                                                    pathFrom="M 69.28403059641519 20.815933333333323 L 69.28403059641519 20.815933333333323 L 76.57708644866942 20.815933333333323 L 76.57708644866942 20.815933333333323 L 76.57708644866942 20.815933333333323 L 76.57708644866942 20.815933333333323 L 76.57708644866942 20.815933333333323 L 69.28403059641519 20.815933333333323 z"
+                                                    cy="6.789499999999988" cx="98.45625400543211" j="2" val="31"
+                                                    barHeight="14.025433333333334" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1069"
+                                                    d="M98.45625400543211 27.149999999999995L98.45625400543211 14.029433333333326L105.74930985768634 14.029433333333326L105.74930985768634 27.149999999999995L98.45625400543211 27.149999999999995C98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995C98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995C98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995C98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995 98.45625400543211 27.149999999999995 "
+                                                    fill="rgba(243,246,248,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="3"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 98.45625400543211 27.149999999999995 L 98.45625400543211 14.029433333333326 L 105.74930985768634 14.029433333333326 L 105.74930985768634 27.149999999999995 z"
+                                                    pathFrom="M 98.45625400543211 27.149999999999995 L 98.45625400543211 27.149999999999995 L 105.74930985768634 27.149999999999995 L 105.74930985768634 27.149999999999995 L 105.74930985768634 27.149999999999995 L 105.74930985768634 27.149999999999995 L 105.74930985768634 27.149999999999995 L 98.45625400543211 27.149999999999995 z"
+                                                    cy="14.028433333333327" cx="127.62847741444904" j="3" val="29"
+                                                    barHeight="13.120566666666667" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1071"
+                                                    d="M127.62847741444904 21.26836666666666L127.62847741444904 5.433199999999992L134.92153326670328 5.433199999999992L134.92153326670328 21.26836666666666L127.62847741444904 21.26836666666666C127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666C127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666C127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666C127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666 127.62847741444904 21.26836666666666 "
+                                                    fill="rgba(243,246,248,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="3"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 127.62847741444904 21.26836666666666 L 127.62847741444904 5.433199999999993 L 134.92153326670328 5.433199999999993 L 134.92153326670328 21.26836666666666 z"
+                                                    pathFrom="M 127.62847741444904 21.26836666666666 L 127.62847741444904 21.26836666666666 L 134.92153326670328 21.26836666666666 L 134.92153326670328 21.26836666666666 L 134.92153326670328 21.26836666666666 L 134.92153326670328 21.26836666666666 L 134.92153326670328 21.26836666666666 L 127.62847741444904 21.26836666666666 z"
+                                                    cy="5.432199999999993" cx="156.80070082346597" j="4" val="35"
+                                                    barHeight="15.835166666666668" barWidth="7.293055852254231">
+                                                </path>
+                                                <path id="SvgjsPath1073"
+                                                    d="M156.80070082346597 13.124566666666652L156.80070082346597 1.8137333333333174L164.09375667572021 1.8137333333333174L164.09375667572021 13.124566666666652L156.80070082346597 13.124566666666652C156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652C156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652C156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652C156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652 156.80070082346597 13.124566666666652 "
+                                                    fill="rgba(243,246,248,1)" fill-opacity="1" stroke-opacity="1"
+                                                    stroke-linecap="round" stroke-width="0" stroke-dasharray="0"
+                                                    class="apexcharts-bar-area" index="3"
+                                                    clip-path="url(#gridRectMask5p1ar098)"
+                                                    pathTo="M 156.80070082346597 13.124566666666652 L 156.80070082346597 1.8137333333333179 L 164.09375667572021 1.8137333333333179 L 164.09375667572021 13.124566666666652 z"
+                                                    pathFrom="M 156.80070082346597 13.124566666666652 L 156.80070082346597 13.124566666666652 L 164.09375667572021 13.124566666666652 L 164.09375667572021 13.124566666666652 L 164.09375667572021 13.124566666666652 L 164.09375667572021 13.124566666666652 L 164.09375667572021 13.124566666666652 L 156.80070082346597 13.124566666666652 z"
+                                                    cy="1.812733333333318" cx="185.9729242324829" j="5" val="25"
+                                                    barHeight="11.310833333333335" barWidth="7.293055852254231">
+                                                </path>
+                                                <g id="SvgjsG1061" class="apexcharts-bar-goals-markers">
+                                                    <g id="SvgjsG1062" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1064" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1066" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1068" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1070" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                    <g id="SvgjsG1072" className="apexcharts-bar-goals-groups"
+                                                        class="apexcharts-hidden-element-shown"
+                                                        clip-path="url(#gridRectMarkerMask5p1ar098)"></g>
+                                                </g>
+                                            </g>
+                                            <g id="SvgjsG1015" class="apexcharts-datalabels" data:realIndex="0">
+                                            </g>
+                                            <g id="SvgjsG1030" class="apexcharts-datalabels" data:realIndex="1">
+                                            </g>
+                                            <g id="SvgjsG1045" class="apexcharts-datalabels" data:realIndex="2">
+                                            </g>
+                                            <g id="SvgjsG1060" class="apexcharts-datalabels" data:realIndex="3">
+                                            </g>
+                                        </g>
+                                        <line id="SvgjsLine1092" x1="0" y1="0" x2="175.03334045410156" y2="0"
+                                            stroke="#b6b6b6" stroke-dasharray="0" stroke-width="1" stroke-linecap="butt"
+                                            class="apexcharts-ycrosshairs"></line>
+                                        <line id="SvgjsLine1093" x1="0" y1="0" x2="175.03334045410156" y2="0"
+                                            stroke-dasharray="0" stroke-width="0" stroke-linecap="butt"
+                                            class="apexcharts-ycrosshairs-hidden"></line>
+                                        <g id="SvgjsG1094" class="apexcharts-xaxis" transform="translate(0, 0)">
+                                            <g id="SvgjsG1095" class="apexcharts-xaxis-texts-g"
+                                                transform="translate(0, -4)"><text id="SvgjsText1097"
+                                                    font-family="Helvetica, Arial, sans-serif" x="14.586111704508463"
+                                                    y="137.584" text-anchor="middle" dominant-baseline="auto"
+                                                    font-size="11px" font-weight="600" fill="#8c9097"
+                                                    class="apexcharts-text apexcharts-xaxis-label apexcharts-xaxis-label"
+                                                    style="font-family: Helvetica, Arial, sans-serif;">
+                                                    <tspan id="SvgjsTspan1098">Jun</tspan>
+                                                    <title>Jun</title>
+                                                </text><text id="SvgjsText1100"
+                                                    font-family="Helvetica, Arial, sans-serif" x="43.75833511352539"
+                                                    y="137.584" text-anchor="middle" dominant-baseline="auto"
+                                                    font-size="11px" font-weight="600" fill="#8c9097"
+                                                    class="apexcharts-text apexcharts-xaxis-label apexcharts-xaxis-label"
+                                                    style="font-family: Helvetica, Arial, sans-serif;">
+                                                    <tspan id="SvgjsTspan1101">Jul</tspan>
+                                                    <title>Jul</title>
+                                                </text><text id="SvgjsText1103"
+                                                    font-family="Helvetica, Arial, sans-serif" x="72.93055852254231"
+                                                    y="137.584" text-anchor="middle" dominant-baseline="auto"
+                                                    font-size="11px" font-weight="600" fill="#8c9097"
+                                                    class="apexcharts-text apexcharts-xaxis-label apexcharts-xaxis-label"
+                                                    style="font-family: Helvetica, Arial, sans-serif;">
+                                                    <tspan id="SvgjsTspan1104">Aug</tspan>
+                                                    <title>Aug</title>
+                                                </text><text id="SvgjsText1106"
+                                                    font-family="Helvetica, Arial, sans-serif" x="102.10278193155924"
+                                                    y="137.584" text-anchor="middle" dominant-baseline="auto"
+                                                    font-size="11px" font-weight="600" fill="#8c9097"
+                                                    class="apexcharts-text apexcharts-xaxis-label apexcharts-xaxis-label"
+                                                    style="font-family: Helvetica, Arial, sans-serif;">
+                                                    <tspan id="SvgjsTspan1107">Sep</tspan>
+                                                    <title>Sep</title>
+                                                </text><text id="SvgjsText1109"
+                                                    font-family="Helvetica, Arial, sans-serif" x="131.27500534057617"
+                                                    y="137.584" text-anchor="middle" dominant-baseline="auto"
+                                                    font-size="11px" font-weight="600" fill="#8c9097"
+                                                    class="apexcharts-text apexcharts-xaxis-label apexcharts-xaxis-label"
+                                                    style="font-family: Helvetica, Arial, sans-serif;">
+                                                    <tspan id="SvgjsTspan1110">Oct</tspan>
+                                                    <title>Oct</title>
+                                                </text><text id="SvgjsText1112"
+                                                    font-family="Helvetica, Arial, sans-serif" x="160.4472287495931"
+                                                    y="137.584" text-anchor="middle" dominant-baseline="auto"
+                                                    font-size="11px" font-weight="600" fill="#8c9097"
+                                                    class="apexcharts-text apexcharts-xaxis-label apexcharts-xaxis-label"
+                                                    style="font-family: Helvetica, Arial, sans-serif;">
+                                                    <tspan id="SvgjsTspan1113">Nov</tspan>
+                                                    <title>Nov</title>
+                                                </text></g>
+                                        </g>
+                                        <g id="SvgjsG1132"
+                                            class="apexcharts-yaxis-annotations apexcharts-hidden-element-shown">
+                                        </g>
+                                        <g id="SvgjsG1133"
+                                            class="apexcharts-xaxis-annotations apexcharts-hidden-element-shown">
+                                        </g>
+                                        <g id="SvgjsG1134"
+                                            class="apexcharts-point-annotations apexcharts-hidden-element-shown">
+                                        </g>
+                                    </g>
+                                </svg>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--End::row-1 -->
+
+</div>
+
+
+<!-- MODAL VUE DES DETAILS  -->
+
+<div class="container">
+
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Gestion des transactions</h1>
+        <div class="ms-md-1 ms-0">
+            <nav>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="javascript:void(0);">Transaction</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Détails transaction</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header Close -->
+
+
+
+    <div class="modal fade" id="imprimerTransactionModal" tabindex="-1" aria-labelledby="modifPaysModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modifPaysModalLabel">Information de la transaction </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Start::row-1 -->
+                    <div class="row align-items-center justify-content-center d-flex">
+                        <div class="col-12 col-xl-12">
+                            <div class="card custom-card">
+                                <div class="card-header d-md-flex d-block">
+                                    <div class="h5 mb-0 d-sm-flex d-bllock align-items-center">
+                                        <div class="avatar avatar-sm">
+                                            <img src="../assets/images/brand-logos/toggle-logo.png" alt="">
+                                        </div>
+                                        <div class="ms-sm-2 ms-0 mt-sm-0 mt-2">
+                                            <div class="h6 fw-semibold mb-0">Détails de la transaction : <span
+                                                    class="text-primary">{{transaction?.reference}}</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="ms-auto mt-md-0 mt-2 d-flex align-items-center justify-content-center">
+                                        <button class="btn btn-sm btn-secondary me-1"
+                                            onclick="javascript:window.print();">Imprimer<i
+                                                class="ri-printer-line ms-1 align-middle d-inline-block"></i></button>
+                                        <button class="btn btn-sm btn-primary">Télécharger PDF<i
+                                                class="ri-file-pdf-line ms-1 align-middle d-inline-block"></i></button>
+                                    </div> -->
+                                </div>
+                                <div class="card-body">
+                                    <div class="row gy-3">
+                                        <div class=" col-12 col-xl-12">
+                                            <div class="row">
+                                                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+                                                    <p class="text-muted fw-bold fs-5 mb-3">
+                                                        Expéditeur :
+                                                    </p>
+                                                    <p class="fw-bold mb-1">
+                                                        {{ expediteur.nom }}
+                                                    </p>
+                                                    <p class="mb-2 text-muted">
+                                                        Ville : {{expediteur.ville}}
+                                                    </p>
+                                                    <p class="mb-2 text-muted">
+                                                        pays : {{expediteur.countryIsoCode}},
+                                                        {{transaction?.paysExpediteur}}
+                                                    </p>
+                                                    <p class="mb-2 text-muted">
+                                                        Email : {{expediteur.email}}
+                                                    </p>
+                                                    <p class="mb-2 text-muted">
+                                                        Téléphone : {{expediteur.telephone}}
+                                                    </p>
+                                                    <p class="text-muted">For more information check for <a
+                                                            href="javascript:void(0);"
+                                                            class="text-primary fw-semibold"><u>GSTIN</u></a>
+                                                        Details.
+                                                    </p>
+                                                </div>
+                                                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 ms-auto mt-sm-0 mt-3">
+                                                    <p class="text-muted fw-bold fs-5 mb-3">
+                                                        Recepteur :
+                                                    </p>
+                                                    <p class="fw-bold mb-2">
+                                                        {{recepteur.nom}}
+                                                    </p>
+                                                    <p class="mb-2 text-muted">
+                                                        Ville : {{recepteur.ville}}
+                                                    </p>
+                                                    <p class="mb-2 text-muted">
+                                                        pays : {{recepteur.countryIsoCode}},
+                                                        {{transaction?.paysDestinateur}}
+                                                    </p>
+                                                    <p class="mb-2 text-muted">
+                                                        Email : {{recepteur.email}}
+                                                    </p>
+                                                    <p class="text-muted">
+                                                        Téléphone : {{recepteur.telephone}}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between w-100">
+                                            <div class="text-start">
+                                                <p class="fw-semibold text-muted mb-1">ID transaction :</p>
+                                                <p class="fs-15 mb-1">{{ transaction?.reference }}</p>
+                                            </div>
+                                            <div class="text-start">
+                                                <p class="fw-semibold text-muted mb-1 text-nowrap">Montant transaction :
+                                                </p>
+                                                <p class="fs-16 mb-1 fw-semibold">{{ transaction?.montantTransaction }},
+                                                    {{ devise.code }}</p>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                                <div class="card-footer text-end">
+                                    <button class="btn btn-success">Télécharger <i
+                                            class="ri-download-2-line ms-1 align-middle"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--End::row-1 -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FIN MODAL VUE DES DETAILS  -->

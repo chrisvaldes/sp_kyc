@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-nav-layout="vertical" data-theme-mode="light" data-header-styles="light" data-menu-styles="dark" data-toggled="close" data-beasties-container>
+
+<head>
+  <!-- Meta Data -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title> KYC</title>
+  <base href="/">
+  <meta name="Description" content="Bootstrap Responsive Admin Web Dashboard HTML5 Template">
+  <meta name="Author" content="Spruko Technologies Private Limited">
+  <meta name="keywords" content="admin,admin dashboard,admin panel,admin template,bootstrap,clean,dashboard,flat,jquery,modern,responsive,premium admin templates,responsive admin,ui,ui kit.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="images/brand-logos/favicon.ico" type="image/x-icon">
+
+  <!-- Main Theme Js -->
+  <script src="js/authentication-main.js"></script>
+
+  <!-- Bootstrap Css -->
+  <style>:root{--bs-blue:#0d6efd;--bs-indigo:#6610f2;--bs-purple:#6f42c1;--bs-pink:#d63384;--bs-red:#dc3545;--bs-orange:#fd7e14;--bs-yellow:#ffc107;--bs-green:#198754;--bs-teal:#20c997;--bs-cyan:#0dcaf0;--bs-black:#000;--bs-white:#fff;--bs-gray:#6c757d;--bs-gray-dark:#343a40;--bs-gray-100:#f8f9fa;--bs-gray-200:#e9ecef;--bs-gray-300:#dee2e6;--bs-gray-400:#ced4da;--bs-gray-500:#adb5bd;--bs-gray-600:#6c757d;--bs-gray-700:#495057;--bs-gray-800:#343a40;--bs-gray-900:#212529;--bs-primary:#0d6efd;--bs-secondary:#6c757d;--bs-success:#198754;--bs-info:#0dcaf0;--bs-warning:#ffc107;--bs-danger:#dc3545;--bs-light:#f8f9fa;--bs-dark:#212529;--bs-primary-rgb:13,110,253;--bs-secondary-rgb:108,117,125;--bs-success-rgb:25,135,84;--bs-info-rgb:13,202,240;--bs-warning-rgb:255,193,7;--bs-danger-rgb:220,53,69;--bs-light-rgb:248,249,250;--bs-dark-rgb:33,37,41;--bs-primary-text-emphasis:#052c65;--bs-secondary-text-emphasis:#2b2f32;--bs-success-text-emphasis:#0a3622;--bs-info-text-emphasis:#055160;--bs-warning-text-emphasis:#664d03;--bs-danger-text-emphasis:#58151c;--bs-light-text-emphasis:#495057;--bs-dark-text-emphasis:#495057;--bs-primary-bg-subtle:#cfe2ff;--bs-secondary-bg-subtle:#e2e3e5;--bs-success-bg-subtle:#d1e7dd;--bs-info-bg-subtle:#cff4fc;--bs-warning-bg-subtle:#fff3cd;--bs-danger-bg-subtle:#f8d7da;--bs-light-bg-subtle:#fcfcfd;--bs-dark-bg-subtle:#ced4da;--bs-primary-border-subtle:#9ec5fe;--bs-secondary-border-subtle:#c4c8cb;--bs-success-border-subtle:#a3cfbb;--bs-info-border-subtle:#9eeaf9;--bs-warning-border-subtle:#ffe69c;--bs-danger-border-subtle:#f1aeb5;--bs-light-border-subtle:#e9ecef;--bs-dark-border-subtle:#adb5bd;--bs-white-rgb:255,255,255;--bs-black-rgb:0,0,0;--bs-font-sans-serif:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--bs-font-monospace:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--bs-gradient:linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));--bs-body-font-family:var(--bs-font-sans-serif);--bs-body-font-size:1rem;--bs-body-font-weight:400;--bs-body-line-height:1.5;--bs-body-color:#212529;--bs-body-color-rgb:33,37,41;--bs-body-bg:#fff;--bs-body-bg-rgb:255,255,255;--bs-emphasis-color:#000;--bs-emphasis-color-rgb:0,0,0;--bs-secondary-color:rgba(33, 37, 41, 0.75);--bs-secondary-color-rgb:33,37,41;--bs-secondary-bg:#e9ecef;--bs-secondary-bg-rgb:233,236,239;--bs-tertiary-color:rgba(33, 37, 41, 0.5);--bs-tertiary-color-rgb:33,37,41;--bs-tertiary-bg:#f8f9fa;--bs-tertiary-bg-rgb:248,249,250;--bs-heading-color:inherit;--bs-link-color:#0d6efd;--bs-link-color-rgb:13,110,253;--bs-link-decoration:underline;--bs-link-hover-color:#0a58ca;--bs-link-hover-color-rgb:10,88,202;--bs-code-color:#d63384;--bs-highlight-color:#212529;--bs-highlight-bg:#fff3cd;--bs-border-width:1px;--bs-border-style:solid;--bs-border-color:#dee2e6;--bs-border-color-translucent:rgba(0, 0, 0, 0.175);--bs-border-radius:0.375rem;--bs-border-radius-sm:0.25rem;--bs-border-radius-lg:0.5rem;--bs-border-radius-xl:1rem;--bs-border-radius-xxl:2rem;--bs-border-radius-2xl:var(--bs-border-radius-xxl);--bs-border-radius-pill:50rem;--bs-box-shadow:0 0.5rem 1rem rgba(0, 0, 0, 0.15);--bs-box-shadow-sm:0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);--bs-box-shadow-lg:0 1rem 3rem rgba(0, 0, 0, 0.175);--bs-box-shadow-inset:inset 0 1px 2px rgba(0, 0, 0, 0.075);--bs-focus-ring-width:0.25rem;--bs-focus-ring-opacity:0.25;--bs-focus-ring-color:rgba(13, 110, 253, 0.25);--bs-form-valid-color:#198754;--bs-form-valid-border-color:#198754;--bs-form-invalid-color:#dc3545;--bs-form-invalid-border-color:#dc3545}*,::after,::before{box-sizing:border-box}@media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}body{margin:0;font-family:var(--bs-body-font-family);font-size:var(--bs-body-font-size);font-weight:var(--bs-body-font-weight);line-height:var(--bs-body-line-height);color:var(--bs-body-color);text-align:var(--bs-body-text-align);background-color:var(--bs-body-bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}img{vertical-align:middle}:root{--bs-breakpoint-xs:0;--bs-breakpoint-sm:576px;--bs-breakpoint-md:768px;--bs-breakpoint-lg:992px;--bs-breakpoint-xl:1200px;--bs-breakpoint-xxl:1400px}</style><link id="style" href="bootstrap/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="bootstrap/css/bootstrap.min.css" rel="stylesheet"></noscript>
+
+  <!-- Style Css -->
+  <style>:root{--body-bg-rgb:240, 241, 247;--primary-rgb:132, 90, 223;--secondary-rgb:35, 183, 229;--warning-rgb:245, 184, 73;--info-rgb:73, 182, 245;--success-rgb:38, 191, 148;--danger-rgb:230, 83, 60;--light-rgb:243, 246, 248;--dark-rgb:35, 35, 35;--orange-rgb:255, 165, 5;--pink-rgb:231, 145, 188;--teal-rgb:18, 194, 194;--purple-rgb:137, 32, 173;--default-body-bg-color:rgb(var(--body-bg-rgb));--primary-color:rgb(var(--primary-rgb));--primary-border:rgb(var(--primary-rgb));--primary01:rgba(var(--primary-rgb), 0.1);--primary02:rgba(var(--primary-rgb), 0.2);--primary03:rgba(var(--primary-rgb), 0.3);--primary04:rgba(var(--primary-rgb), 0.4);--primary05:rgba(var(--primary-rgb), 0.5);--primary06:rgba(var(--primary-rgb), 0.6);--primary07:rgba(var(--primary-rgb), 0.7);--primary08:rgba(var(--primary-rgb), 0.8);--primary09:rgba(var(--primary-rgb), 0.9);--primary005:rgba(var(--primary-rgb), 0.05);--default-font-family:"Inter", sans-serif;--default-font-weight:400;--default-text-color:#333335;--default-border:#f3f3f3;--default-background:#f7f8f9;--menu-bg:#fff;--menu-prime-color:#536485;--menu-border-color:#f3f3f3;--header-bg:#fff;--header-prime-color:#536485;--header-border-color:#f3f3f3;--custom-white:#fff;--custom-black:#000;--bootstrap-card-border:#f3f3f3;--list-hover-focus-bg:#f5f6f7;--text-muted:#8c9097;--input-border:#e9edf6;--form-control-bg:#ffffff;--gray-1:#f9fafb;--gray-2:#f2f4f5;--gray-3:#e6eaeb;--gray-4:#dbdfe1;--gray-5:#949eb7;--gray-6:#7987a1;--gray-7:#4d5875;--gray-8:#383853;--gray-9:#323251;--white-1:rgba(255, 255, 255, 0.1);--white-2:rgba(255, 255, 255, 0.2);--white-3:rgba(255, 255, 255, 0.3);--white-4:rgba(255, 255, 255, 0.4);--white-5:rgba(255, 255, 255, 0.5);--white-6:rgba(255, 255, 255, 0.6);--white-7:rgba(255, 255, 255, 0.7);--white-8:rgba(255, 255, 255, 0.8);--white-9:rgba(255, 255, 255, 0.9);--black-1:rgba(0, 0, 0, 0.1);--black-2:rgba(0, 0, 0, 0.2);--black-3:rgba(0, 0, 0, 0.3);--black-4:rgba(0, 0, 0, 0.4);--black-5:rgba(0, 0, 0, 0.5);--black-6:rgba(0, 0, 0, 0.6);--black-7:rgba(0, 0, 0, 0.7);--black-8:rgba(0, 0, 0, 0.8);--black-9:rgba(0, 0, 0, 0.9)
+}body{font-size:.813rem;font-family:var(--default-font-family);font-weight:var(--default-font-weight);background-color:var(--default-body-bg-color);color:var(--default-text-color);line-height:1.5;text-align:start;overflow-x:clip;min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-start}body ::-webkit-scrollbar{width:0;height:.25rem;-webkit-transition:all ease 50ms;transition:all ease 50ms;background:rgb(var(--light-rgb))}body :hover::-webkit-scrollbar-thumb{background:rgb(var(--light-rgb))}#loader{position:fixed;top:0;left:0;width:100%;height:100%;background-color:var(--custom-white);display:flex;justify-content:center;align-items:center;z-index:9999}@media (min-width:992px) {body{padding-right:0 !important;overflow:auto !important}}</style><link href="css/styles.min.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="css/styles.min.css" rel="stylesheet"></noscript>
+
+  <!-- Icons Css -->
+  <style>@media screen and (-webkit-min-device-pixel-ratio:0){}@-webkit-keyframes la-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@-webkit-keyframes spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}100%{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes burst{0%{-webkit-transform:scale(1);transform:scale(1);opacity:1}90%{-webkit-transform:scale(1.5);transform:scale(1.5);opacity:0}}@-webkit-keyframes flashing{0%{opacity:1}45%{opacity:0}90%{opacity:1}}@-webkit-keyframes fade-left{0%{-webkit-transform:translateX(0);transform:translateX(0);opacity:1}75%{-webkit-transform:translateX(-20px);transform:translateX(-20px);opacity:0}}@-webkit-keyframes fade-right{0%{-webkit-transform:translateX(0);transform:translateX(0);opacity:1}75%{-webkit-transform:translateX(20px);transform:translateX(20px);opacity:0}}@-webkit-keyframes fade-up{0%{-webkit-transform:translateY(0);transform:translateY(0);opacity:1}75%{-webkit-transform:translateY(-20px);transform:translateY(-20px);opacity:0}}@-webkit-keyframes fade-down{0%{-webkit-transform:translateY(0);transform:translateY(0);opacity:1}75%{-webkit-transform:translateY(20px);transform:translateY(20px);opacity:0}}@-webkit-keyframes tada{from{-webkit-transform:scale3d(1,1,1);transform:scale3d(1,1,1)}10%,20%{-webkit-transform:scale3d(.95,.95,.95) rotate3d(0,0,1,-10deg);transform:scale3d(.95,.95,.95) rotate3d(0,0,1,-10deg)}30%,50%,70%,90%{-webkit-transform:scale3d(1,1,1) rotate3d(0,0,1,10deg);transform:scale3d(1,1,1) rotate3d(0,0,1,10deg)}40%,60%,80%{-webkit-transform:scale3d(1,1,1) rotate3d(0,0,1,-10deg);transform:scale3d(1,1,1) rotate3d(0,0,1,-10deg)}to{-webkit-transform:scale3d(1,1,1);transform:scale3d(1,1,1)}}</style><link href="css/icons.min.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="css/icons.min.css" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="libs/node-waves/waves.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/node-waves/waves.min.css"></noscript>
+
+
+  <style>:root{--swiper-theme-color:#007aff}:root{--swiper-navigation-size:44px}</style><link rel="stylesheet" href="libs/swiper/swiper-bundle.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/swiper/swiper-bundle.min.css"></noscript>
+
+  <!-- Simplebar Css -->
+  <link href="libs/simplebar/simplebar.min.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="libs/simplebar/simplebar.min.css" rel="stylesheet"></noscript>
+
+  <!-- Color Picker Css -->
+  <style>@-webkit-keyframes fpFadeInDown{from{opacity:0;-webkit-transform:translate3d(0,-20px,0);transform:translate3d(0,-20px,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}}</style><link rel="stylesheet" href="libs/flatpickr/flatpickr.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/flatpickr/flatpickr.min.css"></noscript>
+  <link rel="stylesheet" href="libs/@simonwep/pickr/themes/nano.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/@simonwep/pickr/themes/nano.min.css"></noscript>
+
+
+  <!-- Choices Css -->
+  <link rel="stylesheet" href="libs/choices.js/public/assets/styles/choices.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/choices.js/public/assets/styles/choices.min.css"></noscript>
+
+
+  <!-- Prism CSS -->
+  <link rel="stylesheet" href="libs/prismjs/themes/prism-coy.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/prismjs/themes/prism-coy.min.css"></noscript>
+
+  <!-- Main Theme Js -->
+  <script src="js/main.js"></script>
+
+  <link rel="stylesheet" href="src/styles.scss">
+
+  <link rel="stylesheet" href="node_module/flatpickr/dist/flatpickr.min.css">
+
+  <!-- Filepond CSS -->
+<link rel="stylesheet" href="libs/prismjs/themes/prism-coy.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/prismjs/themes/prism-coy.min.css"></noscript>
+
+  <style>@-webkit-keyframes spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}to{-webkit-transform:rotate(1turn);transform:rotate(1turn)}}@-webkit-keyframes shake{10%,90%{-webkit-transform:translateX(-.0625em);transform:translateX(-.0625em)}20%,80%{-webkit-transform:translateX(.125em);transform:translateX(.125em)}30%,50%,70%{-webkit-transform:translateX(-.25em);transform:translateX(-.25em)}40%,60%{-webkit-transform:translateX(.25em);transform:translateX(.25em)}}@-webkit-keyframes fall{0%{opacity:0;-webkit-transform:scale(.5);transform:scale(.5);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}70%{opacity:1;-webkit-transform:scale(1.1);transform:scale(1.1);-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out}to{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}}</style><link rel="stylesheet" href="libs/filepond/filepond.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/filepond/filepond.min.css"></noscript>
+  <link rel="stylesheet" href="libs/filepond-plugin-image-preview/filepond-plugin-image-preview.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/filepond-plugin-image-preview/filepond-plugin-image-preview.min.css"></noscript>
+  <link rel="stylesheet" href="libs/filepond-plugin-image-edit/filepond-plugin-image-edit.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/filepond-plugin-image-edit/filepond-plugin-image-edit.min.css"></noscript>
+  <link rel="stylesheet" href="libs/dropzone/dropzone.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="libs/dropzone/dropzone.css"></noscript>
+<link rel="stylesheet" href="styles.f5ec49dc9d291944.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.f5ec49dc9d291944.css"></noscript></head>
+
+<body>
+
+
+
+
+  <!-- Loader -->
+  <div id="loader">
+    <img src="assets/images/media/loader.svg" alt>
+  </div>
+  <!-- Loader -->
+
+  <kyc-main></kyc-main>
+
+  <!-- <script src="js/legacy-wrapper.js"></script> -->
+  <script src="js/legacy-wrapper-login.js"></script>
+  <script src="js/legacy-steps.js"></script>
+
+
+<script src="runtime.803705f81c66177f.js" type="module"></script><script src="polyfills.af7e5e5aee23cfe3.js" type="module"></script><script src="scripts.af2608f496230c75.js" defer></script><script src="main.dcb99e6f8e8c369f.js" type="module"></script></body>
+
+</html>

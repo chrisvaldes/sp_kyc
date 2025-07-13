@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: spkycmsuaa
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/spkyc_msuaa?useUnicode=true&characterEncoding=utf8&serverTimezone=Africa/Douala&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=CONVERT_TO_NULL
+    #url: jdbc:mysql://mysql:3306/spkyc_msuaa
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+
+  mail:
+    host: localhost        # MailDev écoute par défaut sur localhost
+    port: 1025             # Port SMTP de MailDev
+    username: user         # Optionnel avec MailDev
+    password: pass         # Optionnel avec MailDev
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+    default-encoding: UTF-8
+
+server:
+  port: 8002
+
+mail:
+  from: fomekongfossoemmanuel@gmail.com  # adresse visible comme expéditeur
+
+app:
+  otp:
+    url: ${GATEWAY_URL:http://localhost:4200}/reset-password?otp=  # base de l’URL du lien envoyé
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${REGISTRY_HOST:localhost}:8761/eureka/
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+
+  instance:
+    prefer-ip-address: true
+    appname: spkycmsuaa
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+    status-page-url: ${management.endpoints.web.base-path}/info
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+sp:
+  security:
+    authentication:
+      jwt:
+        secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+        expirationMs: 14400000

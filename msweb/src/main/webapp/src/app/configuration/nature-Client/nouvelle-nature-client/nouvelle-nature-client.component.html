@@ -1,0 +1,72 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Nouvelle nature client'" [section]="'Gestion des natures clients'"
+                [pageCourante]="'Nouvelle nature client'" />
+<!-- END SUB HEADER  -->
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-12 col-md-8 col-xl-10 col-xxl-10">
+
+      <div class="card custom-card">
+        <div class="card-header justify-content-between">
+          <div class="card-title">
+            Informations de la nature client
+          </div>
+        </div>
+        <form [formGroup]="form" (ngSubmit)="creer()">
+          <div class="card-body">
+
+            <!-- NOM -->
+            <div class="mb-3">
+              <label for="nom" class="form-label fs-14 text-dark">Nom <span style="color: red">*</span></label>
+              <input type="text" class="form-control" [ngClass]="{ 'is-invalid': form.get('nom')?.invalid && form.get('nom')?.touched }" id="nom" formControlName="nom" required />
+            </div>
+
+            <!-- SERVICE -->
+<!--            <div class="mb-3">-->
+<!--              <label for="serviceId" class="form-label fs-14 text-dark">Service <span style="color: red">*</span></label>-->
+<!--              <select id="serviceId" class="form-control" [ngClass]="{'is-invalid': form.get('serviceId')?.invalid && form.get('serviceId')?.touched }" formControlName="serviceId" required>-->
+<!--                <option [value]="0" disabled selected>Choisir un service</option>-->
+<!--                @for (s of services; track s.id) {-->
+<!--                  <option [value]="s.id">{{ s.nom }}</option>-->
+<!--                }-->
+<!--              </select>-->
+<!--            </div>-->
+
+            <!-- PROFIL -->
+<!--            <div class="mb-3">-->
+<!--              <label for="profilId" class="form-label fs-14 text-dark">-->
+<!--                Profil <span style="color: red">*</span>-->
+<!--              </label>-->
+<!--              <select id="profilId" class="form-control" [ngClass]="{'is-invalid': form.get('profilId')?.invalid && form.get('profilId')?.touched }" formControlName="profil" required>-->
+<!--                <option [value]="0" disabled selected>Choisir un profil</option>-->
+<!--                @for (p of profils; track p.id) {-->
+<!--                  <option [value]="p.id">{{ p.nom }}</option>-->
+<!--                }-->
+<!--              </select>-->
+<!--            </div>-->
+
+            <!-- BUTTONS -->
+            <div class="d-flex">
+              <button type="submit" class="btn btn-success-light me-2 btn-wave">
+                <i class='bx bxs-save side-menu__icon me-2'></i> Enregistrer
+              </button>
+              <a [routerLink]="['/kyc/admin/liste-nature-client']" class="btn btn-secondary">
+                <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i> Nature Clients
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISPLAY SUCCESS TOASTS -->
+<kyc-toast-success [titre]="'Gestion des natures clients'" [message]="'Nature client créée avec succès !!!'" />
+
+<app-toast #timeOutToast [toastId]="'timeOutToast'" [titre]="'Gestion des Natures clients'"
+           [message]="'Temps de sauvegarde écoulé!!! veillez reéssayer s\'il vous plaît.'" [type]="'info'"></app-toast>
+
+<app-toast #erreurCreationToast [toastId]="'erreurCreationToast'" [titre]="'Gestion des natures clients'"
+           [message]="'Veuillez remplir tous les champs obligatoires....'" [type]="'danger'"></app-toast>

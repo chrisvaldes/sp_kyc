@@ -1,0 +1,29 @@
+# Core ML
+tensorflow==2.11.0
+scikit-learn
+opencv-python
+numpy
+pandas
+pillow
+matplotlib
+tqdm
+scipy
+keras
+
+# DeepFace & facial recognition
+deepface
+mtcnn
+retina-face
+
+# OCR
+pytesseract
+
+# API
+fastapi
+uvicorn
+python-multipart
+pydantic==1.10.13  # compatible avec FastAPI 0.95+
+
+# Utilitaires
+gdown
+rapidfuzz

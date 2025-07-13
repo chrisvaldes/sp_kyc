@@ -1,0 +1,54 @@
+<form action="">
+  <div class="card-body form-step form-step-active">
+
+    <!-- Photo -->
+    <div class="mb-3">
+      <label for="filepondPhoto" class="form-label fs-14 text-dark">Photo <span style="color: red;">*</span></label>
+      <div class="input-group" [ngClass]="{ 'border border-danger rounded': hasPhotoFieldError()}">
+        <input type="file" id="filepondPhoto" name="filepond" class="filepond w-100" accept="image/*"
+               (change)="onFileChange($event, 'photo')" />
+      </div>
+    </div>
+
+    <!-- Recto -->
+    <div class="mb-3">
+      <label for="filepondRecto" class="form-label fs-14 text-dark">Recto <span style="color: red;">*</span></label>
+      <div class="input-group" [ngClass]="{ 'border border-danger rounded':hasRectoFieldError() }">
+        <input type="file" id="filepondRecto" name="filepond" class="filepond w-100" accept="image/*"
+               (change)="onFileChange($event, 'recto')" />
+      </div>
+    </div>
+
+    <!-- Verso -->
+    <div class="mb-3">
+      <label for="filepondVerso" class="form-label fs-14 text-dark">Verso <span style="color: red;">*</span></label>
+      <div class="input-group" [ngClass]="{ 'border border-danger rounded':  hasVersoFieldError() }">
+        <input type="file" id="filepondVerso" name="filepond" class="filepond w-100" accept="image/*"
+               (change)="onFileChange($event, 'verso')" />
+      </div>
+    </div>
+
+  </div>
+  <div class="card-footer mt-2 mb-3">
+    <div class="btn-group" style="float: right;">
+      <a class="btn btn-secondary-light btn-next me-2" (click)="retour()">Retour</a>
+      @if(!isLoading){
+      <a (click)="enregistrer()" class="btn btn-success-light btn-prev">Enregistrer <i
+          class="ri-send-plane-2-line ms-1 align-middle d-inline-block"></i></a>
+      }@else{
+      <a class="btn btn-success-light btn-prev" type="submit" disabled>
+        <span class="spinner-grow spinner-grow-sm align-middle" role="status" aria-hidden="true"></span>
+        Enregistrement...
+      </a>
+      }
+    </div>
+  </div>
+</form>
+
+
+<app-toast #ErreurEnregistrement [toastId]="'ErreurEnregistrement'" [titre]="''" [message]="message" [type]="'danger'">
+</app-toast>
+
+<app-toast #validerEnregistrement [toastId]="'validerEnregistrement'" [titre]="''" [message]="message"
+  [type]="'success'">
+</app-toast>

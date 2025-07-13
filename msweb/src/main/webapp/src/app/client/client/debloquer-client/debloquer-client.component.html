@@ -1,0 +1,207 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Liste des clients'" [section]="'Gestion de la blacklist'"
+    [pageCourante]="'liste des clients'" />
+<!-- END SUB HEADER  -->
+
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header d-flex items-center justify-content-between">
+            <div class="card-title">
+                Liste des clients : 4 trouvées
+            </div>
+            <div class="d-flex align-items-center justify-content-center" style="overflow-x: auto;">
+                <div class="d-flex align-items-end" style="gap: 0.5rem;">
+                    <!-- Champ de recherche plus large -->
+                    <form class="input-group input-group-sm border rounded" style="width: 280px;">
+                        <input type="search" class="form-control border-0 shadow-none"
+                            placeholder="Recherchez un client" aria-label="Search" aria-describedby="search-icon">
+                        <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                            style="cursor: pointer;" id="search-icon">
+                            <i class='bx bx-search-alt-2'></i>
+                        </span>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+      <div class="card-body">
+        <div id="responsiveDataTable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
+          <div class="row">
+            <div class="col-sm-12" style="overflow-x: auto;">
+              <table id="responsiveDataTable"
+                     class="table table-bordered table-striped text-nowrap w-100 dataTable no-footer dtr-inline"
+                     aria-describedby="responsiveDataTable_info">
+                <thead>
+                <tr>
+                  <th>No°</th>
+                  <th>Nom & Prénom</th>
+                  <th>Email</th>
+                  <th>Téléphone</th>
+                  <th>Statut</th>
+                  <th>Date de Naissance</th>
+                  <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                  @if (isLoading) {
+                    <tr>
+                      <td colspan="8" class="text-center">Chargement des clients...</td>
+                    </tr>
+                  } @else if (clients.length === 0) {
+                    <tr>
+                      <td colspan="8" class="text-center">Aucun client trouvé.</td>
+                    </tr>
+                  } @else {
+                    @for (client of clients; track client.id) {
+                      <tr class="odd">
+                          <td>{{ client.id }}</td>
+                          <td class="dtr-control" tabindex="0">{{ client.nom }} {{ client.prenom }}</td>
+                          <td>{{ client.email }}</td>
+                          <td>{{ client.telephone }}</td>
+                          <td>
+                       <span class="badge text-bg-danger">
+                        Bloqué
+                       </span>
+                          </td>
+                          <td>{{ client.dateNaissance | date: 'yyyy-MM-dd' }}</td>
+                          <td>
+                            <div class="hstack gap-2 fs-1">
+
+
+                              <a aria-label="anchor" href="javascript:void(0);"
+                                 class="btn btn-info-light btn-wave waves-effect waves-light me-2"
+                                 (click)="openEditModal(client)">Editer</a>
+
+                              <a aria-label="anchor" href="javascript:void(0);"
+                                 class="btn btn-info-light btn-wave waves-effect waves-light me-2"
+                                 (click)="openDebloquerModal(client)">Débloquer</a>
+                            </div>
+                          </td>
+                        </tr>
+
+
+                    }
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-12 col-md-5">
+              <div class="dataTables_info" role="status" aria-live="polite">
+                Affichage de 1 à {{ clients.length }} sur {{ totalItems }} entrées
+              </div>
+            </div>
+            <div class="col-sm-12 col-md-7">
+              <div class="dataTables_paginate paging_simple_numbers" id="responsiveDataTable_paginate">
+                <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="ITEMS_PER_PAGE"
+                                [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPage($event)">
+                </ngb-pagination>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>  </div>
+    </div>
+
+
+
+<!-- MODAL VOIR DETAIL CLIENT -->
+<div class="modal fade col-10" id="viewFieldModal" tabindex="-1" aria-labelledby="viewFieldModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered  modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title " id="addFieldModalLabel">Pieces à fournir pour le déblocage</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+
+            <div class="modal-body">
+
+             <!---   <div class="mb-3 gap-2">
+                    <div for="fieldName" class="form-label d-flex align-items-center justify-content-center">Nombre
+                        d'opération effectuer</div>
+                    <div class="align-items-center justify-content-center d-flex fw-bold text-muted">1</div>
+                </div>
+
+
+                <div class="mb-3 gap-2">
+                    <div for="fieldName" class="form-label d-flex align-items-center justify-content-center">Montant
+                        cumulé</div>
+                    <div class="align-items-center justify-content-center d-flex fw-bold text-muted">1</div>
+                </div>
+
+                <div class="mb-3 gap-2">
+                    <div for="fieldName" class="form-label d-flex align-items-center justify-content-center">Date de la
+                        dernière opération</div>
+                    <div class="align-items-center justify-content-center d-flex fw-bold text-muted">11/01/12 à 12:00:00
+                    </div>
+                </div>
+
+                <div class="mb-3 gap-2">
+                    <div for="fieldName" class="form-label d-flex align-items-center justify-content-center">Date de la
+                        dernière reinitialisation</div>
+                    <div class="align-items-center justify-content-center d-flex fw-bold text-muted">11/01/12 à 12:00:00
+                    </div>
+                </div>----->
+
+                <div class="mb-3 gap-2">
+                    <div for="fieldName" class="form-label d-flex align-items-center justify-content-center">Liste des
+                        pièces à fournies</div>
+                    <!-- Les images avec clic pour agrandir -->
+                    <div class="d-flex flex-column" style="row-gap: 2rem;">
+                        <div>
+                            <div for="fieldName" class="form-label d-flex align-items-center justify-content-center">
+                                Face</div>
+                            <div class="d-flex align-items-center justify-content-center">
+                                <img src="picture/photo.png" alt="face" class="img-thumbnail preview-img"
+                                    data-img-src="picture/photo.png">
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class=" ">
+                                <div for="fieldName"
+                                    class="form-label d-flex align-items-center justify-content-center">
+                                    Recto</div>
+                                <img src="picture/card-id.jpg" alt="recto" class="img-thumbnail preview-img"
+                                    data-img-src="picture/card-id.jpg">
+                            </div>
+                            <div class="">
+                                <div for="fieldName"
+                                    class="form-label d-flex align-items-center justify-content-center">
+                                    Verso</div>
+                                <img src="picture/card-id.jpg" alt="verso" class="img-thumbnail preview-img"
+                                    data-img-src="picture/card-id.jpeg">
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+            </div>
+
+            <div class="modal-footer">
+                <!-- <button type="button" class="btn btn-primary"><i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>  Clients bloqués</button> -->
+                <!-- <a [routerLink]="['/kyc/admin/valider-deblocage']"   class="btn btn-danger" data-bs-dismiss="modal">Débloquer</a> -->
+                <div class="modal-footer">
+
+
+                  <a aria-label="anchor" href="javascript:void(0);"
+                     class="btn btn-info-light btn-wave waves-effect waves-light me-2"
+                     (click)="debloquerClient()">Débloquer</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i> Annuler
+                    </button>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>

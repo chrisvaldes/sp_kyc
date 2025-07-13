@@ -1,0 +1,173 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Liste des configurations de profil'" [section]="'Gestion des configurations'"
+                [pageCourante]="'Liste des configurations'" />
+<!-- END SUB HEADER  -->
+
+<div class="col-xl-12">
+  <div class="card custom-card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <div class="card-title">
+        Liste des configurations : {{ profilConfigs?.length || 0 }} trouvée(s)
+      </div>
+      <div class="d-flex align-items-center justify-content-center" style="overflow-x: auto;">
+        <div class="d-flex align-items-end" style="gap: 0.5rem;">
+          <!-- Recherche -->
+          <div class="input-group input-group-sm border rounded" style="width: 280px;">
+            <input type="search" class="form-control border-0 shadow-none"
+                   placeholder="Recherchez une configuration" aria-label="Search" aria-describedby="search-icon">
+            <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                  style="cursor: pointer;" id="search-icon">
+              <i class='bx bx-search-alt-2'></i>
+            </span>
+          </div>
+          <!-- Bouton d'ajout (décommenter si besoin) -->
+          <!--
+          <a [routerLink]="['/kyc/admin/nouvelle-profilconfig']"
+             class="btn btn-secondary btn-sm d-flex align-items-center text-nowrap"
+             style="padding: 0.375rem;">
+            <i class='bx bx-plus-medical side-menu__icon me-1'></i> Une configuration
+          </a>
+          -->
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="row" style="overflow-x: auto;">
+        <div class="col-sm-12">
+          <table class="table table-bordered table-striped text-nowrap w-100">
+            <thead>
+            <tr>
+              <th>No</th>
+              <th>Profil</th>
+              <th>Groupe</th>
+              <th>Nature_client</th>
+              <th>Durée</th>
+              <th>Service</th>
+              <th>nbrMaxOpérations</th>
+              <th>montantMaxParOperation</th>
+              <th>montantMaxCumule</th>
+              <th>typeOperation</th>
+              <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!--              @if (profilConfigs?.length > 0) {-->
+              @for (pc of profilConfigs; track pc.id) {
+                <tr>
+                  <td>{{ pc.id }}</td>
+                  <td>{{ pc.profil?.nom }}</td>
+                  <td>{{ pc.groupe?.nom }}</td>
+                  <td>{{ pc.natureClient?.nom }}</td>
+                  <td>{{ pc.duree }}</td>
+                  <td>{{ pc.service?.nom  }}</td>
+                  <td>{{ pc.nbrMaxOperation }}</td>
+                  <td>{{ pc.montantMaxParOperation }}</td>
+                  <td>{{ pc.montantMaxCumule }}</td>
+                  <td>{{ pc.typeOperation.nom }}</td>
+                  <td>
+                    <div class="hstack gap-2 fs-1">
+                      <a href="javascript:void(0);" (click)="onSelectProfilConfig(pc)" class="btn btn-info-light btn-wave me-2"
+                         data-bs-toggle="modal" data-bs-target="#modifProfilConfigModal">
+                        Éditer
+                      </a>
+                      <a href="javascript:void(0);" (click)="openDeleteModal(pc)" class="btn btn-danger-light btn-wave"
+                         data-bs-toggle="modal" data-bs-target="#addFieldModal">
+                        Supprimer
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              }
+            <!--              } @else {-->
+            <!--                <tr>-->
+            <!--                  <td colspan="10" class="text-center">Aucune configuration trouvée.</td>-->
+            <!--                </tr>-->
+            <!--              }-->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DELETE  -->
+<kyc-modal-supprimer
+  [titre]="'Gestion des devises'"
+  [message]="'Voulez-vous vraiment supprimer le profil de conformité ?'"
+  [element]="profilconfigsSelected?.nom || ''"
+  (confirmerSuppression)="confirmDelete()">
+</kyc-modal-supprimer>
+
+
+<!-- MODAL MODIFICATION -->
+<div class="modal fade" id="modifProfilConfigModal" tabindex="-1" aria-labelledby="modifProfilConfigModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="modifProfilConfigModalLabel">Mise à jour d'une configuration de profil</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"  aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body">
+        @if (selectedProfilConfig){
+          <form class="mt-3">
+            <div class="card-title d-flex items-center justify-content-center font-title mb-4">
+              Informations de la configuration
+            </div>
+
+            <!-- Durée -->
+            <div class="mb-3">
+              <label for="dureeSelect" class="form-label">Durée <span style="color: red;">*</span></label>
+              <select id="dureeSelect" class="form-select" [(ngModel)]="selectedProfilConfig.duree" name="duree" required>
+                <option [ngValue]="null" disabled>-- Choisir une durée --</option>
+                @for (d of dureeOptions; track d) {
+                  <option [ngValue]="d">{{ d }}</option>
+                }
+              </select>
+            </div>
+
+
+            <!-- Nombre max opérations -->
+            <div class="mb-3">
+              <label for="nbrMaxOperationInput" class="form-label">Nombre max opérations <span style="color: red;">*</span></label>
+              <input type="number" class="form-control" id="nbrMaxOperationInput" [(ngModel)]="selectedProfilConfig.nbrMaxOperation" name="nbrMaxOperation" min="1" required placeholder="Nombre maximum d'opérations" />
+            </div>
+
+            <!-- Montant max par opération -->
+            <div class="mb-3">
+              <label for="montantMaxParOperationInput" class="form-label">Montant max par opération <span style="color: red;">*</span></label>
+              <input type="number" class="form-control" id="montantMaxParOperationInput" [(ngModel)]="selectedProfilConfig.montantMaxParOperation" name="montantMaxParOperation" min="1" required placeholder="Montant maximum par opération" />
+            </div>
+
+            <!-- Montant max cumule -->
+            <div class="mb-3">
+              <label for="montantMaxCumuleInput" class="form-label">Montant max cumule <span style="color: red;">*</span></label>
+              <input type="number" class="form-control" id="montantMaxCumuleInput" [(ngModel)]="selectedProfilConfig.montantMaxCumule" name="montantMaxCumule" min="1" required placeholder="Montant maximum cumulé" />
+            </div>
+
+<!--            Type opération ID-->
+<!--            <div class="mb-3">-->
+<!--              <label for="typeOperationIdInput" class="form-label">Type opération ID <span style="color: red;">*</span></label>-->
+<!--              <input type="number" class="form-control" id="typeOperationIdInput" [(ngModel)]="selectedProfilConfig.typeOperationId" name="typeOperationId" min="1" required placeholder="ID du type d'opération" />-->
+<!--            </div>-->
+
+            <!-- BOUTON ENREGISTRER -->
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn btn-success me-2"
+                      (click)="modifier()"
+                      data-bs-dismiss="modal">
+                <i class="bx bxs-save me-2"></i> Enregistrer
+              </button>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST SUCCESS -->
+<kyc-toast-success [titre]="'Gestion des configurations'" [message]="'Configuration modifiée avec succès !'" />

@@ -1,0 +1,414 @@
+<kyc-sub-header [titre]="'Gestion des clients'" [section]="'Clients'" [pageCourante]="'Liste des clients'" />
+<div class="col-xl-12">
+  <div class="card custom-card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <div class="card-title">Gestion des clients</div>
+      <div class="d-flex align-items-center justify-content-center flex-wrap" style="gap: 0.5rem;">
+        <form class="input-group input-group-sm border rounded" style="width: 280px;">
+          <input type="search" class="form-control border-0 shadow-none" placeholder="Rechercher par Nom/Prénom"
+                 [(ngModel)]="filter.nomPrenom" (ngModelChange)="onSearchInputChange()" name="nomPrenomFilter"
+                 aria-label="Search" aria-describedby="search-icon-name-lastname">
+          <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                style="cursor: pointer;" id="search-icon-name-lastname">
+            <i class='bx bx-search-alt-2'></i>
+          </span>
+        </form>
+
+        <form class="input-group input-group-sm border rounded" style="width: 280px;">
+          <input type="search" class="form-control border-0 shadow-none" placeholder="Rechercher par Email"
+                 [(ngModel)]="filter.email" (ngModelChange)="onSearchInputChange()" name="emailFilter"
+                 aria-label="Search" aria-describedby="search-icon-email">
+          <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                style="cursor: pointer;" id="search-icon-email">
+            <i class='bx bx-search-alt-2'></i>
+          </span>
+        </form>
+
+        <select class="form-select form-select-sm" [(ngModel)]="filter.statut" (ngModelChange)="onFilterStatusChange()"
+                name="statusFilter" style="width: 150px;">
+          <option value="">Tous les statuts</option>
+          <option [value]="StatutEnum.Actif">Actif</option>
+          <option [value]="StatutEnum.Attente">Attente</option>
+        </select>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="responsiveDataTable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
+        <div class="row">
+          <div class="col-sm-12" style="overflow-x: auto;">
+            <table id="responsiveDataTable"
+                   class="table table-bordered table-striped text-nowrap w-100 dataTable no-footer dtr-inline"
+                   aria-describedby="responsiveDataTable_info">
+              <thead>
+              <tr>
+                <th>No°</th>
+                <th>Nom & Prénom</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th>Statut</th>
+                <th>Date de Naissance</th>
+                <th>Action</th>
+              </tr>
+              </thead>
+              <tbody>
+                @if (isLoading) {
+                  <tr>
+                    <td colspan="8" class="text-center">Chargement des clients...</td>
+                  </tr>
+                } @else if (clients.length === 0) {
+                  <tr>
+                    <td colspan="8" class="text-center">Aucun client trouvé.</td>
+                  </tr>
+                } @else {
+                  @for (client of clients; track client.id) {
+
+                      <tr class="odd">
+                        <td>{{ client.id }}</td>
+                        <td class="dtr-control" tabindex="0">{{ client.nom }} {{ client.prenom }}</td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.telephone }}</td>
+                        <td>
+                          @if (client.statut === StatutEnum.Actif) {
+                            <span class="badge text-bg-success">
+                        {{ client.statut }}
+                      </span>
+                          }
+                          @else if (client.statut === StatutEnum.Attente) {
+                            <span class="badge text-bg-info">
+                        {{ client.statut }}
+                      </span>
+                          }
+                        </td>
+                        <td>{{ client.dateNaissance | date: 'yyyy-MM-dd' }}</td>
+                        <td>
+                          <div class="hstack gap-2 fs-1">
+                            <button
+                              type="button"
+                              class="btn btn-sm btn-secondary-light btn-wave waves-effect waves-light flex-nowrap"
+                              (click)="viewDetails(client)">
+                              Voir détails
+                            </button>
+
+                            <a aria-label="anchor" href="javascript:void(0);"
+                               class="btn btn-info-light btn-wave waves-effect waves-light me-2"
+                               (click)="openEditModal(client)">Editer</a>
+
+                            <button
+                              class="btn btn-danger"
+                              data-bs-toggle="modal"
+                              data-bs-target="#bloquerClientModal"
+                              (click)="openBloquerClientModal(client)">
+                              Bloquer
+                            </button>
+
+                            <!--<a aria-label="anchor" href="javascript:void(0);"
+                               class="btn btn-danger-light btn-wave waves-effect waves-light"
+                               (click)="openDeleteModal(client)">Supprimer</a>-->
+                          </div>
+                        </td>
+                      </tr>
+
+                    }
+
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12 col-md-5">
+            <div class="dataTables_info" role="status" aria-live="polite">
+              Affichage de 1 à {{ clients.length }} sur {{ totalItems }} entrées
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-7">
+            <div class="dataTables_paginate paging_simple_numbers" id="responsiveDataTable_paginate">
+              <ngb-pagination [collectionSize]="totalItems" [(page)]="page" [pageSize]="ITEMS_PER_PAGE"
+                              [maxSize]="5" [rotate]="true" [boundaryLinks]="true" (pageChange)="loadPages($event)">
+              </ngb-pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>  </div>
+</div>
+
+<div class="modal fade" id="editClientModal" tabindex="-1" aria-labelledby="editClientModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editClientModalLabel">Mise à jour du client</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        @if (selectedClient) {
+          <form #editClientForm="ngForm" (ngSubmit)="updateClient()">
+            <div class="card-body">
+              <div class="mb-3">
+                <label for="editNom" class="form-label fs-14 text-dark">Nom <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <div class="input-group-text"><i class="ri-user-line"></i></div>
+                  <input type="text" class="form-control" id="editNom" [(ngModel)]="selectedClient.nom" name="nom"
+                         placeholder="Nom du client" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="editPrenom" class="form-label fs-14 text-dark">Prenom <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <div class="input-group-text"><i class="ri-user-line"></i></div>
+                  <input type="text" class="form-control" id="editPrenom" [(ngModel)]="selectedClient.prenom" name="prenom"
+                         placeholder="Prenom du client" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="editDateNaissance" class="form-label fs-14 text-dark">Date de naissance <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <div class="input-group-text"><i class="ri-calendar-line"></i></div>
+                  <input type="date" class="form-control" id="editDateNaissance" [(ngModel)]="selectedClient.dateNaissance" name="dateNaissance"
+                         placeholder="Date de naissance" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="editEmail" class="form-label fs-14 text-dark">Adresse mail <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <div class="input-group-text"><i class='bx bxs-envelope'></i></div>
+                  <input type="email" class="form-control" id="editEmail" [(ngModel)]="selectedClient.email" name="email"
+                         placeholder="Ex : client@mail.com" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Téléphone <span class="text-danger">*</span></label>
+                <div class="d-flex gap-2">
+                  <div style="width: 100%;"> <input type="text" class="form-control" [(ngModel)]="selectedClient.telephone" name="telephone"
+                                                    placeholder="Téléphone" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="editLieuNaissance" class="form-label fs-14 text-dark">Lieu de Naissance <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <div class="input-group-text"><i class="ri-map-pin-line"></i></div>
+                  <input type="text" class="form-control" id="editLieuNaissance" [(ngModel)]="selectedClient.lieuNaissance" name="lieuNaissance"
+                         placeholder="Lieu de naissance" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="editNumeroCni" class="form-label fs-14 text-dark">Numéro CNI <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <div class="input-group-text"><i class="ri-credit-card-line"></i></div>
+                  <input type="number" class="form-control" id="editNumeroCni" [(ngModel)]="selectedClient.numeroCni" name="numeroCni"
+                         placeholder="Numéro CNI" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="editSolde" class="form-label fs-14 text-dark">Solde <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <div class="input-group-text"><i class="ri-bank-card-line"></i></div>
+                  <input type="number" class="form-control" id="editSolde" [(ngModel)]="selectedClient.solde" name="solde"
+                         placeholder="Solde" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="editStatut" class="form-label fs-14 text-dark">Statut <span class="text-danger">*</span></label>
+                <select class="form-select py-2" id="editStatut" [(ngModel)]="selectedClient.statut" name="statut" required>
+                  <option [value]="StatutEnum.Actif">Actif</option>
+                  <option [value]="StatutEnum.Attente">Attente</option>
+                  <option [value]="StatutEnum.Inactif">Inactif</option>
+                </select>
+              </div>
+
+              <div class="d-flex">
+                <button type="submit" class="btn btn-success-light me-2 btn-wave">
+                  <i class='bx bxs-save side-menu__icon me-2'></i>
+                  Enregistrer
+                </button>
+              </div>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="deleteClientModal" tabindex="-1" aria-labelledby="deleteClientModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Suppression d'un client</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Voulez-vous vraiment supprimer le client
+          <strong>{{ selectedClient?.nom }} {{ selectedClient?.prenom }}</strong> ?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" (click)="deleteClient()" data-bs-dismiss="modal">
+          Supprimer
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="successToastClient" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        Opération effectuée avec succès !
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+  <div id="errorToastClient" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        Une erreur est survenue lors de l'opération.
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade col-10" id="viewFieldModal" tabindex="-1" aria-labelledby="viewFieldModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered  modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title " id="addFieldModalLabel">Details d'un client</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="d-flex justify-content-center align-items-center gap-4">
+          <ul class="flex-column align-items-center text-muted">
+            <li class="my-2">Nom:{{selectedClient?.nom}}</li>
+            <li class="my-2">Prénom:{{selectedClient?.prenom}}</li>
+            <li class="my-2">Date de naissance:{{selectedClient?.prenom}}</li>
+            <li class="my-2">Solde:{{selectedClient?.solde}}</li>
+            <li class="my-2">Nature Client:{{selectedClient?.natureClient?.nom}}</li>
+
+          </ul>
+          <ul class="flex-column align-items-center text-muted">
+            <li class="my-2">Numéro de téléphone:{{selectedClient?.telephone}}</li>
+            <li class="my-2">Adresse mail:{{selectedClient?.email}}</li>
+            <li class="my-2">Numero de CNI:{{selectedClient?.numeroCni}}</li>
+            <li class="my-2">Statut:{{selectedClient?.statut}}</li>
+            <li class="my-2">Profil:{{selectedClient?.profil?.nom}}</li>
+            @for (vc of valeurChamps; track vc.id) {
+              <li class="my-2">{{ vc.name }}: {{ vc.valeur }}</li>
+            }
+          </ul>
+
+        </div>
+
+        <div class="mb-3">
+          <div class="form-label d-flex align-items-center justify-content-center">
+            Liste des pièces à fournir
+          </div>
+
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            @if (valeursPieces && valeursPieces.length > 0) {
+            <div class="text-center">
+              <div class="form-label">Face</div>
+              <img [ngSrc]="valeursPieces[0]?.photoClientUrl ?? 'assets/images/placeholder-face.png'"
+                   alt="face"
+                   class="img-thumbnail"
+                   width="100" height="100"
+              >
+            </div>
+
+            <div class="text-center">
+              <div class="form-label">Recto</div>
+              <img [ngSrc]="valeursPieces[0]?.faceAvantUrl ?? 'assets/images/placeholder-recto.png'"
+                   alt="recto"
+                   class="img-thumbnail"
+                   width="200" height="200"
+              >
+            </div>
+
+            <div class="text-center">
+              <div class="form-label">Verso</div>
+              <img [ngSrc]="valeursPieces[0]?.faceArriereUrl ?? 'assets/images/placeholder-verso.png'"
+                   alt="verso"
+                   class="img-thumbnail"
+                   width="200" height="200"
+              >
+            </div>
+            } @else {
+            <div class="text-center p-3">
+              Aucune pièce d'identité trouvée pour ce client.
+            </div>
+            }
+          </div>
+        </div>
+
+
+      </div>
+
+      <div class="modal-footer">
+        <!-- <button type="button" class="btn btn-primary"><i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>  Clients bloqués</button> -->
+        <!-- <a [routerLink]="['/kyc/admin/valider-deblocage']"   class="btn btn-danger" data-bs-dismiss="modal">Débloquer</a> -->
+        <div class="modal-footer">
+          <!---<a class="btn btn-danger" [routerLink]="['/kyc/admin/valider-deblocage']"
+             data-bs-dismiss="modal">Débloquer</a>-->
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i> Fermer
+          </button>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="bloquerClientModal" tabindex="-1" aria-labelledby="bloquerClientModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bloquerClientModalLabel">Blocage du client</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <form [formGroup]="blocageForm" (ngSubmit)="bloquerClient()">
+        <div class="modal-body">
+          <p>
+            Voulez-vous vraiment bloquer le client
+            <strong>{{ selectedClient?.nom }} {{ selectedClient?.prenom }}</strong> ?
+          </p>
+          <div class="mb-3">
+            <label for="motif" class="form-label">Motif du blocage :</label>
+            <textarea
+              id="motif"
+              class="form-control"
+              formControlName="motif"
+              rows="3"
+              placeholder="Entrez le motif ici"
+            ></textarea>
+            @if (blocageForm.get('motif')?.invalid && blocageForm.get('motif')?.touched) {
+              <div class="text-danger">
+                Le motif est requis.
+              </div>
+            }
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" class="btn btn-danger" [disabled]="blocageForm.invalid">Confirmer le blocage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

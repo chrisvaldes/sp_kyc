@@ -1,0 +1,22 @@
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/msuaa/pom.xml" />
+        <option value="$PROJECT_DIR$/msweb/pom.xml" />
+        <option value="$PROJECT_DIR$/msnotif/pom.xml" />
+        <option value="$PROJECT_DIR$/msclient/pom.xml" />
+        <option value="$PROJECT_DIR$/msconfig/pom.xml" />
+        <option value="$PROJECT_DIR$/mspieces/pom.xml" />
+        <option value="$PROJECT_DIR$/msresgistry/pom.xml" />
+        <option value="$PROJECT_DIR$/configserver/pom.xml" />
+        <option value="$PROJECT_DIR$/mshistorique/pom.xml" />
+        <option value="$PROJECT_DIR$/mstransaction/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" project-jdk-name="17" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

@@ -1,0 +1,47 @@
+ 
+
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Nouveau problème'" [section]="'Espace client'"
+    [pageCourante]="' Nouveau problème'" />
+<!-- END SUB HEADER  -->
+
+
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-12 col-md-8 col-xl-10 col-xxl-10">
+            <div class="card custom-card">
+                <div class="card-body">
+                    <form>
+                        <div class="card-title d-flex items-center justify-content-center font-title">Informations du
+                            problème</div>
+                        <div class="mb-3">
+                            <label for="application" class="form-label">Objet <span style="color: red;">*</span></label>
+                            <input type="text" class="form-control" id="application" placeholder="Souci d'authentification">
+                        </div>
+                        <div class="mb-3">
+                            <label for="application" class="form-label">Description <span
+                                    style="color: red;">*</span></label>
+                            <textarea type="text" class="form-control" id="application"
+                                placeholder="Quand j'entre mes paramètres de connexion j'ai le message login ou mot de passe incorrect"
+                                style="height: 5rem;"></textarea>
+                        </div>
+                        <div> 
+                            <button type="button" class="btn btn-success-light me-2 btn-wave" id="successToastBtn"
+                            (click)="showSuccessToast()" data-bs-dismiss="modal">
+                            <i class='bx bx-send  side-menu__icon mx-2' ></i>
+                            Envoyer
+                        </button>
+                            <!-- <button type="submit" class="btn btn-primary d-flex align-items-center justify-content-center"> Envoyer</button> -->
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DISPLAY SUCCESS TOASTS -->
+<kyc-toast-success [titre]="'Gestion des problèmes'" [message]="'problème signalé avec succès!!!'" />

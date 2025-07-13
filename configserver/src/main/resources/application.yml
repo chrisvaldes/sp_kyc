@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: configserver
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/configuration/ # <-- Assurez-vous que c'est bien "classpath:/configuration/"
+  profiles:
+    active: native
+server:
+  port: 8888
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${REGISTRY_HOST:localhost}:8761/eureka/

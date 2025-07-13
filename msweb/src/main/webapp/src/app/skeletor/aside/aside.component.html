@@ -1,0 +1,445 @@
+<aside class="app-sidebar sticky" id="sidebar">
+
+  <div class="main-sidebar-header">
+    <a href="index.html" class="header-logo">
+      <img src="images/brand-logos/kyc-know-your-customer.jpg" alt="logo" class="desktop-logo">
+      <img src="images/brand-logos/kyc-know-your-customer.jpg" alt="logo" class="toggle-logo">
+      <img src="images/brand-logos/kyc-know-your-customer.jpg" alt="logo" class="desktop-dark">
+      <img src="images/brand-logos/kyc-know-your-customer.jpg" alt="logo" class="toggle-dark">
+      <img src="images/brand-logos/kyc-know-your-customer.jpg" alt="logo" class="desktop-white">
+      <img src="images/brand-logos/kyc-know-your-customer.jpg" alt="logo" class="toggle-white">
+    </a>
+  </div>
+  <div class="main-sidebar" id="sidebar-scroll" style="overflow: auto;">
+    <nav class="main-menu-container nav nav-pills flex-column sub-open">
+      <div class="slide-left" id="slide-left">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24" height="24" viewBox="0 0 24 24">
+          <path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"></path>
+        </svg>
+      </div>
+      <ul class="main-menu">
+        <li class="slide__category"><span class="category-name">Administration</span></li>
+
+        @if (currentUser?.role === 'ADMIN' || currentUser?.role === 'BACKOFFICE') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bx-dollar side-menu__icon'></i>
+            <span class="side-menu__label">Dashboard</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Dashboard</a>
+            </li> 
+            @if (currentUser?.role === 'ADMIN') {
+            <li class="slide">
+              <a [routerLink]="['dashboard']" routerLinkActive="router-link-active"
+                class="side-menu__item">Dashboard</a>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion de la devise  -->
+        @if (currentUser?.role === 'ADMIN' || currentUser?.role === 'BACKOFFICE') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bx-dollar side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des devises</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des devises</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-devises']" routerLinkActive="router-link-active" class="side-menu__item">Liste
+                des devises</a>
+            </li>
+            @if (currentUser?.role === 'ADMIN') {
+            <li class="slide">
+              <a [routerLink]="['nouvelle-devise']" routerLinkActive="router-link-active"
+                class="side-menu__item">Nouvelle devise</a>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des groupes  -->
+        @if (currentUser?.role === 'ADMIN' || currentUser?.role === 'BACKOFFICE') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bx-globe side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des groupes</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des groupes</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-groupes']" routerLinkActive="router-link-active"
+                [routerLinkActiveOptions]="{ exact: true }" class="side-menu__item">Liste des groupes</a>
+            </li>
+            @if (currentUser?.role === 'ADMIN') {
+            <li class="slide">
+              <a [routerLink]="['nouveau-groupe']" routerLinkActive="router-link-active"
+                [routerLinkActiveOptions]="{ exact: true }" class="side-menu__item">Nouveau groupe</a>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des pays  -->
+        @if (currentUser?.role === 'ADMIN' || currentUser?.role === 'BACKOFFICE') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-flag side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des pays</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des pays</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-pays']" routerLinkActive="router-link-active" class="side-menu__item">Liste des
+                pays</a>
+            </li>
+            @if (currentUser?.role === 'ADMIN') {
+            <li class="slide">
+              <a [routerLink]="['nouveau-pays']" routerLinkActive="router-link-active" class="side-menu__item">Nouveau
+                pays</a>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des applications  -->
+        @if (currentUser?.role === 'ADMIN') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-grid side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des applications</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des applications</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-application']" routerLinkActive="router-link-active"
+                [routerLinkActiveOptions]="{ exact: true }" class="side-menu__item">Liste des applications</a>
+            </li>
+            @if (currentUser?.role === 'ADMIN') {
+            <li class="slide">
+              <a [routerLink]="['nouvelle-application']" routerLinkActive="router-link-active"
+                [routerLinkActiveOptions]="{ exact: true }" class="side-menu__item">Nouvelle application</a>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des services  -->
+
+        @if (currentUser?.role === 'ADMIN' || currentUser?.role === 'BACKOFFICE') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-server side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des services</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des services</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-services']" routerLinkActive="router-link-active" class="side-menu__item">Liste
+                des services</a>
+            </li>
+            @if (currentUser?.role === 'ADMIN') {
+            <li class="slide">
+              <a [routerLink]="['nouveau-service']" routerLinkActive="router-link-active"
+                class="side-menu__item">Nouveau service</a>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des utilisateurs  -->
+
+        @if (currentUser?.role === 'ADMIN') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-group  side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des utilisateurs</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des utilisateurs</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-utilisateurs']" routerLinkActive="router-link-active"
+                [routerLinkActiveOptions]="{ exact: true }" class="side-menu__item">Liste des utilisteurs</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['nouveau-utilisateur']" routerLinkActive="router-link-active"
+                [routerLinkActiveOptions]="{ exact: true }" class="side-menu__item">Nouveau compte
+                utilisateur</a>
+            </li>
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des profils  -->
+
+        @if (currentUser?.role === 'ADMIN' || currentUser?.role === 'BACKOFFICE') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-user side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des profils</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des profils</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-profils']" routerLinkActive="router-link-active" class="side-menu__item">Liste
+                des profils</a>
+            </li>
+            @if (currentUser?.role === 'ADMIN') {
+            <li class="slide">
+              <a [routerLink]="['nouveau-profil']" routerLinkActive="router-link-active" class="side-menu__item">Nouveau
+                profil</a>
+            </li>
+            }
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des natures clients  -->
+
+        @if (currentUser?.role === 'ADMIN') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-backpack side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des natures clients</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des natures clients</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-nature-client']" routerLinkActive="router-link-active"
+                class="side-menu__item">Liste des natures des
+                clients</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['nouvelle-nature-client']" routerLinkActive="router-link-active"
+                class="side-menu__item">Nouveau nature
+                client</a>
+            </li>
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des type d'opération -->
+
+        @if (currentUser?.role === 'ADMIN') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bx-credit-card side-menu__icon'></i>
+            <span class="side-menu__label">Gestion types d'opérations</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion types d'opérations</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-type-operation']" routerLinkActive="router-link-active"
+                class="side-menu__item">Liste types
+                d'opérations</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['nouveau-type-operation']" routerLinkActive="router-link-active"
+                class="side-menu__item">Nouveau type
+                d'opération</a>
+            </li>
+          </ul>
+        </li>
+        }
+
+        <!-- Gestion des transactions -->
+
+        @if (currentUser?.role === 'ADMIN' || currentUser?.role === 'BACKOFFICE') {
+        <!-- Start::slide -->
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+
+            <i class='bx bx-credit-card side-menu__icon'></i>
+
+            <span class="side-menu__label">Gestion des transactions</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des transactions</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['nouvelle-transaction']" routerLinkActive="router-link-active"
+                class="side-menu__item">Nouvelle transaction</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-transaction']" routerLinkActive="router-link-active"
+                class="side-menu__item">Liste des transactions</a>
+            </li>
+            <!-- <li class="slide">
+              <a [routerLink]="['detail-transaction']" routerLinkActive="router-link-active"
+                class="side-menu__item">Détails des transactions</a>
+            </li> -->
+          </ul>
+        </li>
+        <!-- End::slide -->
+
+        }
+
+
+        @if (currentUser?.role === 'ADMIN') {
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bx-lock side-menu__icon'></i>
+            <span class="side-menu__label">Gestion de la backlist</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion de la blacklist</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-client-blacklist']" routerLinkActive="router-link-active"
+                class="side-menu__item">Ajouter un client</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['blacklist-interne']" routerLinkActive="router-link-active"
+                class="side-menu__item">Blacklist interne</a>
+            </li>
+          </ul>
+        </li>
+        }
+        <li class="slide__category"><span class="category-name">BACK OFFICE</span></li>
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bx-handicap side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des clients</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des clients</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['nouveau-client/step-1']" routerLinkActive="router-link-active"
+                class="side-menu__item">Nouveau client</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['bloquer-client']" routerLinkActive="router-link-active" class="side-menu__item">Bloquer
+                un client</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['debloquer-client']" routerLinkActive="router-link-active"
+                class="side-menu__item">Débloquer un client</a>
+            </li>
+          </ul>
+        </li>
+        <li class="slide has-sub">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-user-circle side-menu__icon'></i>
+            <span class="side-menu__label">Profils de conformités</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Profils de conformités</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['configurer-profil']" routerLinkActive="router-link-active"
+                class="side-menu__item">Configurer un profil</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['profils-conformite']" routerLinkActive="router-link-active"
+                class="side-menu__item">profils-conformite</a>
+            </li>
+          </ul>
+        </li>
+        <li class="slide__category"><span class="category-name">Rapports et alertes</span></li>
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-report side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des rapports</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des rapports</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['clients-suspect']" routerLinkActive="router-link-active"
+                class="side-menu__item">Clients suspects</a>
+            </li>
+          </ul>
+        </li>
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bxs-bell-ring side-menu__icon'></i>
+            <span class="side-menu__label">Gestion des alertes</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Gestion des alertes</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['alertes']" routerLinkActive="router-link-active" class="side-menu__item">Liste des
+                alertes</a>
+            </li>
+          </ul>
+        </li>
+        <li class="slide has-sub" routerLinkActive="active">
+          <a href="javascript:void(0);" class="side-menu__item">
+            <i class='bx bx-error side-menu__icon'></i>
+            <span class="side-menu__label">Signaler un problème</span>
+            <i class="fe fe-chevron-right side-menu__angle"></i>
+          </a>
+          <ul class="slide-menu child1">
+            <li class="slide side-menu__label1">
+              <a href="javascript:void(0)">Signaler un problème</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['signaler-probleme']" routerLinkActive="router-link-active"
+                class="side-menu__item">Signaler un problème</a>
+            </li>
+            <li class="slide">
+              <a [routerLink]="['liste-probleme-signaler']" routerLinkActive="router-link-active"
+                class="side-menu__item">Liste problèmes signaler</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="slide-right" id="slide-right">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24" height="24" viewBox="0 0 24 24">
+          <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z"></path>
+        </svg>
+      </div>
+    </nav>
+  </div>
+</aside>

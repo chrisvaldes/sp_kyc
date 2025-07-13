@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  msresgistry:
+    build:
+      context: ./msresgistry
+      dockerfile: Dockerfile
+    ports:
+      - "8761:8761"
+    networks:
+      - mynetwork
+
+  msuaa:
+    build:
+      context: ./msuaa
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - REGISTRY_HOST=msresgistry  # Utilisation du nom du service Eureka
+      - DB_HOST=mysql              # Référence au service MySQL
+      - DB_USER=root
+      - DB_PASSWORD=michelle
+      - SPRING_MAIL_HOST=maildev   # Référence au service MailDev
+    networks:
+      - mynetwork
+    depends_on:
+      - msresgistry
+      - mysql
+      - maildev
+
+  msweb:
+    build:
+      context: ./msweb
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - REGISTRY_HOST=msresgistry
+    networks:
+      - mynetwork
+    depends_on:
+      - msresgistry
+
+  # Ajout des services dépendants
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: michelle
+      MYSQL_DATABASE: spkyc_msuaa
+    ports:
+      - "3306:3306"
+    networks:
+      - mynetwork
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  maildev:
+    image: maildev/maildev
+    ports:
+      - "1080:1080"  # Web interface
+      - "1025:1025"  # SMTP port
+    networks:
+      - mynetwork
+
+networks:
+  mynetwork:
+
+volumes:
+  mysql_data:

@@ -1,0 +1,93 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Nouveau type d\'operation'" [section]="'Gestion des types d\'opération'"
+  [pageCourante]="'Nouveau type d\'opération'" />
+<!-- END SUB HEADER  -->
+
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-12 col-md-12 col-xl-12 col-xxl-12">
+      <div class="card custom-card">
+        <div class="card-body">
+          <form [formGroup]="typeOperationData" (ngSubmit)="creer()" style="border: none;">
+
+            <div class="card-title d-flex items-center justify-content-center font-title">
+              Informations du type d'opération
+            </div>
+
+            <div class="mb-3">
+              <label for="application" class="form-label">
+                Nom <span style="color: red;">*</span>
+              </label>
+              <input type="text" class="form-control" id="application" placeholder="Ex : Transfert d'argent"
+                formControlName="nom" [ngClass]="{
+    'is-invalid': typeOperationData.get('nom')?.invalid && typeOperationData.get('nom')?.touched
+  }" />
+              @if (typeOperationData.get('nom')?.invalid && typeOperationData.get('nom')?.touched) {
+              <div class="text-danger">
+                Nom du type opération requis.
+              </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="form-password1" class="form-label fs-14 text-dark">Service<span style="color: red "> *</span>
+              </label>
+              <select class="form-select py-2" aria-label="Default select example" formControlName="serviceId"
+                [ngClass]="{
+    'is-invalid': typeOperationData.get('serviceId')?.invalid && typeOperationData.get('serviceId')?.touched
+  }">
+                @for(service of serviceListes; track service.id){
+                <option value={{service.id}}>{{service.nom}}</option>
+                }
+              </select>
+              @if (typeOperationData.get('serviceId')?.invalid && typeOperationData.get('serviceId')?.touched) {
+              <div class="text-danger">
+                Service requis.
+              </div>
+              }
+            </div>
+
+            <div class="col-xl-4">
+              <div class="custom-toggle-switch d-flex align-items-center mb-4">
+                <span class="me-3">Limite de conformité</span>
+                <input id="toggleswitchPrimary" name="toggleswitch001" type="checkbox"
+                  formControlName="limitableByConformity">
+                <label for="toggleswitchPrimary" class="label-primary mb-0"></label>
+              </div>
+            </div>
+
+            <div class="d-flex items-center justify-content-between align-items-center">
+              <div class="d-flex">
+                @if(!isLoading){
+                <button type="submit" class="btn btn-success me-2">Enregistrer <i
+                    class="ri-send-plane-2-line ms-1 align-middle d-inline-block"></i></button>
+                }@else{
+                <button class="btn btn-success-light me-2" type="submit" disabled>
+                  <span class="spinner-grow spinner-grow-sm align-middle" role="status" aria-hidden="true"></span>
+                  Enregistrement...
+                </button>
+                }
+                <a [routerLink]="['/kyc/admin/liste-type-operation']" class="btn btn-secondary">
+                  <i class="bx bxs-left-arrow-circle side-menu__icon me-2"></i>Types d'opérations
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISPLAY SUCCESS TOASTS -->
+<!-- <kyc-toast-success [titre]="'Gestion des types d\'opérations'"
+  [message]="'Type d\'opération {...} crée avec succès!!!'" /> -->
+<!-- UPDATE TOASTS  -->
+<app-toast #createToasts [toastId]="'createToasts'" [titre]="'Gestion des types d\'opérations'"
+  [message]="'Type d\'opération crée avec succes'" [type]="'success'">
+</app-toast>
+
+<app-toast #champsInvalideToast [toastId]="'champsInvalideToast'" [titre]="'Gestion des transactions'"
+    [message]="'Veuillez remplir tous les champs obligatoires...'" [type]="'danger'">
+</app-toast>

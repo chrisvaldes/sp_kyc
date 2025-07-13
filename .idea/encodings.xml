@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/configserver/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/msclient/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/msconfig/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/mshistorique/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/msnotif/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/msnotif/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/mspieces/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/msresgistry/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/mstransaction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/msuaa/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/msweb/src/main/java" charset="UTF-8" />
+  </component>
+</project>

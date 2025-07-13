@@ -1,0 +1,207 @@
+
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Liste des clients'" [section]="'Gestion de la blacklist'"
+    [pageCourante]="'liste des clients'" />
+<!-- END SUB HEADER  -->
+
+
+
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div class="card-title">
+                Liste des clients : 24 trouvées
+            </div>
+            <div class="d-flex align-items-center justify-content-center" style="overflow-x: auto;">
+                <div class="d-flex align-items-end" style="gap: 0.5rem;">
+                    <!-- Champ de recherche plus large -->
+                    <form class="input-group input-group-sm border rounded" style="width: 280px;">
+                        <input type="search" class="form-control border-0 shadow-none"
+                            placeholder="Recherchez un client à blacklister..." aria-label="Search"
+                            aria-describedby="search-icon">
+                        <span
+                            class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                            style="cursor: pointer;" id="search-icon">
+                            <i class='bx bx-search-alt-2'></i>
+                        </span>
+                    </form>
+
+                    <!-- Bouton avec même hauteur -->
+                    <a [routerLink]="['/kyc/admin/client-blacklist']"
+                        class="btn btn-secondary btn-sm d-flex align-items-center text-nowrap"
+                        style="padding: 0.375rem;">
+                        <i class='bx bx-plus-medical side-menu__icon me-1'></i> Un nouveau client blacklist
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="responsiveDataTable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
+
+                <div class="col-sm-12" style="overflow-x: auto;">
+                    <table id="responsiveDataTable" class="table table-bordered  w-100 dataTable no-footer "
+                        aria-describedby="responsiveDataTable_info" style="width: 1202px;">
+                        <thead>
+                            <tr>
+                                <th>No°</th>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>date de naissance</th>
+                                <th>Téléphone</th>
+                                <th>Email</th>
+                                <th>Ville</th>
+                                <th>Actions</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>5</td>
+                                <td>Assam</td>
+                                <td>Paulin</td>
+                                <td>1998-12-16</td>
+                                <td>691127446</td>
+                                <td>assamlandry&#64;sprint-pay.com</td>
+                                <td>Douala</td>
+                                <td>
+                                    <div class="hstack gap-2 fs-1">
+                                        <a href="#"
+                                            class="btn btn-icon btn-sm btn-info-light btn-wave waves-effect waves-light"
+                                            data-bs-toggle="tooltip" data-bs-placement="top" title="Voir details">
+                                            <i class="ri-eye-line  "></i>
+                                        </a>
+                                        <a href="#"
+                                            class="btn   btn-sm btn-danger-light btn-wave waves-effect waves-light"
+                                            style="border: 0.5px solid; border-color: lightgrey; border-radius: 2px; padding: 2px 4px;"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#addFieldModal">
+                                            Blacklister
+                                        </a>
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Assam</td>
+                                <td>Paulin</td>
+                                <td>1998-12-16</td>
+                                <td>691127446</td>
+                                <td>assamlandry&#64;sprint-pay.com</td>
+                                <td>Douala</td>
+                                <td>
+                                    <div class="hstack gap-2 fs-1">
+                                        <a href="#"
+                                            class="btn btn-icon btn-sm btn-info-light btn-wave waves-effect waves-light"
+                                            data-bs-toggle="tooltip" data-bs-placement="top" title="Voir details">
+                                            <i class="ri-eye-line  "></i>
+                                        </a>
+                                        <a href="#"
+                                            class="btn   btn-sm btn-danger-light btn-wave waves-effect waves-light"
+                                            style="border: 0.5px solid; border-color: lightgrey; border-radius: 2px; padding: 2px 4px;"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#addFieldModal">
+                                            Blacklister
+                                        </a>
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Assam</td>
+                                <td>Paulin</td>
+                                <td>1998-12-16</td>
+                                <td>691127446</td>
+                                <td>assamlandry&#64;sprint-pay.com</td>
+                                <td>Douala</td>
+                                <td>
+                                    <div class="hstack gap-2 fs-1">
+                                        <a href="#"
+                                            class="btn btn-icon btn-sm btn-info-light btn-wave waves-effect waves-light"
+                                            data-bs-toggle="tooltip" data-bs-placement="top" title="Voir details">
+                                            <i class="ri-eye-line  "></i>
+                                        </a>
+                                        <a href="#"
+                                            class="btn   btn-sm btn-danger-light btn-wave waves-effect waves-light"
+                                            style="border: 0.5px solid; border-color: lightgrey; border-radius: 2px; padding: 2px 4px;"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#addFieldModal">
+                                            Blacklister
+                                        </a>
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Assam</td>
+                                <td>Paulin</td>
+                                <td>1998-12-16</td>
+                                <td>691127446</td>
+                                <td>assamlandry&#64;sprint-pay.com</td>
+                                <td>Douala</td>
+                                <td>
+                                    <div class="hstack gap-2 fs-1">
+
+                                        <a href="#"
+                                            class="btn btn-icon btn-sm btn-info-light btn-wave waves-effect waves-light"
+                                            data-bs-toggle="tooltip" data-bs-placement="top" title="Voir details">
+                                            <i class="ri-eye-line  "></i>
+                                        </a>
+                                        <a href="#"
+                                            class="btn   btn-sm btn-danger-light btn-wave waves-effect waves-light"
+                                            style="border: 0.5px solid; border-color: lightgrey; border-radius: 2px; padding: 2px 4px;"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#addFieldModal">
+                                            Blacklister
+                                        </a>
+                                    </div>
+
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-5">
+                        <div class="dataTables_info" id="responsiveDataTable_info" role="status" aria-live="polite">
+                            Showing 1 to 10 of 50 entries</div>
+                    </div>
+                    <div class="col-sm-12 col-md-7">
+                        <div class="dataTables_paginate paging_simple_numbers" id="responsiveDataTable_paginate">
+                            <ul class="pagination">
+                                <li class="paginate_button page-item previous disabled"
+                                    id="responsiveDataTable_previous"><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="0" tabindex="0" class="page-link">Previous</a></li>
+                                <li class="paginate_button page-item active"><a href="#"
+                                        aria-controls="responsiveDataTable" data-dt-idx="1" tabindex="0"
+                                        class="page-link">1</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="2" tabindex="0" class="page-link">2</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="3" tabindex="0" class="page-link">3</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="4" tabindex="0" class="page-link">4</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="5" tabindex="0" class="page-link">5</a></li>
+                                <li class="paginate_button page-item next" id="responsiveDataTable_next"><a href="#"
+                                        aria-controls="responsiveDataTable" data-dt-idx="6" tabindex="0"
+                                        class="page-link">Next</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--START MODAL DELETE USER -->
+<kyc-modal-blacklister [titre]="'Ajouter dans la blacklist'" [message]="'Voulez vous vraiment ajouter {assom Pauline} dans la blackliste?'"/>
+<!-- END MODAL DELETE USER -->
+
+<!-- DISPLAY SUCCESS TOASTS -->
+<kyc-toast-success [titre]="'Gestion des blacklistes'" [message]="'{assom pauline} ajouté à la blackliste avec succès!!!'" />

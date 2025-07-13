@@ -1,0 +1,30 @@
+<section style="margin-top: 3rem; min-height: 100vh;">
+    <div style="padding-right: 1rem; padding-left: 1rem;">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-12 col-md-6 col-xl-6 col-xxl-6">
+
+                <div class="card custom-card mt-2">
+                    <div class="card-header justify-content-between">
+                        <div class="card-title">
+                            Devenir Client <span class=" me-2 fw-bold " style="color : red">Express Exchange</span>
+                        </div>
+                    </div>
+                    <form action="">
+                        <div class="card-body">
+                            <div class="progressbar">
+                                <div class="progress" id="progress"></div>
+                                <div class="progress-step progress-step-active" data-title="Basic"></div>
+                                <div class="progress-step" data-title="Type pièce"></div>
+                                <div class="progress-step" data-title="Info pièce"></div>
+                                <div class="progress-step" data-title="Fichiers"></div>
+                            </div>
+
+                            <router-outlet />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

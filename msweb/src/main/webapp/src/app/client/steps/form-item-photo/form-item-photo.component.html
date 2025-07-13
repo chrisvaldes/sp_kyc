@@ -1,0 +1,57 @@
+<div class="card custom-card">
+  <div class="card-header justify-content-between">
+    <div class="card-title text-danger fs-5">
+      Photo et Pièces d'identité
+    </div>
+  </div>
+  <form [formGroup]="step4Form">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="photo" class="form-label required">Photo du Client</label>
+        <input type="file" id="photo" class="form-control" (change)="onFileSelected($event, 'photo')" accept="image/*">
+        @if (isInvalid('photo')) {
+          <div class="text-danger fs-14">La photo est obligatoire.</div>
+        }
+        <div class="mt-2 text-center">
+          @if (isPhotoPreviewUrlString) {
+            <img [src]="photoPreviewUrl!" alt="Aperçu Photo" class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+            <button type="button" class="btn btn-sm btn-danger ms-2" (click)="removeFile('photo')">Supprimer</button>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label for="fichierPieceIdentiteRecto" class="form-label required">Pièce d'identité (Recto)</label>
+        <input type="file" id="fichierPieceIdentiteRecto" class="form-control" (change)="onFileSelected($event, 'fichierPieceIdentiteRecto')" accept="image/*, application/pdf">
+        @if (isInvalid('fichierPieceIdentiteRecto')) {
+          <div class="text-danger fs-14">Le recto de la pièce d'identité est obligatoire.</div>
+        }
+        <div class="mt-2 text-center">
+          @if (rectoPreviewUrl && isRectoPreviewUrlString) {
+            <img [src]="rectoPreviewUrl!" alt="Aperçu Recto" class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+            <button type="button" class="btn btn-sm btn-danger ms-2" (click)="removeFile('fichierPieceIdentiteRecto')">Supprimer</button>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label for="fichierPieceIdentiteVerso" class="form-label required">Pièce d'identité (Verso)</label>
+        <input type="file" id="fichierPieceIdentiteVerso" class="form-control" (change)="onFileSelected($event, 'fichierPieceIdentiteVerso')" accept="image/*, application/pdf">
+        @if (isInvalid('fichierPieceIdentiteVerso')) {
+          <div class="text-danger fs-14">Le verso de la pièce d'identité est obligatoire.</div>
+        }
+        <div class="mt-2 text-center">
+          @if (versoPreviewUrl && isVersoPreviewUrlString) {
+            <img [src]="versoPreviewUrl!" alt="Aperçu Verso" class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+            <button type="button" class="btn btn-sm btn-danger ms-2" (click)="removeFile('fichierPieceIdentiteVerso')">Supprimer</button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button type="button" class="btn btn-primary" [routerLink]="['/kyc/admin/nouveau-client/step-2']">Précédent</button>
+      <button type="submit" class="btn btn-primary" (click)="submitForm()">Terminer</button>
+    </div>
+  </form>
+</div>

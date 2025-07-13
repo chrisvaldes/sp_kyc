@@ -1,0 +1,72 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Nouveau pays'" [section]="'Gestion des pays'"
+                [pageCourante]="'Nouveau pays'" />
+<!-- END SUB HEADER  -->
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-12 col-md-8 col-xl-10 col-xxl-10">
+
+      <div class="card custom-card">
+        <div class="card-header justify-content-between">
+          <div class="card-title">
+            Informations du pays
+          </div>
+        </div>
+
+        <form (ngSubmit)="creer()">
+          <div class="card-body">
+
+            <!-- NOM -->
+            <div class="mb-3">
+              <label for="nom" class="form-label fs-14 text-dark">Nom <span style="color: red">*</span></label>
+              <input type="text" class="form-control" id="nom" [(ngModel)]="nouveauPays.nom" name="nom" required />
+            </div>
+
+            <!-- DEVISE -->
+            <div class="mb-3">
+              <label for="deviseId" class="form-label fs-14 text-dark">
+                Devise <span style="color: red">*</span>
+              </label>
+              <select id="deviseId" class="form-control" [(ngModel)]="nouveauPays.devise" name="devise" required>
+                <option [ngValue]="null" disabled selected>Choisir une devise</option>
+                @for (d of devises; track d.id) {
+                  <option [ngValue]="d">{{ d.nom }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- GROUPE -->
+            <div class="mb-3">
+              <label for="groupeId" class="form-label fs-14 text-dark">
+                Groupe <span style="color: red">*</span>
+              </label>
+              <select id="groupeId" class="form-control" [(ngModel)]="nouveauPays.groupe" name="groupe" required>
+                <option [ngValue]="null" disabled selected>Choisir un groupe</option>
+                @for (g of groupes; track g.id) {
+                  <option [ngValue]="g">{{ g.nom }}</option>
+                }
+              </select>
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="d-flex">
+              <button type="submit" class="btn btn-success-light me-2 btn-wave" [disabled]="isLoadingPays">
+                <i class='bx bxs-save side-menu__icon me-2'></i>
+                Enregistrer
+              </button>
+              <a [routerLink]="['/kyc/admin/liste-pays']" class="btn btn-secondary">
+                <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i> Pays
+              </a>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISPLAY SUCCESS TOASTS -->
+<kyc-toast-success [titre]="'Gestion des pays'" [message]="'Pays créé avec succès !!!'" />
