@@ -1,0 +1,27 @@
+
+
+
+
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div [id]="toastId" class="toast colored-toast" [ngClass]="{
+         'bg-success-transparent': type === 'success',
+         'bg-danger-transparent': type === 'danger',
+         'bg-warning-transparent': type === 'warning',
+         'bg-info-transparent': type === 'info'
+       }" role="alert" aria-live="assertive" aria-atomic="true">
+
+        <div class="toast-header" [ngClass]="{
+           'bg-success text-white': type === 'success',
+           'bg-danger text-white': type === 'danger',
+           'bg-warning text-dark': type === 'warning',
+           'bg-info text-white': type === 'info'
+         }">
+            <strong class="me-auto">{{ titre }}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+
+        <div class="toast-body">
+            {{ message }}
+        </div>
+    </div>
+</div>

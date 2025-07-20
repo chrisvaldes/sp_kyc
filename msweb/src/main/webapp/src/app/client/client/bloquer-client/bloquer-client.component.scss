@@ -1,0 +1,53 @@
+// Définition de variables
+$image-size: 350px; // Nouvelle taille fixe pour les images
+$row-gap: 2rem;    // Écart entre les éléments flex-column
+
+// ... (vos autres styles Bootstrap et généraux) ...
+
+// Styles spécifiques pour le conteneur de la photo "Face" (client)
+.image-fixed-size {
+  margin-left: 200px;
+  position: relative;
+  width: $image-size;
+  height: $image-size;
+
+  // IMPORTANT : Assurez-vous que ce conteneur est bien un flexbox
+  // Les classes Bootstrap 'd-flex align-items-center justify-content-center' devraient déjà faire cela.
+  // Si ce n'est pas le cas pour une raison X, décommentez et ajoutez ces lignes :
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
+
+  // Assurez-vous que l'image enfant remplisse cet espace
+  img {
+    object-fit: cover; // L'image couvrira le conteneur, rognant si nécessaire
+    overflow: hidden; // Cache les parties débordantes de l'image
+    // Supprimez tout margin/padding indésirable si défini ailleurs sur .preview-img
+    margin: 20px !important;
+    padding: 0 !important;
+    display: block; // Évite les petits espaces sous l'image
+  }
+}
+
+// Styles spécifiques pour les conteneurs des photos "Recto" et "Verso"
+.image-fixed-size-small {
+  position: relative;
+  width: $image-size;
+  height: $image-size;
+  // Si vous voulez le même comportement de centrage pour Recto/Verso, appliquez les mêmes styles ici :
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
+
+  img {
+    object-fit: cover;
+    overflow: hidden;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block;
+  }
+}
+
+.p-3 {
+  padding: 1rem;
+}

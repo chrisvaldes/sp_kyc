@@ -1,0 +1,192 @@
+<kyc-sub-header [titre]="'Nouveau service'" [section]="'Gestion des services'"
+                [pageCourante]="'Nouveau service'" />
+<div class="container mt-5"> <div class="row justify-content-center">
+  <div class="col-12 col-sm-12 col-md-8 col-xl-10 col-xxl-10"> <div class="card custom-card">
+    <div class="card-body">
+      <form (ngSubmit)="createService()"> <div class="card-title d-flex items-center justify-content-center font-title">
+        Informations du service
+      </div>
+
+        <div class="mb-3">
+          <label for="serviceNom" class="form-label"> Nom du service <span style="color: red;">*</span>
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            id="serviceNom"
+            placeholder="Ex : EE Financial"
+            [(ngModel)]="service.nom"
+            name="serviceNom"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="applicationSelect" class="form-label">
+            Choisir une application <span style="color: red;">*</span>
+          </label>
+          <select
+            class="form-select"
+            id="applicationSelect"
+            [(ngModel)]="selectedApplicationId"
+            name="applicationSelect"
+            required
+          >
+            @for (app of applications; track app.id) {
+              <option [value]="app.id">{{ app.nom }}</option>
+            } @empty {
+              <option value="" disabled>Aucune application disponible</option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <div class="d-flex items-center justify-content-center align-items-center card-title font-title">
+            Informations actuelles des clients
+          </div>
+          <div class="d-flex justify-content-center align-items-center">
+            <div class="d-flex justify-content-center align-items-center gap-4">
+              <ul class="flex-column align-items-center text-muted">
+                <li class="my-2">Nom</li>
+                <li class="my-2">Prénom</li>
+                <li class="my-2">Date de naissance</li>
+                <li class="my-2">Solde</li>
+
+              </ul>
+              <ul class="flex-column align-items-center text-muted">
+                <li class="my-2">Numéro de téléphone</li>
+                <li class="my-2">Adresse email</li>
+                <li class="my-2">Numero de CNI</li>
+                <li class="my-2">Statut</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="d-flex items-center justify-content-between align-items-center mt-4"> <div class="d-flex">
+          <button
+            type="submit" class="btn btn-success-light me-2 btn-wave waves-effect waves-light"
+          >
+            <i class='bx bxs-save side-menu__icon me-2'></i>
+            Enregistrer
+          </button>
+          <a [routerLink]="['/kyc/admin/liste-services']" class="btn btn-secondary me-2">
+            <i class="bx bxs-left-arrow-circle side-menu__icon me-2"></i>Services
+          </a>
+        </div>
+
+          <div>
+            <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#addFieldModal">
+              <i class="bx bx-plus-medical side-menu__icon"></i> nouveau champ client
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+<div class="modal fade" id="addFieldModal" tabindex="-1" aria-labelledby="addFieldModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="addFieldModalLabel">Ajouter un nouveau champ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="fieldName" class="form-label">Nom du champ<span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="fieldName" placeholder="Ex: Nationalité"
+                   [(ngModel)]="newChamp.nom" name="fieldName" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="fieldDescription" class="form-label">Description</label>
+            <input type="text" class="form-control" id="fieldDescription" placeholder="Description du champ"
+                   [(ngModel)]="newChamp.description" name="fieldDescription">
+          </div>
+
+          <div class="mb-3">
+            <label for="fieldType" class="form-label">Type du champ<span class="text-danger">*</span></label>
+            <select class="form-select" id="fieldType" [(ngModel)]="newChamp.type" name="fieldType"
+                    (change)="onFieldTypeChange()" required>
+              <option [value]="typeChamp.STRING">String</option>
+              <option [value]="typeChamp.FLOAT">Float</option>
+              <option [value]="typeChamp.DATE">Date</option>
+              <option [value]="typeChamp.FILE">File</option>
+              <option [value]="typeChamp.BOOLEAN">Boolean</option>
+              <option [value]="typeChamp.ENUMERATION">Énumération</option>
+            </select>
+          </div>
+
+          @if (newChamp.type === typeChamp.ENUMERATION) {
+            <div class="mb-3">
+              <label class="form-label d-block">Valeurs de l'énumération<span class="text-danger">*</span>
+                <i class='bx bxs-plus-circle text-primary ms-2' style="cursor: pointer;" (click)="addEnumerationValue()"></i>
+              </label>
+              @for (value of enumerationValues; track $index) {
+                <div class="input-group mb-2">
+                  <input type="text" class="form-control" placeholder="Valeur {{ $index + 1 }}"
+                         [(ngModel)]="enumerationValues[$index]" name="enumValue_{{ $index }}" required>
+                  @if (enumerationValues.length > 1) {
+                    <button type="button" class="btn btn-outline-danger" (click)="removeEnumerationValue($index)">
+                      <i class='bx bxs-minus-circle'></i>
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (newChamp.type === typeChamp.BOOLEAN) {
+            <div class="mb-3">
+              <label class="form-label d-block">Valeurs du booléen (Vrai/Faux)<span class="text-danger">*</span></label>
+              <div class="input-group mb-2">
+                <input type="text" class="form-control" placeholder="Valeur pour 'Vrai'"
+                       [(ngModel)]="booleanValues[0]" name="booleanValue_0" required>
+              </div>
+              <div class="input-group mb-2">
+                <input type="text" class="form-control" placeholder="Valeur pour 'Faux'"
+                       [(ngModel)]="booleanValues[1]" name="booleanValue_1" required>
+              </div>
+            </div>
+          }
+
+          <div class="mb-3">
+            <label for="serviceSelect" class="form-label">Associer au service<span class="text-danger">*</span></label>
+            <select class="form-select" id="serviceSelect" [(ngModel)]="selectedService" name="serviceSelect" required>
+              <option [ngValue]="null" disabled>Sélectionner un service</option>
+              @for (service of services; track service.id) {
+                <option [ngValue]="service">{{ service.nom }}</option>
+              }
+            </select>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>Annuler
+        </button>
+        <button type="button" class="btn btn-success-light me-2 btn-wave"
+                (click)="saveNewField()" [disabled]="!isFormValid()">
+          <i class='bx bxs-save side-menu__icon me-2'></i>Enregistrer le nouveau champ
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<kyc-toast-success
+  id="successToast" [titre]="'Gestion des services'"
+  [message]="'Service crée avec succes'"> </kyc-toast-success>
+
+
+

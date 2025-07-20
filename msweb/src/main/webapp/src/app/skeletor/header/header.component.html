@@ -1,0 +1,228 @@
+<!-- Start Switcher -->
+<div class="d-flex items-center justify-content-center">
+    <div class="theme-colors">
+        <div class=" ">
+            <div class=" ">
+                <div class="theme-container-primary"></div>
+            </div>
+        </div>
+    </div>
+    <div class="theme-colors">
+        <div class=" ">
+            <div class=" ">
+                <div class="theme-container-background"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- End Switcher -->
+
+
+<!-- app-header -->
+<header class="app-header">
+
+    <!-- Start::main-header-container -->
+    <div class="main-header-container container-fluid">
+
+        <!-- Start::header-content-left -->
+        <div class="header-content-left">
+
+            <!-- Start::header-element -->
+            <div class="header-element">
+                <div class="horizontal-logo">
+                    <a href="index.html" class="header-logo">
+                        <img src="images/brand-logos/desktop-logo.png" alt="logo" class="desktop-logo">
+                        <img src="images/brand-logos/toggle-logo.png" alt="logo" class="toggle-logo">
+                        <img src="images/brand-logos/desktop-dark.png" alt="logo" class="desktop-dark">
+                        <img src="images/brand-logos/toggle-dark.png" alt="logo" class="toggle-dark">
+                        <img src="images/brand-logos/desktop-white.png" alt="logo" class="desktop-white">
+                        <img src="images/brand-logos/toggle-white.png" alt="logo" class="toggle-white">
+                    </a>
+                </div>
+            </div>
+            <!-- End::header-element -->
+
+            <!-- Start::header-element -->
+            <div class="header-element">
+                <!-- Start::header-link -->
+                <a aria-label="Hide Sidebar"
+                    class="sidemenu-toggle header-link animated-arrow hor-toggle horizontal-navtoggle"
+                    data-bs-toggle="sidebar" href="javascript:void(0);"><span></span></a>
+                <!-- End::header-link -->
+            </div>
+            <!-- End::header-element -->
+
+        </div>
+        <!-- End::header-content-left -->
+
+        <!-- Start::header-content-right -->
+        <div class="header-content-right">
+            <!-- Start::header-element -->
+            <div class="header-element header-theme-mode">
+                <!-- Start::header-link|layout-setting -->
+                <a href="javascript:void(0);" class="header-link layout-setting">
+                    <span class="light-layout">
+                        <!-- Start::header-link-icon -->
+                        <i class="bx bx-moon header-link-icon"></i>
+                        <!-- End::header-link-icon -->
+                    </span>
+                    <span class="dark-layout">
+                        <!-- Start::header-link-icon -->
+                        <i class="bx bx-sun header-link-icon"></i>
+                        <!-- End::header-link-icon -->
+                    </span>
+                </a>
+                <!-- End::header-link|layout-setting -->
+            </div>
+            <!-- End::header-element -->
+
+
+            <!-- Start::header-element -->
+            <div class="header-element notifications-dropdown">
+                <!-- Start::header-link|dropdown-toggle -->
+                <a [routerLink]="['notifications']" routerLinkActive="router-link-active"  class="header-link dropdown-toggle" data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside" id="messageDropdown" aria-expanded="false">
+                    <i class="bx bx-bell header-link-icon"></i>
+                    <span class="badge bg-secondary rounded-pill header-icon-badge pulse pulse-secondary"
+                        id="notification-icon-badge">{{count}}</span>
+                </a>
+            </div>
+            <!-- End::header-element -->
+
+            <!-- Start::header-element -->
+            <div class="header-element notifications-dropdown">
+                <!-- Start::header-link|dropdown-toggle -->
+                <a href="javascript:void(0);" [routerLink]="['alertes']" routerLinkActive="router-link-active" class="header-link dropdown-toggle" data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside" id="messageDropdown" aria-expanded="false">
+                    <i class='bx bxs-bell-ring  header-link-icon' ></i>
+                    <span class="badge bg-warning rounded-pill header-icon-badge pulse-warning-wrapper">
+                        <span class="pulse-warning">{{ nombreAlertes }}</span>
+                      </span>
+                </a>
+            </div>
+            <!-- End::header-element -->
+
+            <!-- Start::header-element -->
+            <div class="header-element">
+                <!-- Start::header-link|dropdown-toggle -->
+                <a href="javascript:void(0);" class="header-link dropdown-toggle" id="mainHeaderProfile"
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                        <div class="me-sm-2 me-0">
+                            <img src="images/faces/9.jpg" alt="img" width="32" height="32" class="rounded-circle">
+                        </div>
+                        <div class="d-sm-block d-none">
+                          <p class="fw-semibold mb-0 lh-1">{{currentUser?.nom}}&nbsp;{{currentUser?.prenom}}</p>
+                            <span class="op-7 fw-normal d-block fs-11">{{currentUser?.role}}</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- End::header-link|dropdown-toggle -->
+                <ul class="main-header-dropdown dropdown-menu pt-0 overflow-hidden header-profile-dropdown dropdown-menu-end"
+                    aria-labelledby="mainHeaderProfile">
+                  <li>
+                    <a class="dropdown-item d-flex" href="#" data-bs-toggle="modal" data-bs-target="#profileModal">
+                      <i class="ti ti-user-circle fs-18 me-2 op-7"></i>Profil
+                    </a>
+                  </li>
+                   <!-- <li><a class="dropdown-item d-flex" href="mail-settings.html"><i
+                                class="ti ti-adjustments-horizontal fs-18 me-2 op-7"></i>Settings</a></li>-->
+                    <li><a class="dropdown-item d-flex" (click)="logout()"><i
+                                class="ti ti-logout fs-18 me-2 op-7"></i>Log Out</a></li>
+                </ul>
+            </div>
+            <!-- End::header-element -->
+
+            <!-- Start::header-element -->
+            <div class="header-element">
+                <!-- Start::header-link|switcher-icon -->
+                <a href="javascript:void(0);" class="header-link switcher-icon" data-bs-toggle="offcanvas"
+                    data-bs-target="#switcher-canvas">
+                    <i class="bx bx-cog header-link-icon"></i>
+                </a>
+                <!-- End::header-link|switcher-icon -->
+            </div>
+            <!-- End::header-element -->
+
+        </div>
+        <!-- End::header-content-right -->
+
+    </div>
+    <!-- End::main-header-container -->
+
+
+</header>
+<!-- /app-header -->
+
+
+<div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="profileModalLabel">Mon Profil</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Nom :</strong> <span id="userLastName">{{currentUser?.nom}}</span></p>
+        <p><strong>Prénom :</strong> <span id="userFirstName">{{currentUser?.prenom}}</span></p>
+        <p><strong>Rôle :</strong> <span id="userRole">{{currentUser?.role}}</span></p>
+        <p><strong>Adresse :</strong> <span id="adresse">{{currentUser?.adresse}}</span></p>
+        <p><strong>Email :</strong> <span id="email">{{currentUser?.email}}</span></p>
+
+        <hr>
+
+        <h5>Changer de mot de passe</h5>
+        <form [formGroup]="changePasswordForm" (ngSubmit)="onSubmit()" id="changePasswordForm">
+          <div class="mb-3">
+            <label for="newPassword" class="form-label">Nouveau mot de passe</label>
+            <input type="password" class="form-control" id="newPassword" formControlName="newPassword" required>
+            @if (changePasswordForm.get('newPassword')?.invalid && (changePasswordForm.get('newPassword')?.dirty || changePasswordForm.get('newPassword')?.touched)) {
+              <div class="text-danger">
+                @if (changePasswordForm.get('newPassword')?.errors?.['required']) {
+                  <div>Le nouveau mot de passe est requis.</div>
+                }
+                @if (changePasswordForm.get('newPassword')?.errors?.['minlength']) {
+                  <div>Le mot de passe doit contenir au moins 8 caractères.</div>
+                }
+              </div>
+            }
+          </div>
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+            <input type="password" class="form-control" id="confirmPassword" formControlName="confirmPassword" required>
+            @if (changePasswordForm.get('confirmPassword')?.invalid && (changePasswordForm.get('confirmPassword')?.dirty || changePasswordForm.get('confirmPassword')?.touched)) {
+              <div class="text-danger">
+                @if (changePasswordForm.get('confirmPassword')?.errors?.['required']) {
+                  <div>La confirmation du mot de passe est requise.</div>
+                }
+              </div>
+            }
+            @if (changePasswordForm.errors?.['mismatch'] && (changePasswordForm.get('confirmPassword')?.dirty || changePasswordForm.get('confirmPassword')?.touched)) {
+              <div class="text-danger">
+                Les mots de passe ne correspondent pas.
+              </div>
+            }
+          </div>
+          @if (errorMessage) {
+            <div class="alert alert-danger mt-3">{{ errorMessage }}</div>
+          }
+          @if (successMessage) {
+            <div class="alert alert-success mt-3">{{ successMessage }}</div>
+          }
+          <div class="d-flex justify-content-end gap-2">
+            <button type="submit" class="btn btn-primary" [disabled]="changePasswordForm.invalid">Enregistrer</button>
+            <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Fermer</button>
+          </div>
+        </form>      </div>
+      <div class="modal-footer">
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-toast #showSuccessToastM [toastId]="'showSuccessToastM'" [titre]="'Gestion des utilisateurs'"
+           [message]="'Mot de passe modifier avec succès !!!'"
+           [type]="'success'">
+</app-toast>
+

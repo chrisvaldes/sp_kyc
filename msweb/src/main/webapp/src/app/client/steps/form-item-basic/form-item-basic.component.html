@@ -1,0 +1,213 @@
+<form [formGroup]="step1Form">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="nom" class="form-label required">Nom</label>
+      <input type="text" id="nom" formControlName="nom" class="form-control"
+             [class.is-invalid]="isInvalid('nom')" placeholder="Entrez le nom">
+      @if (isInvalid('nom')) {
+        <div class="text-danger fs-14">Le nom est obligatoire.</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="prenom" class="form-label">Prénom(s)</label>
+      <input type="text" id="prenom" formControlName="prenom" class="form-control"
+             placeholder="Entrez le prénom">
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="dateNaissance" class="form-label required">Date de Naissance</label>
+      <input type="date" id="dateNaissance" formControlName="dateNaissance" class="form-control"
+             (change)="onDateChange($event,'dateNaissance')"
+             [class.is-invalid]="isInvalid('dateNaissance')"
+             placeholder="Sélectionnez la date de Naissance">
+      @if (isInvalid('dateNaissance')) {
+        <div class="text-danger fs-14">La date de Naissance est obligatoire.</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="email" class="form-label required">Email</label>
+      <input type="email" id="email" formControlName="email" class="form-control"
+             [class.is-invalid]="isInvalid('email')" placeholder="Entrez l'email">
+      @if (isInvalid('email')) {
+        <div class="text-danger fs-14">
+          @if (step1Form.get('email')?.errors?.['required']) {
+            <span>L'email est obligatoire.</span>
+          } @else if (step1Form.get('email')?.errors?.['email']) {
+            <span>Veuillez entrer un email valide.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="telephone" class="form-label required">Téléphone</label>
+      <div class="input-group">
+        <span class="input-group-text">+237</span>
+        <input type="number" id="telephone" formControlName="telephone" class="form-control"
+               [class.is-invalid]="isInvalid('telephone')" placeholder="Entrez le numéro">
+      </div>
+      @if (isInvalid('telephone')) {
+        <div class="text-danger fs-14">
+          @if (step1Form.get('telephone')?.errors?.['required']) {
+            <span>Le numéro de téléphone est obligatoire.</span>
+          } @else if (step1Form.get('telephone')?.errors?.['pattern']) {
+            <span>Format invalide (8-15 chiffres).</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="statutClient" class="form-label required">Statut Client</label>
+      <select id="statutClient" formControlName="statutClient" class="form-control"
+              [class.is-invalid]="isInvalid('statutClient')">
+        <option [value]="Statut.Attente">Attente</option>
+        <option [value]="Statut.Actif">Actif</option>
+        <option [value]="Statut.Inactif">Inactif</option>
+      </select>
+      @if (isInvalid('statutClient')) {
+        <div class="text-danger fs-14">Le statut est obligatoire.</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="solde" class="form-label required">Solde</label>
+      <input type="number" id="solde" formControlName="solde" class="form-control"
+             [class.is-invalid]="isInvalid('solde')" placeholder="Entrez le solde">
+      @if (isInvalid('solde')) {
+        <div class="text-danger fs-14">Le solde est obligatoire et doit être un nombre positif.</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="profil" class="form-label required">Profil</label>
+      <select id="profil" formControlName="profil" class="form-control"
+              [class.is-invalid]="isInvalid('profil')">
+        <option [ngValue]="null" disabled selected>Sélectionnez un profil</option>
+        @for (profil of profils; track profil.id) {
+          <option [ngValue]="profil">{{ profil.nom }}</option>
+        }
+      </select>
+      @if (isInvalid('profil')) {
+        <div class="text-danger fs-14">Le profil est obligatoire.</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="natureClient" class="form-label required">Nature Client</label>
+      <select id="natureClient" formControlName="natureClient" class="form-control"
+              [class.is-invalid]="isInvalid('natureClient')">
+        <option [ngValue]="null" disabled selected>Sélectionnez la nature du client</option>
+        @for (natureClient of natureClients; track natureClient.id) {
+          <option [ngValue]="natureClient">{{ natureClient.nom }}</option>
+        }
+      </select>
+      @if (isInvalid('natureClient')) {
+        <div class="text-danger fs-14">La nature du client est obligatoire.</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="selectedService" class="form-label required">Service</label>
+      <select id="selectedService" formControlName="selectedService" class="form-control"
+              [class.is-invalid]="isInvalid('selectedService')">
+        <option [ngValue]="null" disabled selected>Sélectionnez un service</option>
+        @for (service of services; track service.id) {
+          <option [ngValue]="service">{{ service.nom }}</option>
+        }
+      </select>
+      @if (isInvalid('selectedService')) {
+        <div class="text-danger fs-14">Le service est obligatoire.</div>
+      }
+    </div>
+  </div>
+
+  @if (dynamicFields.length > 0) {
+    <div [formGroup]="dynamicFormGroup" class="dynamic-fields-section mt-4">
+      <h5 class="mb-3">Informations Spécifiques au Service</h5>
+      <div class="row">
+        @for (champ of dynamicFields; track champ.id) {
+          <div [ngClass]="{'col-md-6 mb-3': true}">
+            <label [for]="champ.nom" class="form-label" [class.required]="champ.nom">{{ champ.nom }}</label>
+            @switch (champ.type) {
+              @case (TypeChamp.STRING) {
+                <input [type]="champ.nom.includes('email') ? 'email' : 'text'"
+                       [id]="champ.nom"
+                       [formControlName]="champ.nom"
+                       class="form-control"
+                       [placeholder]="'Entrez ' + champ.nom.toLowerCase()"
+                       [class.is-invalid]="isDynamicInvalid(champ.nom)">
+              }
+              @case (TypeChamp.FLOAT) {
+                <input type="number"
+                       [id]="champ.nom"
+                       [formControlName]="champ.nom"
+                       class="form-control"
+                       [placeholder]="'Entrez ' + champ.nom.toLowerCase()"
+                       [class.is-invalid]="isDynamicInvalid(champ.nom)">
+              }
+              @case (TypeChamp.DATE) {
+                <input type="date" [id]="champ.nom"
+                       [formControlName]="champ.nom"
+                       class="form-control"
+                       [placeholder]="'Sélectionnez ' + champ.nom.toLowerCase()"
+                       [class.is-invalid]="isDynamicInvalid(champ.nom)">
+
+              }
+              @case (TypeChamp.BOOLEAN) {
+                <div class="d-flex align-items-center">
+                  <div class="form-check me-3">
+                    <input type="radio"
+                           [id]="champ.nom + 'True'"
+                           [formControlName]="champ.nom"
+                           class="form-check-input"
+                           [value]="true"> <label class="form-check-label" [for]="champ.nom + 'True'">
+                    {{ champ.valeursBoolean?.[0] }} </label> </div>
+
+                  <div class="form-check">
+                    <input type="radio"
+                           [id]="champ.nom + 'False'"
+                           [formControlName]="champ.nom"
+                           class="form-check-input"
+                           [value]="false"> <label class="form-check-label" [for]="champ.nom + 'False'">
+                    {{ champ.valeursBoolean?.[1] }} </label> </div>
+                </div>
+              }
+              @case (TypeChamp.ENUMERATION) {
+                <select [id]="champ.nom" [formControlName]="champ.nom"
+                        class="form-control"
+                        [class.is-invalid]="isDynamicInvalid(champ.nom)">
+                  <option [ngValue]="null" disabled selected>Sélectionnez {{ champ.nom | lowercase }}</option>
+                  @for (valeur of champ.valeursEnum; track $index) {
+                    <option [ngValue]="valeur">{{ valeur }}</option>
+                  }
+                </select>
+              }
+              @case (TypeChamp.FILE) {
+                <input type="file"
+                       [id]="champ.nom"
+                       [formControlName]="champ.nom"
+                       class="form-control"
+                       (change)="onDynamicFileSelected($event, champ.nom)"
+                       [class.is-invalid]="isDynamicInvalid(champ.nom)">
+              }
+            }
+            @if (isDynamicInvalid(champ.nom)) {
+              <div class="text-danger fs-14">
+                @if (dynamicFormGroup.get(champ.nom)?.errors?.['required']) {
+                  <span>Le champ {{ champ.nom | lowercase }} est obligatoire.</span>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="d-flex justify-content-end mt-4">
+    <button type="button" class="btn btn-primary" (click)="nextStep()">Suivant</button>
+  </div>
+</form>

@@ -1,0 +1,482 @@
+<div class="container">
+
+    <!-- START SUB HEADER  -->
+    <kyc-sub-header [titre]="'Gestion des transaction'" [section]="'Gestion des transactions'"
+        [pageCourante]="'Nouvelle transaction'" />
+    <!-- END SUB HEADER  -->
+
+    <!-- Start::row-1 -->
+    <div class="row align-items-center justify-content-center d-flex">
+        <div class="col-xl-10">
+            <div class="card custom-card">
+                <div class="card-header d-md-flex d-block">
+                    <div class="card-title">Nouvelle transaction</div>
+                </div>
+
+                <form [formGroup]="transactionData" (ngSubmit)="onSaveTransaction()" style="border: none;">
+                    <div class="card-body">
+                        <div class="row gy-3">
+                            <div class="col-xl-12">
+                                <div class="row mb-5 fw-bold">
+                                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+                                        <label for="agence">Agence de </label>
+                                        <input class="form-control" [ngClass]="{
+    'is-invalid': transactionData.get('agenceTransaction')?.invalid && transactionData.get('agenceTransaction')?.touched
+  }" list="datalistOptions" id="agence" placeholder="Agence" formControlName="agenceTransaction">
+                                        <!--                                        <datalist id="datalistOptions">-->
+                                        <!--                                            <option value="San Francisco">-->
+                                        <!--                                            <option value="New York">-->
+                                        <!--                                            <option value="Seattle">-->
+                                        <!--                                            <option value="Los Angeles">-->
+                                        <!--                                            <option value="Chicago">-->
+                                        <!--                                        </datalist>-->
+                                        @if (transactionData.get('agenceTransaction')?.invalid &&
+                                        transactionData.get('agenceTransaction')?.touched) {
+                                        <div class="text-danger">
+                                            Agence requise.
+                                        </div>
+                                        }
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+                                        <label for="agence">Type de transaction </label>
+                                        <select class="form-select py-2" [ngClass]="{
+    'is-invalid': transactionData.get('typeTransaction')?.invalid && transactionData.get('typeTransaction')?.touched
+  }" aria-label="Default select example" formControlName="typeTransaction">
+                                            <option selected="" disabled>Type de transaction...</option>
+                                            @for (typeOperation of listeTypeOperation; track typeOperation.id) {
+                                            <option [value]="typeOperation.id">{{typeOperation.nom}}</option>
+                                            }
+                                        </select>
+                                        @if (transactionData.get('typeTransaction')?.invalid &&
+                                        transactionData.get('typeTransaction')?.touched) {
+                                        <div class="text-danger">
+                                            Type de transaction requis.
+                                        </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6">
+                                        <p class="fw-bold fs-5 mb-3">
+                                            Expéditeur :
+                                        </p>
+                                        <div class="row gy-2">
+                                            <div class="col-xl-12 mb-2">
+                                              <input type="text"
+                                                     class="form-control"
+                                                     [ngClass]="{
+         'is-invalid': transactionData.get('expediteur')?.invalid && transactionData.get('expediteur')?.touched
+       }"
+                                                     list="datalistClients"
+                                                     placeholder="Numéro CNI°"
+                                                     formControlName="expediteur"
+                                                     inputmode="numeric"
+                                                     pattern="[0-9]*" />
+                                                @if (transactionData.get('expediteur')?.invalid &&
+                                                transactionData.get('expediteur')?.touched) {
+                                                <div class="text-danger">
+                                                  N° CNI requis et doit être de 9 chiffres.
+                                                </div>
+                                                }
+
+                                                <datalist id="datalistClients">
+                                                    @for (client of ListClient; track client.id) {
+                                                    <option [value]="client.numeroCni"></option>
+                                                    }
+                                                </datalist>
+                                            </div>
+
+                                          <div class="col-xl-12 mb-2">
+                                            <input class="form-control" [ngClass]="{
+    'is-invalid': transactionData.get('paysExpediteur')?.invalid && transactionData.get('paysExpediteur')?.touched
+  }" list="datalistOptions" id="exampleDataList" placeholder="Pays de l'expéditeur" formControlName="paysExpediteur">
+                                            @if (transactionData.get('paysExpediteur')?.invalid &&
+                                            transactionData.get('paysExpediteur')?.touched) {
+                                            <div class="text-danger">
+                                              Pays de l'expediteur requis.
+                                            </div>
+                                            }
+                                            <datalist id="datalistOptions">
+                                              <option value="San Francisco">
+                                              <option value="New York">
+                                              <option value="Seattle">
+                                              <option value="Los Angeles">
+                                              <option value="Chicago">
+                                            </datalist>
+
+                                          </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 ms-auto mt-sm-0 mt-3">
+                                        <p class="fw-bold fs-5 mb-3">
+                                            Recepteur :
+                                        </p>
+                                        <div class="row gy-2">
+                                            <div class="col-xl-12 mb-2">
+                                                <input type="text" class="form-control" [ngClass]="{
+    'is-invalid': transactionData.get('nomDestinateur')?.invalid && transactionData.get('nomDestinateur')?.touched
+  }" id="Company-Name" placeholder="Nom du destinateur" formControlName="nomDestinateur">
+                                                @if (transactionData.get('nomDestinateur')?.invalid &&
+                                                transactionData.get('nomDestinateur')?.touched) {
+                                                <div class="text-danger">
+                                                    Nom destinateur requis.
+                                                </div>
+                                                }
+                                            </div>
+
+                                            <div class="col-xl-12 mb-2">
+                                                <input type="text" class="form-control" [ngClass]="{
+    'is-invalid': transactionData.get('prenomDestinateur')?.invalid && transactionData.get('prenomDestinateur')?.touched
+  }" id="company-mail" placeholder="Prénom du destinateur" formControlName="prenomDestinateur">
+                                                @if (transactionData.get('prenomDestinateur')?.invalid &&
+                                                transactionData.get('prenomDestinateur')?.touched) {
+                                                <div class="text-danger">
+                                                    Prenom destinateur requis.
+                                                </div>
+                                                }
+                                            </div>
+
+                                            <div class="col-xl-12 mb-2">
+                                                <!-- <input type="number" class="form-control" [ngClass]="{
+    'is-invalid': transactionData.get('destinateur')?.invalid && transactionData.get('destinateur')?.touched
+  }" id="company-phone" placeholder="Contact destinateur" formControlName="destinateur"> -->
+                                                <!-- @if (transactionData.get('destinateur')?.invalid &&
+                                                transactionData.get('destinateur')?.touched) {
+                                                <div class="text-danger mb-1">
+                                                    • Le numéro est requis.
+                                                </div>
+                                                <div class="text-danger">
+                                                    • Le numéro doit contenir uniquement des chiffres.
+                                                </div>
+                                                } -->
+                                                <input type="number" class="form-control" [ngClass]="{
+  'is-invalid': transactionData.get('destinateur')?.invalid && transactionData.get('destinateur')?.touched
+}" id="company-phone" placeholder="Contact destinateur" formControlName="destinateur">
+
+                                                <!-- Affichage conditionnel des erreurs -->
+                                                @if(transactionData.get('destinateur')?.errors?.['required'] &&
+                                                transactionData.get('destinateur')?.touched){
+                                                <div class="text-danger mb-1">
+                                                    • Le numéro est requis.
+                                                </div>
+                                                }
+                                                @if(transactionData.get('destinateur')?.errors?.['pattern'] &&
+                                                transactionData.get('destinateur')?.touched){
+
+                                                <div class="text-danger">
+                                                    • Le numéro doit contenir uniquement des chiffres.
+                                                </div>
+                                                }
+                                                @if(transactionData.get('destinateur')?.errors?.['minlength'] &&
+                                                transactionData.get('destinateur')?.touched){
+
+                                                <div class="text-danger">
+                                                    • Le numéro doit contenir au moins 9 chiffres.
+                                                </div>
+                                                }
+                                                @if(transactionData.get('destinateur')?.errors?.['maxlength'] &&
+                                                transactionData.get('destinateur')?.touched){
+
+                                                <div class="text-danger">
+                                                    • Le numéro ne doit pas dépasser 10 chiffres.
+                                                </div>
+                                                }
+                                            </div>
+
+                                            <div class="col-xl-12 mb-2">
+                                                <input class="form-control" [ngClass]="{
+    'is-invalid': transactionData.get('paysDestinateur')?.invalid && transactionData.get('paysDestinateur')?.touched
+  }" list="datalistOptions" id="exampleDataList" placeholder="Pays du destinateur" formControlName="paysDestinateur">
+                                                @if (transactionData.get('paysDestinateur')?.invalid &&
+                                                transactionData.get('paysDestinateur')?.touched) {
+                                                <div class="text-danger">
+                                                    Pays destinateur requis.
+                                                </div>
+                                                }
+                                                <datalist id="datalistOptions">
+                                                    <option value="San Francisco">
+                                                    <option value="New York">
+                                                    <option value="Seattle">
+                                                    <option value="Los Angeles">
+                                                    <option value="Chicago">
+                                                </datalist>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="col-xl-3">
+                                <label for="invoice-number" class="form-label" style="margin-bottom: 1rem;">ID de la
+                                    transaction</label>
+                                <input type="text" class="form-control" id="invoice-number"
+                                    readonly formControlName="idTransaction">
+                            </div> -->
+                            <!-- <div class="col-xl-6">
+                                <label for="invoice-date-issued" class="form-label">Date de la transaction</label>
+                                <div class="col-xl-12">
+                                    <div class="input-group">
+                                        <div class="input-group-text text-muted"> <i class="ri-calendar-line"></i>
+                                        </div>
+                                        <input type="text" class="form-control form-control-ligh flatpickr-input active"
+                                            id="date" placeholder="Date de délivrance" readonly="readonly"
+                                            formControlName="dateTransaction">
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="col-xl-6 choices-control">
+                                <p class="fw-bold mb-2 mt-2">
+                                    Devise :
+                                </p>
+                                <select class="form-select py-2" [ngClass]="{
+    'is-invalid': transactionData.get('devise')?.invalid && transactionData.get('devise')?.touched
+  }" aria-label="Default select example" formControlName="devise">
+                                    <option selected="" disabled>Selectionnez une devise...</option>
+                                    @for (devise of listDevise; track devise.id) {
+                                    <option value={{devise?.id}}>{{devise?.code}} ( {{devise?.nom}} )
+                                    </option>
+                                    }
+                                </select>
+                                @if (transactionData.get('devise')?.invalid &&
+                                transactionData.get('devise')?.touched) {
+                                <div class="text-danger">
+                                    Devise requise.
+                                </div>
+                                }
+                            </div>
+                            <div class="col-xl-6">
+                                <label for="invoice-due-amount" class="form-label" style="margin-bottom: 1rem;">Montant
+                                    de
+                                    la transaction</label>
+                                <input type="text" class="form-control" [ngClass]="{
+    'is-invalid': transactionData.get('montantTransaction')?.invalid && transactionData.get('montantTransaction')?.touched
+  }" id="invoice-due-amount" placeholder="Ex : 1000 000 000 000" formControlName="montantTransaction">
+                                @if (transactionData.get('montantTransaction')?.invalid &&
+                                transactionData.get('montantTransaction')?.touched) {
+                                <div class="text-danger">
+                                    Montant transaction requis.
+                                </div>
+                                }
+                            </div>
+
+
+                            <!-- <div class="col-xl-12">
+                            <div>
+                                <label for="invoice-note" class="form-label">Note:</label>
+                                <textarea class="form-control" id="invoice-note"
+                                    rows="3">Once the invoice has been verified by the accounts payable team and recorded, the only task left is to send it for approval before releasing the payment</textarea>
+                            </div>
+                        </div> -->
+                        </div>
+                      <div class="col-xl-12 mb-2">
+                        <h5 class="mt-5 mb-2">Profil de conformité du client</h5>
+                        @if(clientProfilConfig !== null){
+                        <div  class="row g-2 mt-2">
+                          <div class="col-6">
+                            <label class="form-label">Nombre max Operation</label>
+                            <input class="form-control" [value]="clientProfilConfig.nbrMaxOperation" readonly>
+                          </div>
+                          <div class="col-6">
+                            <label class="form-label">Montant max par opération</label>
+                            <input class="form-control" [value]="clientProfilConfig.montantMaxParOperation" readonly>
+                          </div>
+                          <div class="col-3">
+                            <label class="form-label">Montant Max Cummulé</label>
+                            <input class="form-control" [value]="clientProfilConfig.montantMaxCumule" readonly>
+                          </div>
+
+                          <!-- Ajoute d'autres champs si nécessaire -->
+                        </div>
+                        }
+                      </div>
+                      <div class="card-footer text-end">
+                        <!-- <button type="submit" class="btn btn-success">Enregistrer <i
+                                class="ri-send-plane-2-line ms-1 align-middle d-inline-block"></i></button> -->
+                        @if(!isLoading){
+                        <button type="submit" class="btn btn-success">Enregistrer <i
+                          class="ri-send-plane-2-line ms-1 align-middle d-inline-block"></i></button>
+                        }@else{
+                        <button class="btn btn-success-light" type="submit" disabled>
+                            <span class="spinner-grow spinner-grow-sm align-middle" role="status"
+                                  aria-hidden="true"></span>
+                          Enregistrement...
+                        </button>
+                        }
+                      </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+    <!--End::row-1 -->
+
+</div>
+
+
+<app-toast #clientBlacklistToast [toastId]="'clientBlacklistToast'" [titre]="'Gestion des transactions'"
+    [message]="'Le client de cette transaction est blacklisté'" [type]="'danger'">
+</app-toast>
+
+<app-toast #montantseuil [toastId]="'montantseuil'" [titre]="'Gestion des transactions'"
+    [message]="'Vous avez atteint le seuil de transactions journalière'" [type]="'info'">
+</app-toast>
+
+<app-toast #seuilNbTransaction [toastId]="'seuilNbTransaction'" [titre]="'Gestion des transactions'"
+    [message]="'Vous avez atteint le nombre maximal de transactions journalière'" [type]="'info'">
+</app-toast>
+
+<app-toast #montantToast [toastId]="'montantEleve'" [titre]="'Gestion des transactions'"
+    [message]="'Le profil de ce client ne supporte pas ce montant de transaction.'" [type]="'info'">
+</app-toast>
+
+<app-toast #montantSupAuSoldeToast [toastId]="'montantSupAuSoldeToast'" [titre]="'Gestion des transactions'"
+    [message]="'Le montant de la transaction est supérieur au solde du client.'" [type]="'info'">
+</app-toast>
+
+<app-toast #statusInactif [toastId]="'statusInactif'" [titre]="'Gestion des transactions'"
+    [message]="'Le statut de ce client est inactif ou en attente de validation'" [type]="'info'">
+</app-toast>
+
+<app-toast #statusError [toastId]="'statusError'" [titre]="'Gestion des transactions'"
+    [message]="'Erreur de transaction'" [type]="'info'">
+</app-toast>
+
+<app-toast #transactionOk [toastId]="'transactionOk'" [titre]="'Gestion des transactions'"
+    [message]="'Transaction enregistré avec succes'" [type]="'success'">
+</app-toast>
+
+<app-toast #seuilNbTransactionMensuel [toastId]="'seuilNbTransactionMensuel'" [titre]="'Gestion des transactions'"
+    [message]="'Seuil mensuel des transactions atteint'" [type]="'info'">
+</app-toast>
+
+<app-toast #montantseuilMensuel [toastId]="'montantseuilMensuel'" [titre]="'Gestion des transactions'"
+    [message]="'Montant mensuel des transactions dépassé'" [type]="'info'">
+</app-toast>
+
+<app-toast #seuilNbTransactionAnnuel [toastId]="'seuilNbTransactionAnnuel'" [titre]="'Gestion des transactions'"
+    [message]="'Seuil annuel des transactions atteint'" [type]="'info'">
+</app-toast>
+
+<app-toast #montantseuilAnnuel [toastId]="'montantseuilAnnuel'" [titre]="'Gestion des transactions'"
+    [message]="'Montant annuel des transactions dépassé'" [type]="'info'">
+</app-toast>
+
+<app-toast #attenteValidationClient [toastId]="'attenteValidationClient'" [titre]="'Gestion des transactions'"
+    [message]="'Un mail a été envoyer à ce compte pour validation de la transaction, pour des raisons de différence de ville.'"
+    [type]="'info'">
+</app-toast>
+
+<app-toast #champsInvalideToast [toastId]="'champsInvalideToast'" [titre]="'Gestion des transactions'"
+    [message]="'Veuillez remplir tous les champs obligatoires...'" [type]="'danger'">
+</app-toast>
+
+
+
+
+
+
+<!-- calendar  -->
+<!-- <div class="flatpickr-calendar hasTime animate" tabindex="-1">
+    <div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1"
+                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17">
+                <g></g>
+                <path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z">
+                </path>
+            </svg></span>
+        <div class="flatpickr-month">
+            <div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month"
+                    tabindex="-1">
+                    <option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">January</option>
+                    <option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">February</option>
+                    <option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">March</option>
+                    <option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">April</option>
+                    <option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">May</option>
+                    <option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">June</option>
+                    <option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">July</option>
+                    <option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">August</option>
+                    <option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">September</option>
+                    <option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">October</option>
+                    <option class="flatpickr-monthDropdown-month" value="10" tabindex="-1">November</option>
+                    <option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">December</option>
+                </select>
+                <div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1"
+                        aria-label="Year"><span class="arrowUp"></span><span class="arrowDown"></span></div>
+            </div>
+        </div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17">
+                <g></g>
+                <path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z">
+                </path>
+            </svg></span>
+    </div>
+    <div class="flatpickr-innerContainer">
+        <div class="flatpickr-rContainer">
+            <div class="flatpickr-weekdays">
+                <div class="flatpickr-weekdaycontainer">
+                    <span class="flatpickr-weekday">
+                        Sun</span><span class="flatpickr-weekday">Mon</span><span
+                        class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span
+                        class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span
+                        class="flatpickr-weekday">Sat
+                    </span>
+                </div>
+            </div>
+            <div class="flatpickr-days" tabindex="-1">
+                <div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="March 30, 2025"
+                        tabindex="-1">30</span><span class="flatpickr-day prevMonthDay" aria-label="March 31, 2025"
+                        tabindex="-1">31</span><span class="flatpickr-day" aria-label="April 1, 2025"
+                        tabindex="-1">1</span><span class="flatpickr-day" aria-label="April 2, 2025"
+                        tabindex="-1">2</span><span class="flatpickr-day" aria-label="April 3, 2025"
+                        tabindex="-1">3</span><span class="flatpickr-day" aria-label="April 4, 2025"
+                        tabindex="-1">4</span><span class="flatpickr-day" aria-label="April 5, 2025"
+                        tabindex="-1">5</span><span class="flatpickr-day" aria-label="April 6, 2025"
+                        tabindex="-1">6</span><span class="flatpickr-day" aria-label="April 7, 2025"
+                        tabindex="-1">7</span><span class="flatpickr-day" aria-label="April 8, 2025"
+                        tabindex="-1">8</span><span class="flatpickr-day" aria-label="April 9, 2025"
+                        tabindex="-1">9</span><span class="flatpickr-day" aria-label="April 10, 2025"
+                        tabindex="-1">10</span><span class="flatpickr-day" aria-label="April 11, 2025"
+                        tabindex="-1">11</span><span class="flatpickr-day" aria-label="April 12, 2025"
+                        tabindex="-1">12</span><span class="flatpickr-day" aria-label="April 13, 2025"
+                        tabindex="-1">13</span><span class="flatpickr-day" aria-label="April 14, 2025"
+                        tabindex="-1">14</span><span class="flatpickr-day" aria-label="April 15, 2025"
+                        tabindex="-1">15</span><span class="flatpickr-day" aria-label="April 16, 2025"
+                        tabindex="-1">16</span><span class="flatpickr-day" aria-label="April 17, 2025"
+                        tabindex="-1">17</span><span class="flatpickr-day" aria-label="April 18, 2025"
+                        tabindex="-1">18</span><span class="flatpickr-day today" aria-label="April 19, 2025"
+                        aria-current="date" tabindex="-1">19</span><span class="flatpickr-day"
+                        aria-label="April 20, 2025" tabindex="-1">20</span><span class="flatpickr-day"
+                        aria-label="April 21, 2025" tabindex="-1">21</span><span class="flatpickr-day"
+                        aria-label="April 22, 2025" tabindex="-1">22</span><span class="flatpickr-day"
+                        aria-label="April 23, 2025" tabindex="-1">23</span><span class="flatpickr-day"
+                        aria-label="April 24, 2025" tabindex="-1">24</span><span class="flatpickr-day"
+                        aria-label="April 25, 2025" tabindex="-1">25</span><span class="flatpickr-day"
+                        aria-label="April 26, 2025" tabindex="-1">26</span><span class="flatpickr-day"
+                        aria-label="April 27, 2025" tabindex="-1">27</span><span class="flatpickr-day"
+                        aria-label="April 28, 2025" tabindex="-1">28</span><span class="flatpickr-day"
+                        aria-label="April 29, 2025" tabindex="-1">29</span><span class="flatpickr-day"
+                        aria-label="April 30, 2025" tabindex="-1">30</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 1, 2025" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 2, 2025" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 3, 2025" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 4, 2025" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 5, 2025" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 6, 2025" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 7, 2025" tabindex="-1">7</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 8, 2025" tabindex="-1">8</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 9, 2025" tabindex="-1">9</span><span class="flatpickr-day nextMonthDay"
+                        aria-label="May 10, 2025" tabindex="-1">10</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="flatpickr-time" tabindex="-1">
+        <div class="numInputWrapper"><input class="numInput flatpickr-hour" type="number" aria-label="Hour"
+                tabindex="-1" step="1" min="1" max="12" maxlength="2"><span class="arrowUp"></span><span
+                class="arrowDown"></span></div><span class="flatpickr-time-separator">:</span>
+        <div class="numInputWrapper"><input class="numInput flatpickr-minute" type="number" aria-label="Minute"
+                tabindex="-1" step="5" min="0" max="59" maxlength="2"><span class="arrowUp"></span><span
+                class="arrowDown"></span></div><span class="flatpickr-am-pm" title="Click to toggle"
+            tabindex="-1">PM</span>
+    </div>
+</div> -->

@@ -1,0 +1,121 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Liste des alertes'" [section]="'Gestion des alertes'" [pageCourante]="' liste des alertes'" />
+<!-- END SUB HEADER  -->
+
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header d-flex items-center justify-content-between">
+            <div class="card-title">
+                liste des alertes : {{alertes.length }} trouvée(s)
+            </div>
+
+            <div class="d-flex align-items-center justify-content-end col-sm-12 col-md-6 col-lg-4">
+                <div class="input-group input-group-sm border rounded pl-2"
+                    style="overflow: hidden; border-width: 5px;">
+                    <input type="search" class="form-control border-0 shadow-none" placeholder="Recherchez un client"
+                        aria-label="Search" aria-describedby="search-icon">
+                    <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center"
+                        style="cursor: pointer;;" id="search-icon">
+                        <i class='bx bx-search-alt-2'></i>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="w-100 flex-end">
+                <button class="btn btn-sm btn-outline-primary mb-2" (click)="marquerToutesCommeLues()"
+                    [disabled]="nombreNonLues === 0">
+                    Marquer comme lu(s)
+                </button>
+            </div>
+            <div id="responsiveDataTable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
+
+                <div class="row" style="overflow-x: auto;">
+                    <div class="col-sm-12">
+                        <table id="responsiveDataTable"
+                            class="table table-bordered w-100 dataTable no-footer dtr-inline"
+                            aria-describedby="responsiveDataTable_info" style="width: auto;">
+                            <thead>
+                                <tr>
+                                    <th>No°</th>
+                                    <th>Référence</th>
+                                    <th>Raison</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if(isLoading){
+                                <tr>
+                                    <td colspan="4" class="text-center">
+                                        <span class="spinner-grow spinner-grow-sm align-middle me-4" role="status"
+                                            aria-hidden="true"></span>
+                                        Chargement...
+                                    </td>
+                                </tr>
+                                } @else if (alertes.length > 0) {
+                                @for (alerte of alertes; track trackById(i, alerte); let i = $index) {
+                                <tr (click)="marquerCommeLue(alerte)" style="cursor: pointer;"
+                                    [ngClass]="alerte.lue ? 'tr-lue' : 'tr-non-lue'">
+                                    <td>{{ i + 1
+                                        }}</td>
+                                    <td>{{
+                                        alerte.reference }}</td>
+                                    <td style="flex-wrap: wrap;">{{
+                                        alerte.raison }}</td>
+                                    <td>{{
+                                        alerte.date | date: 'dd/MM/yy à HH:mm' }}</td>
+                                </tr>
+                                }
+
+                                }
+                                @else {
+                                <div class="container">
+                                    <div class="text-center p-5 my-auto">
+                                        <div class="row align-items-center justify-content-center h-100">
+                                            <div class="col-xl-7">
+                                                <p class="fs-18 fw-semibold mb-3">Aucune notifications!!!.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-5">
+                        <div class="dataTables_info" id="responsiveDataTable_info" role="status" aria-live="polite">
+                            Showing 1 to 10 of 50 entries</div>
+                    </div>
+                    <div class="col-sm-12 col-md-7">
+                        <div class="dataTables_paginate paging_simple_numbers" id="responsiveDataTable_paginate">
+                            <ul class="pagination">
+                                <li class="paginate_button page-item previous disabled"
+                                    id="responsiveDataTable_previous"><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="0" tabindex="0" class="page-link">Previous</a></li>
+                                <li class="paginate_button page-item active"><a href="#"
+                                        aria-controls="responsiveDataTable" data-dt-idx="1" tabindex="0"
+                                        class="page-link">1</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="2" tabindex="0" class="page-link">2</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="3" tabindex="0" class="page-link">3</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="4" tabindex="0" class="page-link">4</a></li>
+                                <li class="paginate_button page-item "><a href="#" aria-controls="responsiveDataTable"
+                                        data-dt-idx="5" tabindex="0" class="page-link">5</a></li>
+                                <li class="paginate_button page-item next" id="responsiveDataTable_next"><a href="#"
+                                        aria-controls="responsiveDataTable" data-dt-idx="6" tabindex="0"
+                                        class="page-link">Next</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

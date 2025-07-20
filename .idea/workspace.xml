@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="1bc567ea-3f25-40c7-ab37-70f2758ed79d" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="2x7u49z3VAqWrzQZz2IBg01VpqG" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.msconfig [clean,compile,install].executor": "Run",
+    "Maven.msuaa [clean,compile,install].executor": "Run",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.ConfigserverApplication.executor": "Run",
+    "Spring Boot.MsclientApplication.executor": "Run",
+    "Spring Boot.MsconfigApplication.executor": "Run",
+    "Spring Boot.MshistoriqueApplication.executor": "Run",
+    "Spring Boot.MsnotifApplication.executor": "Run",
+    "Spring Boot.MspiecesApplication.executor": "Run",
+    "Spring Boot.MsresgistryApplication.executor": "Run",
+    "Spring Boot.MstransactionApplication.executor": "Run",
+    "Spring Boot.MsuaaApplication.executor": "Run",
+    "Spring Boot.MswebApplication.executor": "Run",
+    "git-widget-placeholder": "chris",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "G:/valdes/sp_kyc-main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "ts.external.directory.path": "D:\\ing 5 ISI\\Projet de fin d'etudes\\All project\\sp-kyc\\msweb\\src\\main\\webapp\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\valdes\sp-kyc-main\msweb\src\main\webapp\public\images\brand-logos" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="v" />
+    </option>
+  </component>
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="KtorApplicationConfigurationType" />
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
+  </component>
+  <component name="RunManager" selected="Application.MspiecesApplication">
+    <configuration name="MsconfigApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.sprintpay.kyc.msconfig.MsconfigApplication" />
+      <module name="msconfig" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.sprintpay.kyc.msconfig.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MspiecesApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.sprintpay.kyc.mspieces.MspiecesApplication" />
+      <module name="mspieces" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.sprintpay.kyc.mspieces.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MstransactionApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.sprintpay.kyc.mstransaction.MstransactionApplication" />
+      <module name="mstransaction" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.sprintpay.kyc.mstransaction.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsuaaApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.sprintpay.kyc.msuaa.MsuaaApplication" />
+      <module name="msuaa" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.sprintpay.kyc.msuaa.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MswebApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.sprintpay.kyc.msweb.MswebApplication" />
+      <module name="msweb" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.sprintpay.kyc.msweb.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ConfigserverApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="configserver" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sprintpay.kyc.configserver.ConfigserverApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsclientApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="msclient" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sprintpay.kyc.msclient.MsclientApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsconfigApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="msconfig" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sprintpay.kyc.msconfig.MsconfigApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MshistoriqueApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="mshistorique" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sprintpay.kyc.mshistorique.MshistoriqueApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsnotifApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="msnotif" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sp_kyc.msnotif.MsnotifApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MspiecesApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="mspieces" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sprintpay.kyc.mspieces.MspiecesApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsresgistryApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="msresgistry" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sprintpay.kyc.msresgistry.MsresgistryApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MstransactionApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="mstransaction" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sprintpay.kyc.mstransaction.MstransactionApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.MspiecesApplication" />
+        <item itemvalue="Application.MswebApplication" />
+        <item itemvalue="Application.MsuaaApplication" />
+        <item itemvalue="Application.MstransactionApplication" />
+        <item itemvalue="Application.MsconfigApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1bc567ea-3f25-40c7-ab37-70f2758ed79d" name="Changes" comment="" />
+      <created>1747301241156</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1747301241156</updated>
+      <workItem from="1747301242854" duration="3415000" />
+      <workItem from="1747305250855" duration="18703000" />
+      <workItem from="1747379183416" duration="15912000" />
+      <workItem from="1747641064657" duration="20425000" />
+      <workItem from="1747754587069" duration="8065000" />
+      <workItem from="1747811450042" duration="30878000" />
+      <workItem from="1747898203792" duration="7162000" />
+      <workItem from="1747913438767" duration="19392000" />
+      <workItem from="1747983632578" duration="31231000" />
+      <workItem from="1748244658163" duration="13282000" />
+      <workItem from="1748330071118" duration="15143000" />
+      <workItem from="1748416322751" duration="3870000" />
+      <workItem from="1748421107816" duration="15322000" />
+      <workItem from="1748590540439" duration="26397000" />
+      <workItem from="1748853123120" duration="8038000" />
+      <workItem from="1748861580076" duration="1575000" />
+      <workItem from="1748863173075" duration="1636000" />
+      <workItem from="1748865004344" duration="15508000" />
+      <workItem from="1749019810782" duration="21885000" />
+      <workItem from="1749543300850" duration="13000" />
+      <workItem from="1749638245942" duration="2742000" />
+      <workItem from="1749711975222" duration="14372000" />
+      <workItem from="1749800001327" duration="4277000" />
+      <workItem from="1749824451449" duration="2319000" />
+      <workItem from="1749908310509" duration="1123000" />
+      <workItem from="1750066381951" duration="52000" />
+      <workItem from="1750070450327" duration="4554000" />
+      <workItem from="1750093544542" duration="16585000" />
+      <workItem from="1750232439074" duration="1877000" />
+      <workItem from="1750236274749" duration="19991000" />
+      <workItem from="1750420693192" duration="1221000" />
+      <workItem from="1750665188914" duration="96000" />
+      <workItem from="1750665447504" duration="2025000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="chris" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="LAST_COMMIT_MESSAGE" value="" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/msconfig/src/main/java/com/sprintpay/kyc/msconfig/service/dto/PaysDTO.java</url>
+          <line>15</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/msconfig/src/main/java/com/sprintpay/kyc/msconfig/model/ProfilConfig.java</url>
+          <line>28</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

@@ -1,0 +1,132 @@
+<!-- START SUB HEADER -->
+<kyc-sub-header [titre]="'Liste des applications'" [section]="'Gestion des applications'" [pageCourante]="'liste des applications'" />
+<!-- END SUB HEADER -->
+
+<div class="col-xl-12">
+  <div class="card custom-card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <div class="card-title">Gestion des applications</div>
+
+      <div class="d-flex align-items-end" style="gap: 0.5rem;">
+        <form class="input-group input-group-sm border rounded" style="width: 280px;">
+          <input type="search" class="form-control border-0 shadow-none" placeholder="Recherchez une application">
+          <span class="input-group-text bg-gray border-0 d-flex align-items-center justify-content-center" style="cursor: pointer;">
+            <i class='bx bx-search-alt-2'></i>
+          </span>
+        </form>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <table class="table table-bordered table-striped text-nowrap w-100">
+        <thead>
+        <tr>
+          <th>No°</th>
+          <th>Nom</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (app of applications; track app.id) {
+            <tr>
+              <td>{{ applications.indexOf(app) + 1 }}</td>
+              <td>{{ app.nom }}</td>
+              <td>
+                <div class="hstack gap-2 fs-1">
+                  <a href="javascript:void(0);" class="btn btn-info-light me-2"
+                     (click)="openEditModal(app)">Éditer</a>
+                  <a href="javascript:void(0);" class="btn btn-danger-light"
+                     (click)="openDeleteModal(app)">Supprimer</a>
+                </div>
+              </td>
+            </tr>
+          }
+          @empty {
+            <tr>
+              <td colspan="3" class="text-center text-muted">
+                Aucune application trouvée.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- START MODAL DELETE -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Suppression d'une application</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+
+        <div class="modal-body">
+          <p>
+            Voulez-vous vraiment supprimer l'application
+            <strong>{{ selectedApplication?.nom }}</strong> ?
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" (click)="deleteApplication()" data-bs-dismiss="modal">
+            Supprimer
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- END MODAL DELETE -->
+
+  <!-- START MODAL EDIT -->
+  <div class="modal fade" id="modifFieldModal" tabindex="-1" aria-labelledby="modifFieldModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Mise à jour : "{{ selectedApplication?.nom }}"</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+
+        <div class="modal-body">
+          <form>
+            <h1 class="card-title d-flex justify-content-center font-title mb-3" style="font-size: 1.2rem;">
+              Informations de l'application
+            </h1>
+
+            @if (selectedApplication) {
+              <div class="mb-3">
+                <label for="applicationNom" class="form-label">
+                  Nom <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" id="applicationNom"
+                       [(ngModel)]="selectedApplication.nom" name="applicationNom">
+              </div>
+            }
+
+
+            <div class="d-flex">
+              <button type="button" class="btn btn-success-light me-2 btn-wave"
+                      (click)="updateApplication()" data-bs-dismiss="modal">
+                <i class='bx bxs-save side-menu__icon me-2'></i> Enregistrer
+              </button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i> Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- END MODAL EDIT -->
+
+  <!-- TOASTS -->
+  <kyc-toast-success [titre]="'Gestion des applications'" [message]="message" />
+  <kyc-toast-supprimer [titre]="'Gestion des applications'" [message]="'Application supprimée avec succès !'" />
+</div>

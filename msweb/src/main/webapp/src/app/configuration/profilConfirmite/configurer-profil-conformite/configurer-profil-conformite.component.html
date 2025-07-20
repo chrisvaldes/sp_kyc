@@ -1,0 +1,180 @@
+<kyc-sub-header [titre]="'Nouveau profil config'" [section]="'Gestion des profils config'" [pageCourante]="'Nouveau profil config'"></kyc-sub-header>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-12 col-md-8 col-xl-10 col-xxl-10">
+
+      <div class="card custom-card">
+        <div class="card-header justify-content-between">
+          <div class="card-title">
+            Informations du profil config
+          </div>
+        </div>
+
+        @if (form) {
+          <form [formGroup]="form" (ngSubmit)="creer()">
+
+            <div class="card-body">
+              <div class="mb-3">
+                <label for="profil" class="form-label fs-14 text-dark">Profil <span style="color: red">*</span></label>
+                <select id="profil" class="form-control" formControlName="profil"
+                        [ngClass]="{'is-invalid': form.get('profil')?.invalid && form.get('profil')?.touched }" required>
+                  <option [ngValue]="null" disabled>Choisir un profil</option>
+                  @for (p of profils; track p.id) {
+                    <option [ngValue]="p">{{ p.nom }}</option>
+                  }
+                </select>
+                @if (form.get('profil')?.invalid && form.get('profil')?.touched) {
+                  <div class="text-danger">
+                    Le profil est requis.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="groupe" class="form-label fs-14 text-dark">Groupe <span style="color: red">*</span></label>
+                <select id="groupe" class="form-control" formControlName="groupe"
+                        [ngClass]="{'is-invalid': form.get('groupe')?.invalid && form.get('groupe')?.touched }" required>
+                  <option [ngValue]="null" disabled>Choisir un groupe</option>
+                  @for (g of groupes; track g.id) {
+                    <option [ngValue]="g">{{ g.nom }}</option>
+                  }
+                </select>
+                @if (form.get('groupe')?.invalid && form.get('groupe')?.touched) {
+                  <div class="text-danger">
+                    Le groupe est requis.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="natureclient" class="form-label fs-14 text-dark">
+                  Nature client <span style="color: red">*</span>
+                </label>
+                <select id="natureClient"
+                        class="form-control"
+                        formControlName="natureClient"
+                        [ngClass]="{'is-invalid': form.get('natureClient')?.invalid && form.get('natureClient')?.touched }"
+                        required>
+                  <option [ngValue]="null" disabled>Choisir une nature client</option>
+                  @for (n of natureClients; track n.id) {
+                    <option [ngValue]="n">{{ n.nom }}</option>
+                  }
+                </select>
+                @if (form.get('natureclient')?.invalid && form.get('natureclient')?.touched) {
+                  <div class="text-danger">
+                    La nature client est requise.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="typeOperation" class="form-label fs-14 text-dark">Type d'Opération <span style="color: red">*</span></label>
+                <select id="typeOperation" class="form-control" formControlName="typeOperationId"
+                        [ngClass]="{'is-invalid': form.get('typeOperationId')?.invalid && form.get('typeOperationId')?.touched }" required>
+                  <option [ngValue]="null" disabled>Choisir un type d'opération</option>
+                  @for (typeOp of typeOperations; track typeOp.id) {
+                    <option [ngValue]="typeOp">{{ typeOp.nom }}</option>
+                  }
+                </select>
+                @if (form.get('typeOperationId')?.invalid && form.get('typeOperationId')?.touched) {
+                  <div class="text-danger">
+                    Le type d'opération est requis.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="serviceId" class="form-label fs-14 text-dark">Service <span style="color: red">*</span></label>
+                <select id="serviceId" class="form-control" formControlName="serviceId"
+                        [ngClass]="{'is-invalid': form.get('serviceId')?.invalid && form.get('serviceId')?.touched}" required>
+                  <option [ngValue]="null" disabled>Choisir un service</option>
+                  @for (s of services; track s.id) {
+                    <option [ngValue]="s">{{ s.nom }}</option>
+                  }
+                </select>
+                @if (form.get('serviceId')?.invalid && form.get('serviceId')?.touched) {
+                  <div class="text-danger">
+                    Le service est requis.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="duree" class="form-label fs-14 text-dark">
+                  Durée <span style="color: red">*</span>
+                </label>
+                <select id="duree" formControlName="duree" class="form-select"
+                        [ngClass]="{ 'is-invalid': form.get('duree')?.invalid && form.get('duree')?.touched }" required>
+                  <option [ngValue]="null" disabled selected>-- Choisir une durée --</option>
+                  @for (d of dureeOptions; track d) {
+                    <option [ngValue]="d">{{ d }}</option>
+                  }
+                </select>
+                @if (form.get('duree')?.invalid && form.get('duree')?.touched) {
+                  <div class="text-danger">
+                    La durée est requise.
+                  </div>
+                }
+              </div>
+
+
+
+              <div class="mb-3">
+                <label for="nbrMaxOperation" class="form-label fs-14 text-dark">Nombre max d'opérations <span style="color: red">*</span></label>
+                <input type="number" id="nbrMaxOperation" formControlName="nbrMaxOperation" class="form-control"
+                       [ngClass]="{'is-invalid': form.get('nbrMaxOperation')?.invalid && form.get('nbrMaxOperation')?.touched}" required />
+                @if (form.get('nbrMaxOperation')?.invalid && form.get('nbrMaxOperation')?.touched) {
+                  <div class="text-danger">
+                    Le nombre max d'opérations est requis.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="montantMaxParOperation" class="form-label fs-14 text-dark">Montant max par opération <span style="color: red">*</span></label>
+                <input type="number" id="montantMaxParOperation" formControlName="montantMaxParOperation" class="form-control"
+                       [ngClass]="{'is-invalid': form.get('montantMaxParOperation')?.invalid && form.get('montantMaxParOperation')?.touched}" required />
+                @if (form.get('montantMaxParOperation')?.invalid && form.get('montantMaxParOperation')?.touched) {
+                  <div class="text-danger">
+                    Le montant max par opération est requis.
+                  </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="montantMaxCumule" class="form-label fs-14 text-dark">Montant max cumulé <span style="color: red">*</span></label>
+                <input type="number" id="montantMaxCumule" formControlName="montantMaxCumule" class="form-control"
+                       [ngClass]="{'is-invalid': form.get('montantMaxCumule')?.invalid && form.get('montantMaxCumule')?.touched}" required />
+                @if (form.get('montantMaxCumule')?.invalid && form.get('montantMaxCumule')?.touched) {
+                  <div class="text-danger">
+                    Le montant max cumulé est requis.
+                  </div>
+                }
+              </div>
+
+            </div>
+
+            <div class="card-footer d-flex">
+              <button type="submit" class="btn btn-success-light me-2 btn-wave" [disabled]="isLoading">
+                <i class="bx bxs-save side-menu__icon me-2"></i> Enregistrer
+              </button>
+              <a routerLink="/kyc/admin/profils-conformite" class="btn btn-secondary">
+                <i class="bx bxs-left-arrow-circle side-menu__icon me-2"></i> ProfilConfigs
+              </a>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISPLAY DANGER TOASTS -->
+<kyc-toast-supprimer [titre]="'Gestion des profils de conformités'" [message]="'Profil de conformité supprimer avec succès!!!'" />
+
+<app-toast #timeOutToast [toastId]="'timeOutToast'" [titre]="'Gestion des profils de conformité '"
+           [message]="'Temps de sauvegarde écoulé!!! veuillez réessayer s il vous plaît.'" [type]="'info'"></app-toast>
+
+<app-toast #erreurCreationToast [toastId]="'erreurCreationToast'" [titre]="'Gestion des profils de conformité'"
+           [message]="'Veuillez remplir tous les champs obligatoires....'" [type]="'danger'"></app-toast>

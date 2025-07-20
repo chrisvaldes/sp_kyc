@@ -1,0 +1,49 @@
+minio:
+  url: ${GATEWAY_MINIO:http://localhost:9000} #http://localhost:9000 
+  access-key: sprintpay
+  secret-key: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+
+spring:
+  application:
+    name: spkycmspiece
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/spkyc_mspiece?useUnicode=true&characterEncoding=utf8&serverTimezone=Africa/Douala&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8004
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${REGISTRY_HOST:localhost}:8761/eureka/
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+
+  instance:
+    prefer-ip-address: true
+    appname: spkycmspiece
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+    status-page-url: ${management.endpoints.web.base-path}/info
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+servlet:
+  multipart:
+    max-file-size: 25MB
+    max-request-size: 30MB

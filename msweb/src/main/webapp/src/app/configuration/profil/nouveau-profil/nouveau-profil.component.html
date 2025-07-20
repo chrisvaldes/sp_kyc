@@ -1,0 +1,75 @@
+<!-- START SUB HEADER  -->
+<kyc-sub-header [titre]="'Nouveau profil'" [section]="'Gestion des profils'"
+                [pageCourante]="'Nouveau profil'" />
+<!-- END SUB HEADER  -->
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-12 col-md-8 col-xl-10 col-xxl-10">
+
+      <div class="card custom-card">
+        <div class="card-header justify-content-between">
+          <div class="card-title">
+            Informations du profil
+          </div>
+        </div>
+
+        <form [formGroup]="form"  (ngSubmit)="creer()">
+          <div class="card-body">
+
+            <!-- NOM -->
+            <div class="mb-3">
+              <label for="nom" class="form-label fs-14 text-dark">Nom <span style="color: red">*</span></label>
+              <input type="text" class="form-control" [ngClass]="{ 'is-invalid': form.get('nom')?.invalid && form.get('nom')?.touched }" id="nom" formControlName="nom" required />
+            </div>
+
+            <!-- NIVEAU -->
+            <div class="mb-3">
+              <label for="niveau" class="form-label fs-14 text-dark">Niveau <span style="color: red">*</span></label>
+              <input type="number" class="form-control" [ngClass]="{ 'is-invalid': form.get('niveau')?.invalid && form.get('niveau')?.touched }"  id="niveau"  formControlName="niveau" required />
+            </div>
+
+            <!--            &lt;!&ndash; SERVICE &ndash;&gt;-->
+            <!--            <div class="mb-3">-->
+            <!--              <label for="serviceId" class="form-label fs-14 text-dark">Service <span style="color: red">*</span></label>-->
+            <!--              <select id="serviceId" class="form-control" [ngClass]="{'is-invalid': form.get('serviceId')?.invalid && form.get('serviceId')?.touched }" formControlName="serviceId" required>-->
+            <!--                <option [ngValue]="null" disabled selected>Choisir un service</option>-->
+            <!--                @for (s of services; track s.id) {-->
+            <!--                  <option [ngValue]="s.id">{{ s.nom }}</option>-->
+            <!--                }-->
+            <!--              </select>-->
+            <!--            </div>-->
+
+            <!-- DESCRIPTION -->
+            <div class="mb-3">
+              <label for="description" class="form-label fs-14 text-dark">Description</label>
+              <textarea type="text" class="form-control" id="description" [ngClass]="{ 'is-invalid': form.get('description')?.invalid && form.get('description')?.touched }" name="description" rows="3" formControlName="description" required ></textarea>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="d-flex">
+              <button type="submit" class="btn btn-success-light me-2 btn-wave" [disabled]="isLoadingProfil">
+                <i class='bx bxs-save side-menu__icon me-2'></i>
+                Enregistrer
+              </button>
+              <a [routerLink]="['/kyc/admin/liste-profils']" class="btn btn-secondary">
+                <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i> Profils
+              </a>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISPLAY SUCCESS TOASTS -->
+<kyc-toast-success [titre]="'Gestion des profils'" [message]="'Profil créé avec succès !!!'" />
+
+<app-toast #timeOutToast [toastId]="'timeOutToast'" [titre]="'Gestion des profils '"
+           [message]="'Temps de sauvegarde écoulé!!! veillez reéssayer s\'il vous plaît.'" [type]="'info'"></app-toast>
+
+<app-toast #erreurCreationToast [toastId]="'erreurCreationToast'" [titre]="'Gestion des profils'"
+           [message]="'Veuillez remplir tous les champs obligatoires....'" [type]="'danger'"></app-toast>
+

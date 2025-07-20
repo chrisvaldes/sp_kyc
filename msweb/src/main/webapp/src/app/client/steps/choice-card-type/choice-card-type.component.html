@@ -1,0 +1,78 @@
+<div class="card custom-card">
+  <div class="card-header justify-content-between">
+    <div class="card-title text-danger fs-5">
+      Chosir un type de pièce d'identitié
+    </div>
+  </div>
+  <form [formGroup]="step2Form">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="typePieceIdentite" class="form-label required">Type de Pièce d'Identité</label>
+        <select id="typePieceIdentite" formControlName="typePieceIdentite" class="form-control"
+                [class.is-invalid]="isInvalid('typePieceIdentite')">
+          <option value="">Sélectionnez un type</option>
+          <option value="CNI">Carte Nationale d'Identité</option>
+          <option value="PASSEPORT">Passeport</option>
+        </select>
+        @if (isInvalid('typePieceIdentite')) {
+          <div class="text-danger fs-14">Le type de pièce est obligatoire.</div>
+        }
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="numeroPieceIdentite" class="form-label required">Numéro de Pièce d'Identité</label>
+        <input type="text" id="numeroPieceIdentite" formControlName="numeroPieceIdentite" class="form-control"
+               [class.is-invalid]="isInvalid('numeroPieceIdentite')" placeholder="Entrez le numéro de pièce">
+        @if (isInvalid('numeroPieceIdentite')) {
+          <div class="text-danger fs-14">Le numéro de pièce est obligatoire.</div>
+        }
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="dateDelivrance" class="form-label required">Date de Délivrance</label>
+        <input type="date" id="dateDelivrance" formControlName="dateDelivrance" class="form-control"
+               (change)="onDateChange($event,'dateDelivrance')"
+               [class.is-invalid]="isInvalid('dateDelivrance')"
+               placeholder="Sélectionnez la date de délivrance">
+        @if (isInvalid('dateDelivrance')) {
+          <div class="text-danger fs-14">La date de délivrance est obligatoire.</div>
+        }
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="dateExpiration" class="form-label required">Date d'Expiration</label>
+        <input type="date" id="dateExpiration" formControlName="dateExpiration" class="form-control"
+               (change)="onDateChange($event,'dateExpiration')"
+               [class.is-invalid]="isInvalid('dateExpiration')"
+               placeholder="Sélectionnez la date d'expiration">
+        @if (isInvalid('dateExpiration')) {
+          <div class="text-danger fs-14">La date d'expiration est obligatoire.</div>
+        }
+      </div>
+
+      @if (step2Form.errors?.['dateInvalid'] && (step2Form.get('dateDelivrance')?.dirty || step2Form.get('dateExpiration')?.dirty)) {
+        <div class="col-12">
+          <div class="text-danger fs-14">La date d'expiration doit être postérieure à la date de délivrance.</div>
+        </div>
+      }
+
+      <div class="col-md-6 mb-3">
+        <label for="lieuDelivrance" class="form-label required">Lieu de Délivrance</label>
+        <input type="text" id="lieuDelivrance" formControlName="lieuDelivrance" class="form-control"
+               [class.is-invalid]="isInvalid('lieuDelivrance')" placeholder="Entrez le lieu de délivrance">
+        @if (isInvalid('lieuDelivrance')) {
+          <div class="text-danger fs-14">Le lieu de délivrance est obligatoire.</div>
+        }
+      </div>
+
+
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button type="button" class="btn btn-primary" (click)="prevStep()">Précédent</button>
+      <button type="button" class="btn btn-primary" (click)="nextStep()">Suivant</button>
+    </div>
+  </form>
+  <div class="card-footer">
+  </div>
+</div>

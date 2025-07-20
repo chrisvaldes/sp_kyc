@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: spkycmstransaction
+  cloud:
+    config:
+      uri: http://${MSCONFIG_HOST:localhost}:8888 
+
+

@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: spkycmsclient
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/spkyc_msclient?useUnicode=true&characterEncoding=utf8&useSSL=false&useLegacyDatetimeCode=false&serverTimezone=Africa/Douala&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+
+gateway:
+  client:
+    url: ${GATEWAY_URL:http://localhost:8000}/services
+
+microservice:
+  name: spkycmsconfig
+
+
+#  cloud:
+#    config:
+#      enabled: true
+#  config:
+#    import: optional:configserver:http://${REGISTRY_HOST:localhost}:8761/config
+---
+server:
+  port: 8003
+---
+eureka:
+  client:
+    fetch-registry: true
+    service-url:
+      defaultZone: http://${REGISTRY_HOST:localhost}:8761/eureka/
+
+  instance:
+    prefer-ip-address: true
+    appname: spkycmsclient
+    instanceId: spkycmsclient:${spring.application.instance-id:${random.value}}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+    status-page-url:  ${management.endpoints.web.base-path}/info
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+---
+feign:
+  hystrix:
+    enabled: true
+    command.default.execution.isolation.thread.timeoutInMilliseconds: 4000000
+  client:
+    config:
+      default:
+        connectTimeout: 1320000
+        readTimeout: 4320000
+    file: ${spring.application.name}.log
+
+# fastapi:
+#   url: http://localhost:8000/verify/
+
+#sp:
+#  security:
+#    authentication:
+#      jwt:
+#        secret: bXktc2VjcmV0LWtleS13aGljaC1zaG91bGQtYmUtY2hhbmdlZC1pbi1wcm9kdWN0aW9uLWFuZC1iZS1iYXNlNjQtZW5jb2RlZAo
+#        token-validity-in-seconds: 86400
+#        token-validity-in-seconds-for-remember-me: 2592000
+

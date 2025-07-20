@@ -1,0 +1,204 @@
+<div class="card custom-card my-2">
+  <div class="card-header justify-content-between">
+    <div class="card-title">
+      Nouveau utilisateur
+    </div>
+    <div class="ms-md-1 ms-0">
+      <nav>
+        <ol class="breadcrumb mb-0 d-flex align-items-center justify-content-center">
+          <li class="breadcrumb-item"><a href="javascript:void(0);">Gestion des utilisateurs</a></li>
+          <i class='bx bx-chevrons-right'></i>
+          <li class="breadcrumb-item " aria-current="page">Nouveau utilisateur</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-12 col-md-8 col-xl-10 col-xxl-10">
+      <div class="card custom-card">
+        <div class="card-header justify-content-between">
+          <div class="card-title">
+            Informations de l'utilisateur
+          </div>
+        </div>
+        <form [formGroup]="form" (ngSubmit)="onRegister()">
+          <div class="card-body">
+            <!-- Nom -->
+            <div class="mb-3">
+              <label class="form-label fs-14 text-dark">Nom <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="ri-user-line"></i></div>
+                <input type="text" class="form-control" formControlName="nom" placeholder="Nom de l'utilisateur">
+              </div>
+              @if (form.get('nom')?.touched && form.get('nom')?.invalid && form.get('nom')?.errors?.['required']) {
+                <div class="text-danger">
+                  Le nom est requis
+                </div>
+              }
+            </div>
+
+            <!-- Prénom -->
+            <div class="mb-3">
+              <label class="form-label fs-14 text-dark">Prénom <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="ri-user-line"></i></div>
+                <input type="text" class="form-control" formControlName="prenom" placeholder="Prénom de l'utilisateur">
+              </div>
+              @if (form.get('prenom')?.touched && form.get('prenom')?.invalid && form.get('prenom')?.errors?.['required']) {
+                <div class="text-danger">
+                  Le prénom est requis
+                </div>
+              }
+            </div>
+
+            <!-- Date de naissance -->
+            <div class="mb-3">
+              <label class="form-label fs-14 text-dark">Date de naissance <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="ri-calendar-line"></i></div>
+                <input type="date" class="form-control" formControlName="dateDeNaissance">
+              </div>
+              @if (form.get('dateDeNaissance')?.touched && form.get('dateDeNaissance')?.invalid && form.get('dateDeNaissance')?.errors?.['required']) {
+                <div class="text-danger">
+                  La date de naissance est requise
+                </div>
+              }
+            </div>
+
+            <!-- Adresse mail -->
+            <div class="mb-3">
+              <label class="form-label fs-14 text-dark">Adresse mail <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-text"><i class='bx bxs-envelope'></i></div>
+                <input type="email" class="form-control" formControlName="email" placeholder="Ex : Sprint-pay@gmail.com">
+              </div>
+              @if (form.get('email')?.touched && form.get('email')?.invalid) {
+                @if (form.get('email')?.errors?.['required']) {
+                  <div class="text-danger">
+                    L'adresse mail est requise
+                  </div>
+                }
+                @if (form.get('email')?.errors?.['email']) {
+                  <div class="text-danger">
+                    Adresse mail invalide
+                  </div>
+                }
+              }
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="mb-3">
+              <label class="form-label fs-14 text-dark">Mot de passe <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="ri-lock-line"></i></div>
+                <input type="password" class="form-control" formControlName="motDePasse" placeholder="*********">
+              </div>
+              @if (form.get('motDePasse')?.touched && form.get('motDePasse')?.invalid) {
+                @if (form.get('motDePasse')?.errors?.['required']) {
+                  <div class="text-danger">
+                    Le mot de passe est requis
+                  </div>
+                }
+                @if (form.get('motDePasse')?.errors?.['minlength']) {
+                  <div class="text-danger">
+                    Le mot de passe doit contenir au moins 6 caractères
+                  </div>
+                }
+              }
+            </div>
+
+            <!-- Confirmer mot de passe -->
+            <div class="mb-3">
+              <label class="form-label fs-14 text-dark">Confirmer <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="ri-lock-line"></i></div>
+                <input type="password" class="form-control" formControlName="confirmerMotDePasse" placeholder="*********">
+              </div>
+              @if (form.hasError('mismatch') && form.get('confirmerMotDePasse')?.touched) {
+                <div class="text-danger">
+                  Les mots de passe ne correspondent pas
+                </div>
+              }
+            </div>
+
+            <!-- Téléphone -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Téléphone <span class="text-danger">*</span></label>
+              <div class="d-flex flex-nowrap gap-2">
+                <div style="width: 75%;">
+                  <input type="tel" class="form-control" formControlName="telephone" placeholder="Téléphone">
+                </div>
+              </div>
+              @if (form.get('telephone')?.touched && form.get('telephone')?.invalid) {
+                <div class="text-danger">
+                  Numéro de téléphone invalide
+                </div>
+              }
+            </div>
+
+            <!-- Adresse -->
+            <div class="mb-3">
+              <label class="form-label fs-14 text-dark">Adresse <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-text"><i class="ri-map-pin-line"></i></div>
+                <input type="text" class="form-control" formControlName="adresse" placeholder="Adresse de l'utilisateur">
+              </div>
+              @if (form.get('adresse')?.touched && form.get('adresse')?.invalid && form.get('adresse')?.errors?.['required']) {
+                <div class="text-danger">
+                  L'adresse est requise
+                </div>
+              }
+            </div>
+
+            <!-- Application -->
+            <div class="mb-3">
+              <label class="form-label text-dark">
+                Application <span class="text-danger">*</span>
+              </label>
+              <select class="form-select py-2" formControlName="application">
+                <option [ngValue]="null" disabled selected>Choisir une application</option>
+                @for (app of applications; track app.id) {
+                  <option [ngValue]="app">{{ app.nom }}</option>
+                }
+              </select>
+              @if (form.get('application')?.touched && form.get('application')?.invalid && form.get('application')?.errors?.['required']) {
+                <div class="text-danger">
+                  Application requise
+                </div>
+              }
+            </div>
+
+            <div class="d-flex">
+              <button type="submit" class="btn btn-success-light me-2 btn-wave" [disabled]="form.invalid">
+                <i class='bx bxs-save side-menu__icon me-2'></i>
+                Enregistrer
+              </button>
+              <a [routerLink]="['/kyc/admin/liste-utilisateurs']" class="btn btn-secondary">
+                <i class='bx bxs-left-arrow-circle side-menu__icon me-2'></i>Comptes utilisateurs
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="successToast" class="toast colored-toast bg-success-transparent" role="alert" aria-live="assertive"
+       aria-atomic="true">
+    <div class="toast-header bg-success text-fixed-white">
+      <strong class="me-auto">Gestion des utilisateurs</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      Utilisateur "KYC" crée avec succès !!!
+    </div>
+  </div>
+</div>
+
+<kyc-modal-supprimer [titre]="'Gestion des utilisateurs'" [message]="errorMessage"
+                     [element]="'KYC ?'" />
+<!-- END MODAL DELETE USER -->

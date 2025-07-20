@@ -1,0 +1,30 @@
+<section style="margin-top: 3rem; min-height: 100vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-12 col-md-8 col-xl-8 col-xxl-8">
+
+                <div class="card custom-card">
+                    <div class="card-header justify-content-between">
+                        <div class="card-title">
+                            Registration Form
+                        </div>
+                    </div>
+                    <form action="">
+                        <div class="card-body">
+                            <div class="progressbar">
+                                <div class="progress" id="progress"></div>
+                                <div class="progress-step progress-step-active" data-title="Informations Personnelles"></div>
+                                <div class="progress-step" data-title="Informations sur la piece d'identite"></div>
+                                <div class="progress-step" data-title="Fichier"></div>
+                            </div>
+
+                            <router-outlet />
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

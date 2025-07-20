@@ -1,0 +1,38 @@
+l'application à dev concerne le KYC. la mission est de developper une application configurable dont le super administrateur sera SP. donc pour quiconque client (de SP), souhaitant se procurer une tel application, SP ne devra juste configurer l'application mise en place et la rendre à son client. la configuration avant la livraison au client se fera en plusieurs étape et constitue aussi en quelque sorte un KYC pour SP, comme suite :
+
+1- devise (superadmin) : Elle correspond ici à l'ensemble des devises qui devront etre utiliser par le client? ou la monnais du groupe de la devise? 
+
+2- groupe (superadmin) : Permet de regrouper les pays ayant la meme configuration de profil.
+
+3- Pays (superadmin) : Elle correspond au pays du client SP qui souhaite entre en possession du KYC.
+
+-------------->>>>>>>à la création d'un pays, on veux connaitre le groupe auquel il appartient et la device de ce pays,
+-------------->>>>>>> je propose de créer une application avant un pays, donc si on prend un pays, on veut savoir sa devise,
+-------------->>>>>>> le groupe auquel il appartient puis les client qui utilise le KYC 
+
+4- Application (superadmin) : Elle correspond au nom du client (structure legal Ex: Sprint-Pay, Express Exchange...);
+
+------------->>>>>>>> on choisit les groupes (donc ici plus besoin d'associer un groupe à une application puisqu'un pays est associé à un groupe.)
+donc si on a un groupe, on peux connaitre les pays associer et les clients (applications) lié à ce pays
+
+5- service (superadmin) : il correspond ici au service offert par SP et qui sera rattacher au client SP (Exple : Financier, Assurance, impots, logicile je sais pas trop), donc en gros c'est pour quel service de SP que le client SP souscrit ☺ ☻ ♥ 
+
+------------>>>>>>>>> donc à la création d'un service on rattache l'application (le client) associé audit service
+------------>>>>>>>>> un fois cela fait, le super admin peut livrer l'application à son client avec un compte ADMIN correspondant au compte du client SP;
+
+6- création des utilisateurs : la création des utilisateurs ici corresponds aux utilisateur du client SP à savoir (ADMIN, BACKOFFICE)
+l'ADMIN et le BACKOFFICE auront quelques role en commun mais celui du BACKOFFICE sera restrain
+
+7- création des profils (occasinnel, permanent, business) : un profil ici correspond
+
+8- création nature client (particulier, entreprise, tontine)
+
+nature client : particulier, entreprise, business, supprimer profil dans nature client. 
+
+c'est dans le profil de conformité qu'il y a le service (donc en lever dans profil)
+
+a la création d'un client on choisit le service associer.
+ajouter le type "enum, booleant, text, number" dans la partie gestion des services "nouveau champs client"
+déplacer les texteara dans la création d'un profil
+
+au profil de configuration, ajouter le nombre de transactiond qui doivent etre faite par jours et par mois
